@@ -29,7 +29,7 @@ void surfaceAtlas(){
  }
  for(int i=0;i<2;i++){
   u32 t;glGenTextures(1,&t);bind(8+i,t,TA);filter(TA,0x2703,0x2901);
-  glTexImage3D(TA,0,i?0x8051:0x8c41,n,n,4,0,RGB,UB,i?data:rgb);glGenerateMipmap(TA);
+  glTexImage3D(TA,0,i?0x8051:Renderer100::albedoFormat(),n,n,4,0,RGB,UB,i?data:rgb);Renderer100::applyAniso(TA);glGenerateMipmap(TA);
  }
  free(data);free(rgb);free(src);
  uploadSkin(10,"data/faces.rgb",1536,1024);

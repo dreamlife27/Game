@@ -52,7 +52,7 @@ void person(V pos,float angle,int role,float stride=0,float motion=0,int index=0
  bool batur=zone==3&&!Grove::field()&&role==1&&pos.z>30;
  bool main=role==6,king=role==7,guard=role==5||king,elder=role==0,merchant=role==1,worker=role==2;
  float view58=len(pos+Y*1.24f-eye);
- bool detail=main||(guard&&view58<10.f)||view58<(quality==0?4.1f:7.8f)||dxz(pos,hero)<2.f;
+ bool detail=main||(guard&&view58<10.f)||view58<(quality==0?3.8f:6.2f)||dxz(pos,hero)<2.f;
  float heft=king?1.212f:elder?.99f:worker||role==3?.86f:role==4?.93f:.96f;
  if(Living::activeID>=0)heft*=.95f+.025f*(Living::activeID%5);
  if(zone==1&&Living::activeID>=102&&Living::activeID<108){static const float build[]={1.06f,.97f,1.10f,.95f,1.09f,.98f};heft*=build[Living::activeID-102];}
@@ -91,7 +91,7 @@ void person(V pos,float angle,int role,float stride=0,float motion=0,int index=0
   V fy=norm(cross(fx,foot));if(dot(fy,Y)<0)fy=-fy;
   V sole=(back+toe)*.5f-fy*.028f;
   deform.draw(j<0?7:8,lod,60,look.leather*1.25f);
-  oval(sole,{.076f,.017f,.126f},60,black*1.45f,fx,detail?24:12,8);
+  oval(sole,{.076f,.017f,.126f},60,black*1.45f,fx,detail?14:10,6);
   if(detail){
    for(int n=0;n<3;n++){V q=mix(back,toe,.40f+.13f*n)+fy*.052f;tube(q-fx*.040f,q+fx*.040f,.0043f,.0043f,43,trim*.36f,5);}
    
@@ -152,14 +152,14 @@ void person(V pos,float angle,int role,float stride=0,float motion=0,int index=0
   float r=.066f+.063f*v;
   return chest+side*(sn*r)+up*(.180f-.073f*v-.031f*mx(co,0.f))+front*(co*(r*.83f)+.018f);
  };
- panel(detail?40:20,6,60,look.leather,collar,1,1);
+ panel(detail?24:14,5,60,look.leather,collar,1,1);
  for(int sg:{-1,1}){
   auto seam=[&](float u,float v){
    float x=sg*(.055f+.030f*v+.019f*sinf(PI*v))+(u-.5f)*.009f;
    float h=.133f-.34f*v,z=.118f+.043f*sinf(PI*v)-.013f*v;
    return chest+side*x+up*h+front*z;
   };
-  panel(3,detail?18:8,60,look.leather,seam,1,1);
+  panel(2,detail?12:6,60,look.leather,seam,1,1);
  }
  // Selective cultural regalia: preserve the protagonist's drum and elder
  // identity, avoid oversized headwraps and fur on modern civilians.
@@ -172,7 +172,7 @@ void person(V pos,float angle,int role,float stride=0,float motion=0,int index=0
    float a=(u-.5f)*3.42f, wave=.017f*sinf(stride+u*9)*v*v;
    return chest+side*(sinf(a)*(.209f+.098f*v))+front*(.031f-cosf(a)*(.197f+.117f*v)+wave)+up*(.148f-.84f*v+.049f*cosf(15*u)*v);
   };
-  panel(detail?24:12,9,59,mantle,cape,2,2);
+  panel(detail?18:10,7,59,mantle,cape,2,2);
   for(int s:{-1,1}){
    V m=chest+side*(s*.152f)+front*.135f+up*.087f;
    for(int z=0;z<3;z++){
@@ -415,7 +415,7 @@ void prepCast(){
    Living::activeID=Living::activeJob=Living::activeTask=-1;Living::activeWeight=1;
 
    auto w=City59::residents[j].work;float side=w.x>0?1:-1;V p=w+X*(side*.93f);
-   if(len(p-eye)>(quality==0?17.f:27.f))continue;
+   if(len(p-eye)>(quality==0?16.f:24.f))continue;
    V f=X*(-side),u=Z*side;
    Tech28::block(p+Y*.38f,X,Y,Z,.55f,.72f,1.28f,6220,white);
    Tech28::block(p+Y*.78f,X,Y,Z,.70f,.12f,1.46f,6221,white);

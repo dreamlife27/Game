@@ -26,7 +26,11 @@ void main(){
   }
   c/=max(wSum,1e-4);
  }else{
-  for(int i=-5;i<=5;i++)c+=texture(source,tc+float(i)*stepUV).rgb*exp(-.098*float(i*i))*.18;
+  // Hardware-linear paired taps matching normalized exp(-0.098*i*i) weights (5 taps vs 11).
+  c=texture(source,tc).rgb*0.18486;
+  vec2 o1=stepUV*1.42704,o2=stepUV*3.33495;
+  c+=(texture(source,tc+o1).rgb+texture(source,tc-o1).rgb)*0.29251;
+  c+=(texture(source,tc+o2).rgb+texture(source,tc-o2).rgb)*0.11506;
  }
  outCol=vec4(c,1.);
 }

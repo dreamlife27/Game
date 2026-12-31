@@ -93,6 +93,7 @@ vec3 air(vec3 col,vec3 ray,float dist){
  return mix(col,fog,1.-exp(-tau));
 }
 vec3 mapped(vec3 n,vec2 m,float force,vec2 coords){
+ if(force<.001)return n;
  vec3 a=dFdx(P),b=dFdy(P);
  vec2 uvx=dFdx(coords),uvy=dFdy(coords);
  vec3 t=a*uvy.y-b*uvx.y,s=b*uvx.x-a*uvy.x;
@@ -107,7 +108,7 @@ vec3 art50Bounce(vec3 n,vec3 a){
  vec3 q=vec3(sign(P.x)*edge,height,10.4-z*6.)-P;
  float d=dot(q,q);
  vec3 tint=zone==0?vec3(.1,.99,.72):zone==1?vec3(1.32,.12,.51):zone==8?vec3(1.1,.09,.06):zone==11?vec3(.19,.68,1.14):vec3(1.25,.42,.065);
- return tint*(a*.88+vec3(.018))*(.15+.85*sat(dot(n,normalize(q+vec3(.0001)))))*(1.0+.85*(1.-daylight))/(1.1+d*.91);
+ return tint*(a*.88+vec3(.018))*(.15+.85*sat(dot(n,q*inversesqrt(d+.0002))))*(1.0+.85*(1.-daylight))/(1.1+d*.91);
 }
 vec3 illuminate(vec3 n,vec3 v,vec3 a,float r,float m,float nl){
  vec3 h=normalize(v+sun);
@@ -118,7 +119,8 @@ vec3 illuminate(vec3 n,vec3 v,vec3 a,float r,float m,float nl){
  float k=sq(r+1.)*.125;
  float G=1./(4.*mix(nv,1.,k)*mix(nl,1.,k));
  vec3 f0=mix(vec3(.041),a,m);
- vec3 F=f0+(1.-f0)*pow(1.-hv,5.);
+ float om=1.-hv,om2=om*om;
+ vec3 F=f0+(1.-f0)*(om2*om2*om);
  return ((1.-F)*(1.-m)*a*.31831+min(vec3(12.),D*G*F))*nl;
 }
 vec3 lamps(vec3 n,vec3 base){
@@ -218,7 +220,7 @@ float wetMask(vec3 n){
 }
 vec3 wetFloor(vec3 base,vec3 n,vec3 view,float w){
  if(w<.006||reflected)return base;
- float fres=.20+.80*pow(1.-sat(dot(n,view)),3.);
+ float f1=1.-sat(dot(n,view));float fres=.20+.80*(f1*f1*f1);
  vec2 coord=gl_FragCoord.xy/screen;
  vec2 rip=vec2(sin(P.x*18.+P.z*7.-time*13.),cos(P.z*14.-P.x*9.+time*11.));
  vec2 tex=texture(pbrNormalRough,vec3(P.xz*.61,19.)).rg*2.-1.;
@@ -257,8 +259,9 @@ void main(){
   float vis=shadow(g),nl=sat(dot(n,sun));
   vec3 sky=mix(vec3(.083,.144,.245),vec3(.41,.47,.55),daylight);
   vec3 col=albedo*sky*(.82+.34*n.y)+illuminate(n,v,albedo,r,m,nl)*vis*lightColor*.71;
-  col+=sky*mix(vec3(.05),albedo,m)*(1.-r)*(.32+.91*pow(1.-sat(dot(n,v)),3.));
-  if(id==14)col+=sky*vec3(.065,.11,.15)*pow(1.-sat(dot(n,v)),2.)+albedo*.19;
+  float fr1=1.-sat(dot(n,v)),fr2=fr1*fr1;
+  col+=sky*mix(vec3(.05),albedo,m)*(1.-r)*(.32+.91*fr2*fr1);
+  if(id==14)col+=sky*vec3(.065,.11,.15)*fr2+albedo*.19;
   if(id<4){
    float em=id==2?.28:id==3?.79:1.28;
    col+=albedo*(em+1.6*smoothstep(.18,.81,max(max(albedo.r,albedo.g),albedo.b)));
@@ -319,7 +322,7 @@ void main(){
   if(art50&&layer==43)rough=max(rough,.52);
   if(art50&&id==6){base=mix(base,vec3(lum(base))*vec3(.82,.89,.98),.35);rough=mix(.76,.19,w*.77);}
   float metal=layer==43?.58:layer==44?.02:layer==29||layer==32||layer==38?.86:layer==30?.48:layer==28?.12:layer==31?.02:id==3?.45:id==5?.81:id==7||id==12?.26:0.;
-  float vis=shadow(g),nl=sat(dot(n,sun)),rim=pow(1.-sat(dot(v,n)),4.);
+  float vis=shadow(g),nl=sat(dot(n,sun));float mr1=1.-sat(dot(v,n)),mr2=mr1*mr1,rim=mr2*mr2;
   vec3 ambient=mix(vec3(.075,.082,.108),vec3(.26,.31,.39),n.y*.5+.5);
   vec3 horizon=mix(vec3(.10,.125,.18),vec3(.61,.77,.95),smoothstep(-.25,.65,reflect(-v,n).y));
   if(art50){ambient*=mix(vec3(.32,.46,.71),vec3(1.),daylight);horizon*=mix(vec3(.31,.42,.68),vec3(1.),daylight);}
@@ -719,7 +722,7 @@ void main(){
   impasto*=.16;
  }
  vec3 g=n;
- if(useMap&&!plant){n=mapped(n,2.*map.xy-1.,mat==0?.86:mat==6?.76:mat==35?.82:.74,uv);n=mapped(n,2.*realisticSlope-1.,realisticForce,realUV);}
+ if(useMap&&!plant){n=mapped(n,2.*map.xy-1.,mat==0?.86:mat==6?.76:mat==35?.82:.74,uv);if(realisticForce>.001)n=mapped(n,2.*realisticSlope-1.,realisticForce,realUV);}
  if(useMap&&useSculptBake&&bakedLayer>=0){
   vec3 baked=texture(sculptBake,vec3(uv,float(bakedLayer))).rgb*2.-1.;
   vec3 pu=dFdx(P),pv=dFdy(P);vec2 du=dFdx(uv),dv=dFdy(uv);
@@ -742,13 +745,13 @@ void main(){
  col+=illuminate(n,v,a,rough,metal,nl)*vis*lightColor*(zone==0?.73:zone==1?1.:.64);
  if((mat==32||mat==40)&&useSSS){float back=sat(-dot(n,sun)+.25);col+=a*vec3(.24,.095,.055)*(.37+.63*vis)*(.45*sat((dot(n,sun)+.45)/1.45)+.62*back);}
  if(mat>=30&&mat!=35)col+=a*(mat==40?.065:.105);
- if(art50&&(mat==32||mat==40)){col+=a*vec3(.08,.073,.067)*(.42+.58*sat(dot(n,v)));float grazing=pow(1.-sat(dot(n,v)),3.);col+=a*vec3(.045,.021,.012)*grazing;col+=vec3(.005,.004,.003)*pow(sat(dot(n,normalize(v+sun))),21.)*daylight*vis;}
- float rim=pow(1.-sat(dot(v,n)),4.);
+ if(art50&&(mat==32||mat==40)){col+=a*vec3(.08,.073,.067)*(.42+.58*sat(dot(n,v)));float g1=1.-sat(dot(n,v));float grazing=g1*g1*g1;col+=a*vec3(.045,.021,.012)*grazing;col+=vec3(.005,.004,.003)*pow(sat(dot(n,normalize(v+sun))),21.)*daylight*vis;}
+ float r1=1.-sat(dot(v,n)),r2=r1*r1,rim=r2*r2;
  vec3 env=mix(vec3(.085,.086,.091),vec3(.69,.74,.80),smoothstep(-.14,.45,reflect(-v,n).y));
  if(art50)env*=mix(vec3(.31,.42,.68),vec3(1.),daylight);
  col+=env*mix(vec3(.027),a,metal)*(1.-rough)*ao+rim*env*.21*(1.-rough);
  if(dist<40.)col+=(lamps(n,a)+cyberBounce(n,a)+art50Bounce(n,a))*(portrait?.30:1.);
- for(int j=0;j<4;j++){vec3 q=feelPos[j]-P;float d2=dot(q,q);if(d2<36.0){float falloff=pow(max(0.0,1.0-d2/36.0),2.0)/(1.0+d2*.72);col+=feelCol[j]*(portrait?.19:1.)*falloff*(.16+.84*max(0.0,dot(n,normalize(q+vec3(.0001)))))*(a*.82+vec3(.15));}}
+ for(int j=0;j<4;j++){vec3 q=feelPos[j]-P;float d2=dot(q,q);if(d2<36.0){float f0=1.0-d2*0.02777778;float falloff=(f0*f0)/(1.0+d2*.72);col+=feelCol[j]*(portrait?.19:1.)*falloff*(.16+.84*max(0.0,dot(n,q*inversesqrt(d2+.0002))))*(a*.82+vec3(.15));}}
  if(mat==8||mat==9||mat==5){
   // Thin stochastic leaf and woven-sheet diffusion, with transmitted back light.
   float thin=mat==8?.53:mat==9?.39:.27;

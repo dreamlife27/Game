@@ -73,14 +73,14 @@ void cuff(V p,V axis,V front,float radius,float length,int mat,V c,int detail){
 void garment(Rig::Pose& b,int role,int suit,int k,V mark,bool detail){
  const Look &look=get(k);bool main=role==6,guard=role==5||role==7;
  auto c=b.j[Rig::Chest].world;V p=b.pt(Rig::Chest),x=c.x,y=c.y,f=c.z;
- int rr=detail?8:4,nn=detail?32:16;
+ int rr=detail?6:3,nn=detail?20:12;
  if(main||guard){
   // One low profile chest piece with sculpted camber, raised seam and narrower lower plates.
   float w=guard?.365f:k==Market?.173f:k==Pure?.205f:k==Discipline?.305f:.28f,h=guard?.297f:k==Market?.194f:k==Pure?.228f:.265f;
   V q=p+f*.171f+y*.006f+x*(guard?0.f:k==Market?.068f:-.033f);
   shell(q,x,y,f,w,h,.032f,look.hard,look.metal,rr,nn,.013f,1);
   if(guard){
-    shell(q-y*.139f+f*.006f,x,y,f,.248f,.115f,.026f,look.hard,look.metal*.79f,4,nn);
+    shell(q-y*.139f+f*.006f,x,y,f,.248f,.115f,.026f,look.hard,look.metal*.79f,3,nn);
     for(int s:{-1,1}){V z=q+x*(s*.11f)+y*.055f+f*.04f;Tech28::strip(z-y*.023f,z+y*.023f,.003f,look.signal*.72f);}
   }else{
     // Articulated talisman conduit, deliberately asymmetric and flat.

@@ -40,9 +40,9 @@ u32 glCreateProgram();void glAttachShader(u32,u32);void glLinkProgram(u32);void 
 int glGetUniformLocation(u32,const char*);void glUniform1i(int,int);void glUniform1f(int,float);void glUniform2f(int,float,float);void glUniform3f(int,float,float,float);void glUniformMatrix4fv(int,int,u8,const float*);
 void glActiveTexture(u32);void glGenTextures(int,u32*);void glBindTexture(u32,u32);void glTexImage2D(u32,int,int,int,int,int,u32,u32,const void*);void glTexImage3D(u32,int,int,int,int,int,int,u32,u32,const void*);void glTexParameteri(u32,u32,int);void glGenerateMipmap(u32);void glDeleteTextures(int,const u32*);
 void glGenFramebuffers(int,u32*);void glDeleteFramebuffers(int,const u32*);void glBindFramebuffer(u32,u32);void glFramebufferTexture2D(u32,u32,u32,u32,int);u32 glCheckFramebufferStatus(u32);void glDrawBuffer(u32);void glReadBuffer(u32);
-void glGetIntegerv(u32,int*);void glTexBuffer(u32,u32,u32);void glDrawElements(u32,int,u32,const void*);
+void glGetIntegerv(u32,int*);void glGetFloatv(u32,float*);void glTexParameterf(u32,u32,float);void glGetTexLevelParameteriv(u32,int,u32,int*);void glTexBuffer(u32,u32,u32);void glDrawElements(u32,int,u32,const void*);
 void glTransformFeedbackVaryings(u32,int,const char*const*,u32);void glBindBufferBase(u32,u32,u32);void glBeginTransformFeedback(u32);void glEndTransformFeedback();void glGetBufferSubData(u32,long,long,void*);void glDeleteBuffers(int,const u32*);void glDeleteProgram(u32);
-void glFinish();void glReadPixels(int,int,int,int,u32,u32,void*);void glPixelStorei(u32,int);u32 glGetError();const u8* glGetString(u32);
+void glFinish();void glReadPixels(int,int,int,int,u32,u32,void*);void glPixelStorei(u32,int);u32 glGetError();const u8* glGetString(u32);const u8* glGetStringi(u32,u32);
 }
 constexpr int TRI=4,FLOAT=0x1406,UB=0x1401,ARRAY=0x8892,T2=0xde1,TA=0x8c1a,T0=0x84c0,FB=0x8d40,RGB=0x1907,RGBA=0x1908,RED=0x1903,DEPTH=0x1902,DT=0xb71,BLEND=0xbe2;
 constexpr float PI=3.14159265359f,TAU=PI*2;

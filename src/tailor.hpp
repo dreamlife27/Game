@@ -29,7 +29,7 @@ void weave(){
  }
  for(int i=0;i<2;i++){
   u32 t;glGenTextures(1,&t);bind(11+i,t,TA);filter(TA,0x2703,0x8370);
-  glTexImage3D(TA,0,i?0x8051:0x8c41,n,n,layers,0,RGB,UB,i?bump:buf);glGenerateMipmap(TA);
+  glTexImage3D(TA,0,i?0x8051:Renderer100::albedoFormat(),n,n,layers,0,RGB,UB,i?bump:buf);Renderer100::applyAniso(TA);glGenerateMipmap(TA);
  }
  free(bump);free(buf);
 }

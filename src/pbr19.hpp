@@ -7,7 +7,8 @@ void pbr19(){
   int layers=int(bytes/(width*width*3L));
   if((layers!=63)||bytes!=width*width*layers*3L)fail("PBR atlas");
   u32 t;glGenTextures(1,&t);bind(14+i,t,TA);filter(TA,0x2703,0x2901);
-  glPixelStorei(0x0cf5,1);glTexImage3D(TA,0,i?0x8051:0x8c41,width,width,layers,0,RGB,UB,data);
+  glPixelStorei(0x0cf5,1);glTexImage3D(TA,0,i?0x8051:Renderer100::albedoFormat(),width,width,layers,0,RGB,UB,data);
+  Renderer100::applyAniso(TA);
   glGenerateMipmap(TA);free(data);
  }
 }

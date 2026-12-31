@@ -36,13 +36,52 @@ void bind(int unit,u32 texture,u32 type=T2){glActiveTexture(T0+unit);glBindTextu
 void filter(u32 t,int minfilter=0x2601,int wrap=0x812f){
  glTexParameteri(t,0x2801,minfilter);glTexParameteri(t,0x2800,0x2601);glTexParameteri(t,0x2802,wrap);glTexParameteri(t,0x2803,wrap);
 }
+namespace Renderer99 {
+bool forceFixed=false,allowAutoAdaptive=true;
+bool needsAdaptive(const char* gpu){
+ if(!gpu)return false;
+ return strstr(gpu,"Intel")||strstr(gpu,"HD Graphics")||strstr(gpu,"UHD")||strstr(gpu,"940M")||strstr(gpu,"930M")||strstr(gpu,"920M")||strstr(gpu,"llvmpipe")||strstr(gpu,"SwiftShader")||strstr(gpu,"Vega 3");
+}
+}
+namespace Renderer100 {
+bool useCompression=true,s3tcSupported=false,anisoSupported=false,softwareGL=false,probed=false;
+float anisoMax=1.f;
+int hdrFormat=0x8c3a,hdrBytes=4,compressedAtlases=0;
+void probeExtensions(){
+ if(probed)return;
+ probed=true;
+ const char* gpu=(const char*)glGetString(0x1f01);
+ softwareGL=gpu&&(strstr(gpu,"llvmpipe")||strstr(gpu,"SwiftShader"));
+ int n=0;glGetIntegerv(0x821d,&n);
+ for(int i=0;i<n;i++){
+  const char* ext=(const char*)glGetStringi(0x1f03,u32(i));
+  if(!ext)continue;
+  if(!strcmp(ext,"GL_EXT_texture_compression_s3tc"))s3tcSupported=true;
+  if(!strcmp(ext,"GL_EXT_texture_filter_anisotropic"))anisoSupported=true;
+ }
+ if(anisoSupported){glGetFloatv(0x84ff,&anisoMax);if(anisoMax<1.f)anisoMax=1.f;}
+ printf("V100 | HDR %s (%dB/px) | S3TC %s | Aniso %s (max %.0fx)\n",
+  hdrFormat==0x8c3a?"R11F_G11F_B10F":"RGBA16F",hdrBytes,
+  (s3tcSupported&&useCompression)?"etkin":"kapali",
+  (anisoSupported&&!softwareGL)?"1x/2x/4x":"kapali(yazilim)",anisoMax);
+}
+int albedoFormat(){
+ if(s3tcSupported&&useCompression){++compressedAtlases;return 0x8c4c;}
+ return 0x8c41;
+}
+void applyAniso(u32 texTarget){
+ if(!anisoSupported||softwareGL)return;
+ float want=quality==0?1.f:quality==1?2.f:4.f;
+ glTexParameterf(texTarget,0x84fe,mn(anisoMax,want));
+}
+}
 void target(Target&t,int w,int h,bool color=true,bool depth=true){
  if(t.fbo&&t.w==w&&t.h==h&&bool(t.col)==color&&bool(t.z)==depth)return;
  if(t.fbo){glDeleteFramebuffers(1,&t.fbo);glDeleteTextures(1,&t.col);glDeleteTextures(1,&t.z);}
  t={0,0,0,w,h};glGenFramebuffers(1,&t.fbo);glBindFramebuffer(FB,t.fbo);
  if(color){
   glGenTextures(1,&t.col);bind(0,t.col);filter(T2);
-  glTexImage2D(T2,0,0x881a,w,h,0,RGBA,FLOAT,nullptr);glFramebufferTexture2D(FB,0x8ce0,T2,t.col,0);
+  glTexImage2D(T2,0,Renderer100::hdrFormat,w,h,0,RGB,FLOAT,nullptr);glFramebufferTexture2D(FB,0x8ce0,T2,t.col,0);
  }else{glDrawBuffer(0);glReadBuffer(0);}
  if(depth){
   glGenTextures(1,&t.z);bind(0,t.z);filter(T2);
@@ -50,15 +89,14 @@ void target(Target&t,int w,int h,bool color=true,bool depth=true){
   if(!color){glTexParameteri(T2,0x884c,0x884e);glTexParameteri(T2,0x884d,0x0203);}
   else{glTexParameteri(T2,0x2800,0x2600);glTexParameteri(T2,0x2801,0x2600);}
  }
- if(glCheckFramebufferStatus(FB)!=0x8cd5)fail("OpenGL framebuffer");
+ if(glCheckFramebufferStatus(FB)!=0x8cd5){
+  if(color&&Renderer100::hdrFormat==0x8c3a){
+   Renderer100::hdrFormat=0x881a;Renderer100::hdrBytes=8;
+   bind(0,t.col);glTexImage2D(T2,0,0x881a,w,h,0,RGBA,FLOAT,nullptr);
+   if(glCheckFramebufferStatus(FB)!=0x8cd5)fail("OpenGL framebuffer");
+  }else fail("OpenGL framebuffer");
+ }
  glBindFramebuffer(FB,0);
-}
-namespace Renderer99 {
-bool forceFixed=false,allowAutoAdaptive=true;
-bool needsAdaptive(const char* gpu){
- if(!gpu)return false;
- return strstr(gpu,"Intel")||strstr(gpu,"HD Graphics")||strstr(gpu,"UHD")||strstr(gpu,"940M")||strstr(gpu,"930M")||strstr(gpu,"920M")||strstr(gpu,"llvmpipe")||strstr(gpu,"SwiftShader")||strstr(gpu,"Vega 3");
-}
 }
 void resize(){
  float scale=mn(1.f,(quality==0?854.f:quality==1?1280.f:1920.f)/W);
@@ -100,11 +138,12 @@ void forestTexture(){
 #include "weather30.hpp"
 float weatherClock();
 void initRenderer(){
+ const char* gpu=(const char*)glGetString(0x1f01);
+ printf("GPU | %s | %s\n",gpu?gpu:"?",glGetString(0x1f02));
+ Renderer100::probeExtensions();
  forestTexture();
  Weather30::init();
  surfaceAtlas();weave();pbr19();staticCount=nv;
- const char* gpu=(const char*)glGetString(0x1f01);
- printf("GPU | %s | %s\n",gpu?gpu:"?",glGetString(0x1f02));
  if(Renderer99::allowAutoAdaptive&&!Renderer99::forceFixed&&!Tech33::adaptive&&Renderer99::needsAdaptive(gpu)){
   Tech33::adaptive=true;Tech33::targetFPS=30;
   printf("V99 | Uyarlamalı çözünürlük etkin (hedef %d FPS, --sabit-cozunurluk ile kapatılabilir)\n",Tech33::targetFPS);
@@ -120,7 +159,7 @@ void initRenderer(){
  if(uncompress(raw,&size,packed,n)||size!=512*512*8*6)fail("terrain.kd");
  for(int i=0;i<2;i++){
   u32 t;glGenTextures(1,&t);bind(i+1,t,TA);filter(TA,0x2703,0x2901);
-  glTexImage3D(TA,0,i?0x8051:0x8c41,512,512,8,0,RGB,UB,raw+i*(size/2));glGenerateMipmap(TA);
+  glTexImage3D(TA,0,i?0x8051:Renderer100::albedoFormat(),512,512,8,0,RGB,UB,raw+i*(size/2));Renderer100::applyAniso(TA);glGenerateMipmap(TA);
  }
  free(packed);free(raw);resize();
 }

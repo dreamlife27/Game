@@ -39,5 +39,12 @@
 - [x] `post.frag` erken çıkış/adım optimizasyonu + canlı filmik doygunluk ve `scene.frag` 4-tap PCF.
 - [ ] Gerçek **GeForce 940M / Intel HD 520** donanımında canlı FPS doğrulaması.
 
+## [V100 derin GPU/RAM optimizasyonu ve Mixamo boru hattı](V100.md)
+- [x] `R11F_G11F_B10F` (`4B/px`) HDR render hedefleri ve otomatik `RGBA16F` geri dönüşü.
+- [x] `S3TC DXT1` 4 sRGB albedo atlası (`--sikistirmasiz`) ve gerçek GPU `1×/2×/4×` anizotropi (yazılım GL'de otomatik kapalı).
+- [x] 5-tap doğrusal Gauss bloom, `scene.frag` `mapped()`/`pow()`/`inversesqrt` sadeleştirmesi ve `%17–%18` daha düşük `cast_upload_bytes` (`cpu_cast_ms` `%14–%39` hızlı).
+- [x] Blender 4.0 Mixamo `.fbx` → `Mocap36` `.bvh` dönüştürücü (`tools/import_mixamo.py` + `tools/MIXAMO.md`).
+- [ ] Gerçek **GeForce 940M / Intel HD 520** donanımında canlı FPS doğrulaması ve kullanıcı tarafından indirilecek Mixamo kliplerinin oyuna pişirilmesi.
+
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.

@@ -3,6 +3,9 @@
 ## Linux başlatıcısı
 `baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
 
+## V100 — Derin GPU/RAM optimizasyonu ve Mixamo boru hattı
+HDR hedefleri `RGBA16F` yerine `R11F_G11F_B10F` (`-50%` VRAM/bant genişliği) oldu; 4 renk atlasında isteğe bağlı `S3TC DXT1` (`--sikistirmasiz` ile kapatılabilir) ve gerçek GPU'da `1×/2×/4×` anizotropik filtreleme (`llvmpipe`/`SwiftShader` üzerinde otomatik kapalı) eklendi. `bloom.frag` 5-tap doğrusal Gauss'a geçti, `scene.frag` `pow()`/`mapped()`/`feelPos` maliyetleri azaltıldı, dinamik `cast_upload_bytes` `%17–%18` ve `cpu_cast_ms` `%14–%39` düştü. Mixamo `.fbx` → `Mocap36` `.bvh` dönüştürücü (`tools/import_mixamo.py`) eklendi ve Blender 4.0 ile doğrulandı. [Ayrıntılar ve ölçümler](V100.md).
+
 ## V99 — GeForce 940M / Intel HD 520 / 4 GB RAM performans ve canlı renkler
 `baslat.sh` NVIDIA PRIME offload ekledi; `shadowMap`/`mirror` VRAM bütçeleri düşürüldü, mobil/entegre GPU'lar için otomatik uyarlamalı çözünürlük açıldı (`--sabit-cozunurluk` ile kapatılabilir), `post.frag` ve `scene.frag` ağır döngüleri erken çıkış/4-tap PCF ile hafifletildi ve renkleri solduran eski ton eğrisi canlı filmik eğriyle değiştirildi. `llvmpipe` sabit `1280×720` benchmark'ında `%13–%19.5` hızlanma ölçüldü. [Ayrıntılar ve ölçümler](V99.md).
 
