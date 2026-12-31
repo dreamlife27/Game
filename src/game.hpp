@@ -635,6 +635,7 @@ void activate(){
  }
 }
 struct Speech {int face;const char*name,*line,*a,*b=nullptr,*c=nullptr,*d=nullptr;};
+#include "drill111.hpp"
 #include "living.hpp"
 #include "artisan.hpp"
 #include "relic.hpp"
@@ -703,7 +704,7 @@ Speech baseSpeech(){
   auto r=responses[story.phase-1];
   return {-1,"Kapı Bekçisi",questions[story.phase],r[0],r[1],r[2],r[3]};
  }
- case 28:return {-1,"Kara Duvar   /   Antrenman","İki Primus, ardından Bekçi'nin üç sınavı. Bu modda hikâye kaydın değişmez. Savaşta B ile güçlerini incele.","Norm   /   Akım ve alan hasarı","Künbit   /   Semboller ve denetim","Omnis   /   Tarama ve cihazlar"};
+ case 28:return {-1,"Kara Duvar   /   Antrenman","Üç yoldan biriyle Primus ve Bekçi'ye karşı savaş veya tek rakiple gard, karşı saldırı ve seri çalış. Hikâye kaydın değişmez.","Norm   /   Akım ve alan hasarı","Künbit   /   Semboller ve denetim","Omnis   /   Tarama ve cihazlar","Rehberli yakın dövüş talimi"};
  case 29:return {-1,"Eşik aşıldı",honest()?"İlk dürüst cevap. Üç kez bilmiyorum dedin. Bekçi sana bir yol açtı.":"Üç sınavı da geçtin. Duvar seni hatırlıyor.","Başka bir yol seç.","Aynı yolla tekrar dene.","Oyundan çık."};
  case 11:if(boss())return {-1,"Silinme Noktası","Adın henüz silinmedi. Bekçi, kaldığın sınavın sorusunu yeniden soracak. Primus devriyesi geri gelmez.","Bu aşamayı tekrar dene."};
  return {5,"Bağlantı koptu","Gözlerini açıyorsun. Devriye henüz suya basmadı. Kırmızı çizginin dışına çık ya da darbe anında kaçın.","Çatışmayı tekrar dene."};
@@ -742,7 +743,7 @@ const char*goalText();
 #include "age84_world.hpp"
 #include "spirit85.hpp"
 #include "realm86.hpp"
-Speech speech(){if(Realm86::owns(page))return Realm86::line();if(Spirit85::owns(page))return Spirit85::line();if(Age84::owned(page))return Age84::line();if(page==Stealth77::lawPage)return Stealth77::line();if(World76::owned(page))return World76::line();if(Life75::owned(page))return Life75::line();if(page==Border74::pg)return Border74::line();if(Frontier66::pageOwned(page))return Frontier66::line();if(City59::pageOwned(page))return City59::line();if(Slice58::live()&&page>=158&&page<=160)return Slice58::line();if(page==Lore47::logPage)return {-1,"Hikâye günlüğü","","Kapat"};auto base=baseSpeech();if(Lore47::beat>=0){auto t=Lore47::talk(base.face);if(Lore47::document())t.face=-1;return t;}return base;}
+Speech speech(){if(page==Drill111::summary)return Drill111::result();if(Realm86::owns(page))return Realm86::line();if(Spirit85::owns(page))return Spirit85::line();if(Age84::owned(page))return Age84::line();if(page==Stealth77::lawPage)return Stealth77::line();if(World76::owned(page))return World76::line();if(Life75::owned(page))return Life75::line();if(page==Border74::pg)return Border74::line();if(Frontier66::pageOwned(page))return Frontier66::line();if(City59::pageOwned(page))return City59::line();if(Slice58::live()&&page>=158&&page<=160)return Slice58::line();if(page==Lore47::logPage)return {-1,"Hikâye günlüğü","","Kapat"};auto base=baseSpeech();if(Lore47::beat>=0){auto t=Lore47::talk(base.face);if(Lore47::document())t.face=-1;return t;}return base;}
 int options(){auto s=speech();return s.d?4:s.c?3:s.b?2:1;}
 bool examine=false;
 float orbit=.49f,elevation=.085f,zoomFace=0;
@@ -836,6 +837,7 @@ void decide(int a){
  if(Scenes48::owns(oldPage)){Scenes48::apply(oldPage,a);return;}
  if(Evac25::pageOwned(oldPage)){Evac25::apply(oldPage,a);return;}
  if(oldPage==77||oldPage==78||oldPage==79){Polity23::apply(oldPage,a);return;}
+ if(oldPage==Drill111::summary){practice();if(!a){openPage(0);Drill111::start();}return;}
  if(oldPage>=70){Road::apply(oldPage,a);return;}
  if(zone==3&&oldPage>=60){Grove::resolve(oldPage,a);return;}
  switch(oldPage){
@@ -886,7 +888,7 @@ void decide(int a){
  case 9:battle();break;
  case 11:story=phaseStart;if(boss())startTrial(story.phase);else battle();break;
  case 27:verdict(a);break;
- case 28:story.path=a;story.origin=a;story.stage=6;story.herb=1;story.clue=1;battle();break;
+ case 28:if(a==3){Drill111::start();break;}story.path=a;story.origin=a;story.stage=6;story.herb=1;story.clue=1;battle();break;
  case 29:if(a==0)practice();else if(a==1){int path=route();practice();decide(path);}else running=false;break;
  case 12:earn(13,1,4,6);story.perk=a+1;story.stage=8;checkpoint();message(lessons[route()]);if(Slice58::live())openPage(Slice58::endPage);break;
  case 17:if(!a)openPage(18);break;
@@ -1012,6 +1014,7 @@ void hurt(float dmg,bool physical=false){
  if(physical){int mat=dmg>soak?Feel21::Flesh:Feel21::Armor;Audio::combat(1,mat,.63f,0,route());CombatFX::emit(hero+Y*1.22f,Feel21::color(mat),dmg>soak?12:18,2.4f,.32f,0);}
  else Audio::combat(6,Feel21::Spirit,.54f,0,route());
  if(!route()){energy(has(SIPHON)?26:13);pressure(4);}
+ if(hp<=0&&Drill111::active())hp=hpMax();
  if(hp<=0&&(has(HK3)||rpg.background==3)&&!g.spentLife){g.spentLife=1;hp=hpMax()*.3f;message("Darbe Emici    /    Hayattasın",1.7);}
  if(hp<=0&&Realm86::active()){Realm86::defeat();return;}
  if(hp<=0){tact=false;slowFx=0;openPage(zone==3?65:11);}
@@ -1177,7 +1180,7 @@ void combat(float dt){
   if(connecting&&swing<swingTime*.52f){
    connecting=false;
    if(Kit::ranged(Kit::weapon())){Chain105::clear();rangedStrike();}
-   else {unsigned contacts=0;bool touched=false;for(auto&e:foes)if(e.hp>0&&dxz(hero,e.pos)<(Kit::arms[Kit::weapon()].reach+Society::reachBonus(Kit::weapon())+(attackType?.32f:0))&&dot(norm(planar(e.pos-hero)),strikeDir)>(Kit::weapon()==3?.58f:-.14f)){
+   else {bool drillCounter=false;unsigned contacts=0;bool touched=false;for(auto&e:foes)if(e.hp>0&&dxz(hero,e.pos)<(Kit::arms[Kit::weapon()].reach+Society::reachBonus(Kit::weapon())+(attackType?.32f:0))&&dot(norm(planar(e.pos-hero)),strikeDir)>(Kit::weapon()==3?.58f:-.14f)){
     V stop;int mat;if(!traceSurface(hero+Y*1.17f,e.pos+Y*1.17f,stop,mat)){if(!touched)Feel21::contact(stop,mat,Feel21::Blocked,attackType,false);touched=true;continue;}
     touched=true;float dmg=(attackType?30:16)+(story.origin==2?5:0)+(combo==3?10:0);
     if(story.link&&route()==1&&story.style==2)dmg+=5;
@@ -1201,10 +1204,11 @@ void combat(float dt){
     dmg=mx(1,dmg+stat(ROOT)-7+Kit::arms[Kit::weapon()].hit+Society::damageBonus(Kit::weapon())+Artisan::bonus(Artisan::HASAR));
     Kit::fire(e,dmg);
     float before=e.hp;impact(e,dmg+Hybrid90::finish(e,false),.137,true);if(e.hp<before){
-     if(counter){Defense22::cancelRiposte();message("Karşı saldırı / +18 temel hasar",.95f);}
+     if(counter){drillCounter=true;Defense22::cancelRiposte();message("Karşı saldırı / +18 temel hasar",.95f);}
      contacts|=1u<<int(&e-foes);Relic::onHit(e,attackType!=0);Artisan::hitWear();}if(Society::s.mod[Kit::weapon()]==3&&e.hp<before)energy(attackType?6:3);if(route()==0)energy(attackType?19:14);
    }
    Chain105::resolve(contacts);
+   Drill111::contact(drillCounter);
    if(!touched){V from=hero+Y*1.16f,stop;int mat;float reach=Kit::arms[Kit::weapon()].reach+Society::reachBonus(Kit::weapon());if(!traceSurface(from,from+strikeDir*reach,stop,mat))Feel21::contact(stop,mat,Feel21::Blocked,attackType,false);}
    }
   }
@@ -1219,6 +1223,16 @@ void combat(float dt){
  InputBuf102::tick(dt);
  if(!tact&&actionCount&&attackCD<=0&&evade<=0&&Feel21::pending<0){
   int kind=actions[0];actions[0]=actions[1];actions[1]=actions[2];actionCount--;act(kind,true);
+ }
+ if(Drill111::active()){
+  Drill111::run.seconds+=dt;
+  if(Drill111::run.step==3&&Chain105::best==3){Drill111::finish();return;}
+  if(foes[0].hp<=0){
+   foes[0].hp=foes[0].maxHP;foes[0].death=0;foes[0].delay=1;
+   Defense22::cancelRiposte();
+  }
+  Defense22::enemyTick(0,dt);
+  return;
  }
  if(Realm86::hunting()){Realm86::hunt(dt);return;}
  if(boss()){trialAI(dt);if(page)return;}
@@ -1348,6 +1362,7 @@ void selectOption(int id,int direction=1){
  }
 }
 void keyDown(int code){
+ if(code==42&&Drill111::active()&&!overlay()){practice();return;}
  if(Realm86::active()&&!menu){if(code==62||code==66){message("Kayıt eşiğe güvenli dönüş konumuyla işlenir.");return;}if(journal&&code!=13&&code!=41)return;if(!overlay()&&!inFight()&&(code==39||code==69||code==67||code==17||code==38||code==63||code==64)){message("Bu işlem fiziksel dünyada yapılabilir.");return;}}
  if(!menu&&page==Lore47::logPage){Lore47::logKey(code);return;}
  if(code==67&&!overlay()&&!inFight()){Lore47::openLog();return;}

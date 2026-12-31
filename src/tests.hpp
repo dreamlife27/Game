@@ -518,3 +518,4 @@ void tests(bool save){
 #include "checks102.hpp"
 #include "checks105.hpp"
 #include "checks108.hpp"
+#include "checks111.hpp"

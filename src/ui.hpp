@@ -496,7 +496,17 @@ namespace UI {
   if(zone>=4){questHUD();return;}
   if(zone==3){wildHUD();return;}
   char s[136];
-  if(!boss()){rect(26,24,312,83,ink,.883);rect(26,24,3,83,accent);
+  if(Drill111::active()){
+   rect(26,24,346,92,ink,.92f);rect(26,24,3,92,accent);
+   snprintf(s,sizeof(s),"TALİM   %d / 3",Drill111::run.step);
+   headings(44,51,s);text(44,78,Drill111::hint(),16,ivory,2);
+   text(44,101,"Backspace / Yol seçimine dön",13,muted,2);
+   if(foes[0].wind>0){
+    float total=Defense22::tell(0);
+    line(44,108,305,lim(1-foes[0].wind/total),accent);
+    rect(349-305*.19f/total,106,2,8,green);
+   }
+  }else if(!boss()){rect(26,24,312,83,ink,.883);rect(26,24,3,83,accent);
   headings(46,55,chapter());text(46,86,goalText(),18,ivory,2);}
   evacHUD();
   if(Scenes48::rescueTask()&&Scenes48::s.rescue==3){rect(26,112,312,55,ink,.91);snprintf(s,sizeof(s),"İlkin   /   %d%%",int(Scenes48::s.progress/3*100));text(46,133,s,15,ivory,2);line(46,145,268,Scenes48::s.progress/3,green);if(Scenes48::suspicion>.02f)line(46,155,268,Scenes48::suspicion,blood);}

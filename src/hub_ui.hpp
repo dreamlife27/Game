@@ -18,7 +18,7 @@ void hubView(){
  }
  if(tab==HOME){
   float t=y-189;
-  text(x+4,t,Slice58::active?"V108 / KÜL VE KAYIT":"V108 / KARA DUVAR",13,accent,2,0,1.1);
+  text(x+4,t,Slice58::active?"V111 / KÜL VE KAYIT":"V111 / KARA DUVAR",13,accent,2,0,1.1);
   rect(x+207,t-5,144,1,accent,.59);diamond(x+358,t-5,4,accent);
   text(x-3,t+91,"VERAXIS",78,ivory,0,0,5.1);
   text(x+4,t+135,"KARA DUVAR",21,accent,2,0,8.6);
@@ -68,5 +68,5 @@ void hubView(){
  }else if(tab==SLOTS)text(x,y+492,pick<9?detail[pick]:"Her başlangıcın kendi kontrol noktası vardır.",15,muted);
  if(*Hub::error)text(w*.5,45,Hub::error,15,accent,2,1);
  text(x,h-35,"Yön tuşları veya fare     /     Enter   Seç     /     Esc   Geri",14,muted,2);
- text(w-49,h-35,"V 1 0 8     /     L I N U X",12,ivory,2,2,1.6);
+ text(w-49,h-35,"V 1 1 1     /     L I N U X",12,ivory,2,2,1.6);
 }

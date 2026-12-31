@@ -3,6 +3,9 @@
 ## Linux başlatıcısı
 `baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
 
+## V109–V111 — Rehberli yakın dövüş talimi
+Dövüş talimine tek rakipli bir ders eklendi. Gard, zamanında savuşturma, karşı saldırı ve üç isabet çalışılabilir. Sonuç ekranından ders tekrarlanabilir. [Ayrıntılar](V109-V111.md).
+
 ## V106–V108 — Hedefli karşı saldırı
 Savuşturma bonusu artık doğru hedefte tüketilir. Ayboynuz’un ilk darbesi bloklanabilir ve dengesi tekrar kırılabilir. Hedef işareti karşı saldırı süresini gösterir. [Savunma ve testler](V106-V108.md).
 

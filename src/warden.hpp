@@ -1,5 +1,6 @@
 // Echo of the AHG-09 encounter. Each threshold is a checkpoint before its answer.
 void practice(){
+ Drill111::run={};
  story=Memory{};for(auto &m:rpg.material)m=100;g.level=30;g.bp=60;g.gxp=120;for(auto &v:g.yp)v=60;story.stage=5;arena=true;skill=Effects{};fight=Trial{};book=false;
  hp=hpMax();guardBuff=0;charge=60;hitTimer=castTimer=evade=swing=redHit=slowFx=0;
  tact=tracking=journal=help=false;foes[0]=foes[1]=Foe{};

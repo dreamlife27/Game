@@ -101,7 +101,7 @@ void enemyTick(int j,float dt){
   else Audio::combat(0,Feel21::Air,.46f,Feel21::pan(e.pos),route());
   bool visible=(b.type==Ritual&&!Stealth77::tactical())||clearLine(p,hero+Y*1.12f);
   int outcome=Unblocked;
-  if(reaches&&visible){outcome=incoming(e,damage,b.type);}
+  if(reaches&&visible){outcome=incoming(e,damage,b.type);Drill111::defense(outcome);}
   else if(reaches&&!visible)intercepts++;
   b.recover=b.type==Heavy?.68f:b.type==Shot?.42f:.35f;
   e.delay=mx(e.delay,j?2.48f:b.type==Heavy?1.89f:1.36f);

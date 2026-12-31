@@ -70,5 +70,11 @@
 - [x] V107 ile Ayboynuz boynuz darbesine gard ve tekrar denge kırılması.
 - [x] V108 ile hedef üzerinde geri sayım ve denge göstergeleri.
 
+## [V109–V111 rehberli yakın dövüş talimi](V109-V111.md)
+- [x] V109 ile tek Primus karşısında gard alıştırması.
+- [x] V110 ile savuşturma zamanlaması ve hedefli karşı saldırı.
+- [x] V111 ile üç isabet, tur özeti ve yeniden deneme.
+- [ ] İlk kez oynayanlarla yönergelerin okunabilirliğini ve zamanlamayı değerlendir.
+
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.

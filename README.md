@@ -1,4 +1,4 @@
-# VERAXIS — Kara Duvar (Native V108)
+# VERAXIS — Kara Duvar (Native V111)
 
 Türk şamanizmi ve cyberpunk dünyasını birleştiren özgün aksiyon RPG prototipi. Bu kaynak ağacı C++17, SDL2 ve OpenGL kullanan sürümdür; Godot projesi değildir.
 
@@ -23,6 +23,7 @@ Derleme günlüğü `build/derle.log` dosyasındadır. İstenirse `bash derle.sh
 ## Test
 
 ```bash
+bash baslat.sh --test-111 --hafif --sessiz
 bash baslat.sh --test-108 --hafif --sessiz
 bash baslat.sh --test-105 --hafif --sessiz
 bash baslat.sh --test-102 --hafif --sessiz
@@ -34,6 +35,7 @@ bash baslat.sh --test-87 --hafif --sessiz
 ```
 
 - [Başlangıç ve kontroller](BASLA.md)
+- [V109–V111 rehberli yakın dövüş talimi](V109-V111.md)
 - [V106–V108 hedefli karşı saldırı](V106-V108.md)
 - [V103–V105 komut ve isabet takibi](V103-V105.md)
 - [V102 kombo ve düşman tepkileri](V102.md) · [V101 savaş animasyonları](V101.md)
