@@ -85,6 +85,7 @@ Speech talk(){
  }
 }
 void clean(){
+ clearSequence105();
  Age84::finishFight();
  Defense22::clear();
  encounter=-1;leash=0;story.stage=5;story.phase=0;

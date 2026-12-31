@@ -59,5 +59,11 @@
 - [x] `InputBuf102` (`110 ms`) savaş girdi tamponu ve süre aşımı / sıfırlama testleri (`src/game.hpp`, `src/checks102.hpp`).
 - [ ] Gerçek **GeForce 940M / Intel HD 520** donanımında canlı FPS ve savaş hissi testi.
 
+## [V103–V105 komut ve isabet takibi](V103-V105.md)
+- [x] V103 ile kare sınırında girdi zamanlaması ve bekleyen komutun iptali.
+- [x] V104 ile hedef başına isabet serisi ve tek ödül.
+- [x] V105 ile komut ve isabet sürelerinin savaş ekranında gösterimi.
+- [ ] GeForce 940M ve Intel HD 520 üzerinde farklı kare hızlarında giriş hissi ve okunabilirlik testi.
+
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.

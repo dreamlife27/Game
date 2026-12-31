@@ -3,6 +3,9 @@
 ## Linux başlatıcısı
 `baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
 
+## V103–V105 — Komut ve isabet takibi
+110 ms sınırındaki geçerli girdilerin kare sonunda silinmesi düzeltildi. Aynı hedefe üç yakın isabet nefes kazandırır. Savaş göstergesi bekleyen komutu ve seri süresini izler. [Ayrıntılar](V103-V105.md).
+
 ## V102 — Kombo 1/2/3, düşman sendeleme/ağır vuruş ve `110 ms` girdi tamponu
 4 yeni CC0 Mesh2Motion klibi (`SlashB`, `SlashC`, `HitChest`, `HeavySlam`) eklenip toplam 7 klip `src/m2m_actions_data.hpp` içine pişirildi. Oyuncu kombo 1/2/3 + ağır vuruş çeşitliliği, düşman/boss `HitChest` sendeleme ve `HeavySlam` saldırı animasyonları ile `InputBuf102` (`110 ms`) savaş girdi tamponu eklendi. [Ayrıntılar ve doğrulama](V102.md).
 

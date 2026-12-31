@@ -437,7 +437,20 @@ namespace UI {
     float x=a-160+i*160;rect(x-68,78+offset,136,32,{.12,.16,.19});
     text(x,100+offset,i<actionCount?actionNames[actions[i]]:"-",13,ivory,2,1);
    }
-  }else if(comboTime>0&&combo>=2){snprintf(s,80,"%d  VURUŞ",combo);text(w*.5,h-69,s,24,accent,0,1);}
+  }else if(InputBuf102::kind>=0||Chain105::best){
+   float center=w*.5f;
+   rect(center-108,h-74,216,40,ink,.91f);
+   if(InputBuf102::kind>=0){
+    const char* names[]={"Hafif","Ağır","Kaçın"};
+    snprintf(s,sizeof(s),"Sırada / %s",names[InputBuf102::kind]);
+    line(center-96,h-42,192,InputBuf102::timer/InputBuf102::Window,accent);
+   }else{
+    if(Chain105::best==3)snprintf(s,sizeof(s),"3 isabet / Nefes yenilendi");
+    else snprintf(s,sizeof(s),"Aynı hedef / %d / 3",Chain105::best);
+    line(center-96,h-42,192,Chain105::left/1.25f,green);
+   }
+   text(center,h-54,s,14,ivory,2,1);
+  }
  }
  #include "wild_ui.hpp"
  #include "road_ui.hpp"
@@ -466,7 +479,12 @@ namespace UI {
    rect(26,24,340,86,ink,.91f);rect(26,24,3,86,accent);headings(46,55,"KIRIK HAFIZA");text(46,84,Realm86::goal(),17,ivory,2);
    if(inFight()){combatHUD();ritualHUD();}else{marker(Realm86::target()+Y*1.7f,Realm86::goal(),accent,true);if(Realm86::s.progress<5)marker(Realm86Geo::exitAt+Y*2.4f,"Vardün eşiği",green,false);}
    if(const char* p=Realm86::prompt()){rect(w*.5f-230,h-102,460,33,ink,.9f);text(w*.5f,h-80,p,16,ivory,2,1);}
-   char a[80];snprintf(a,sizeof(a),"Can %.0f / %d   ·   Yankı %.0f%%",hp,hpMax(),Spirit85::s.resonance);text(46,132,a,14,green,2);if(noticeTime>0)text(w*.5f,h-35,notice,16,ivory,2,1);return;
+   char a[80];snprintf(a,sizeof(a),"Can %.0f / %d   ·   Yankı %.0f%%",hp,hpMax(),Spirit85::s.resonance);text(46,132,a,14,green,2);if(noticeTime>0){
+    float wide=length(notice,2,16,0)*.5f+14;
+    rect(w*.5f-wide,h-30,wide*2,28,ink,.90f);
+    text(w*.5f,h-11,notice,16,ivory,2,1);
+   }
+   return;
   }
   if(Border74::active()){borderHUD();return;}
   if(zone>=4){questHUD();return;}

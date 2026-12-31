@@ -76,6 +76,7 @@ namespace InputBuf102 {
  void push(int k){if(k>=0&&k<=2){kind=k;timer=Window;}}
  void tick(float dt){if(timer>0){timer=mx(0,timer-dt);if(timer<=0)kind=-1;}}
 }
+#include "chain105.hpp"
 bool tact=false,connecting=false,didParry=false;
 struct Foe{
  V pos,aim;float hp,maxHP,delay,wind,stun,hit,slash,stride,yaw,death;
@@ -107,8 +108,8 @@ void cursorMode(){
  bool pointer=Artisan::open||Kit::open||menu||page||journal||help||book||tree.open;
  SDL_SetRelativeMouseMode(pointer?0:1);SDL_ShowCursor(pointer?1:0);
 }
-void pauseGame(bool state){if(state){Feel21::cancel();Defense22::stop();if(Drum24::open)Drum24::close();}if(state&&!menu)choice=9;if(state)lookout=false;if(state&&Kit::open)Kit::key(41);if(state){Relic::cancel(false);Artisan::open=false;}if(state&&tree.open){tree.open=false;folio.mode=0;}menu=state;cursorMode();}
-void openPage(int state){if(Border74::active()&&state==71)return;if(state){Feel21::cancel();Defense22::stop();if(Drum24::open)Drum24::close();}page=state;answer=0;noticeTime=0;Lore47::onPage(state);cursorMode();}
+void pauseGame(bool state){if(state){InputBuf102::clear();Feel21::cancel();Defense22::stop();if(Drum24::open)Drum24::close();}if(state&&!menu)choice=9;if(state)lookout=false;if(state&&Kit::open)Kit::key(41);if(state){Relic::cancel(false);Artisan::open=false;}if(state&&tree.open){tree.open=false;folio.mode=0;}menu=state;cursorMode();}
+void openPage(int state){if(Border74::active()&&state==71)return;if(state){InputBuf102::clear();Feel21::cancel();Defense22::stop();if(Drum24::open)Drum24::close();}page=state;answer=0;noticeTime=0;Lore47::onPage(state);cursorMode();}
 #include "roots.hpp"
 #include "life.hpp"
 extern "C" char* SDL_GetPrefPath(const char*,const char*);
@@ -350,7 +351,7 @@ bool readGame(const char*file,bool allowLegacy){
  if(!craftLoaded)craft.stockTick=Society::clock(rec.seconds);
  Artisan::s=craft;Artisan::open=false;Relic::s=relic;Relic::resetRuntime();
  Road::pact=pact;Grove::w=rec;Grove::frontier=front;Road::s=progress;Road::data=ext;
- story=x;Realm86::s=realm86;Realm86::runtime();Spirit85::s=spirit85;Spirit85::runtime();Age84::s=age84;Age84::runtime();Stealth77::s=stealth77;Stealth77::runtime();World76::s=world76;Life75::s=life75;Life75::selected=Life75::bookID=-1;Border74::s=border74;Frontier66::s=frontier66;if(!woodland&&!progress.step)Grove::w.seconds=mx(frontier66.cityClock,float(soc.tick)*30.f);Chronicle49::s=chronicle;Scenes48::s=scenes;Scenes48::runtime();Lore47::s=lore;Lore47::clearRuntime();Raid24::resetRuntime();Raid24::s=raid;Evac25::s=evac;Evac25::runtime();if(!evacLoaded)Evac25::migrate();return true;
+ clearSequence105();story=x;Realm86::s=realm86;Realm86::runtime();Spirit85::s=spirit85;Spirit85::runtime();Age84::s=age84;Age84::runtime();Stealth77::s=stealth77;Stealth77::runtime();World76::s=world76;Life75::s=life75;Life75::selected=Life75::bookID=-1;Border74::s=border74;Frontier66::s=frontier66;if(!woodland&&!progress.step)Grove::w.seconds=mx(frontier66.cityClock,float(soc.tick)*30.f);Chronicle49::s=chronicle;Scenes48::s=scenes;Scenes48::runtime();Lore47::s=lore;Lore47::clearRuntime();Raid24::resetRuntime();Raid24::s=raid;Evac25::s=evac;Evac25::runtime();if(!evacLoaded)Evac25::migrate();return true;
 }
 bool canContinue(){
  restoredBackup=false;
@@ -392,7 +393,7 @@ void camera(){
  eye=pivot-d*lenCam;
 }
 void positionAt(V p){
- Kit::clearMotion();CombatFX::clear();Feel21::clear();Defense22::clear();InputBuf102::clear();practiceTime=0;connecting=false;
+ Kit::clearMotion();CombatFX::clear();Feel21::clear();Defense22::clear();clearSequence105();practiceTime=0;connecting=false;
  hero=p;hero.y=floorY(p);yaw=bodyAngle=0;faceLock=0;Motion26::reset();pitch=cameraMode==1?-.94:-.171;
  fov=cameraMode==1?47:55;walk=gaitPhase=bob=glide=speedMix=0;Anim35::reset();facing=-Z;moveDir={};stepWave.z=9;camera();shadowDirty=true;
 }
@@ -406,7 +407,7 @@ void battle(){
  if(story.trade&4)charge+=8;
  if(story.link&&route()==0&&story.lesson==1)charge+=10;
  charge=mn(100,charge);
- attackCD=dashCD=evade=iFrames=swing=comboTime=castTimer=hitTimer=faceLock=waitAction=0;InputBuf102::clear();
+ attackCD=dashCD=evade=iFrames=swing=comboTime=castTimer=hitTimer=faceLock=waitAction=0;clearSequence105();
  combo=actionCount=0;tracking=false;tact=connecting=false;redHit=slowFx=0;
  foes[0]={{-.68f,-.12f,2.5f},{},262,262,story.path==2?3.f:.85f,0,0,0,0,0,PI,0};
  foes[1]={{2.06f,-.12f,-.37f},{},177,177,3.15,0,0,0,0,0,PI,0};
@@ -438,6 +439,7 @@ void newMarket(){
  resumeGame();checkpoint();message(directRPG?"U   Karakter     O   Meslekler     /     Esma pazarın ilerisinde.":"İlk Temas    /    Kai pazarın ortasında.   P   Beceriler",4);
 }
 void reset(){
+ clearSequence105();
  Realm86::s=Realm86::State{};Realm86::runtime();Spirit85::s=Spirit85::State{};Spirit85::runtime();Age84::s=Age84::State{};Age84::runtime();Stealth77::s=Stealth77::State{};Stealth77::runtime();World76::s=World76::State{};Life75::s=Life75::State{};Life75::selected=Life75::bookID=-1;
  Border74::s=Border74::State{};
  Chronicle49::s=Chronicle49::State{};Frontier66::s=Frontier66::State{};
@@ -1023,7 +1025,7 @@ void tactical(){
  if(!inFight()||page)return;
  if(Age84::rhythm){message("Önce ritmi 0 ile bitir.",2);return;}
  if(!tact&&signal<3){message("Yetersiz sinyal",1);return;}
- tact=!tact;if(tact)Defense22::stop();
+ tact=!tact;if(tact){InputBuf102::clear();Defense22::stop();}
  if(tact){actionCount=0;if(route()==2&&signal>=8){energy(12);signal=mx(0,signal-8);}}
 }
 bool shotClear(V,V,V&);
@@ -1148,6 +1150,11 @@ void rangedStrike(){
 #include "boss87.hpp"
 void combat(float dt){
  Age84::tick(dt);if(page)return;
+ Chain105::tick(dt);
+ // A cooldown may end inside the last frame of the buffer. Compare against
+ // the remaining time at frame start, before subtracting the entire frame.
+ float wait103=InputBuf102::kind==2?dashCD:mx(attackCD-.012f,evade);
+ if(Defense22::guard||tact||actionCount)InputBuf102::clear();
  attackCD-=dt;dashCD-=dt;iFrames-=dt;evade-=dt;
  castTimer-=dt;hitTimer-=dt;comboTime-=dt;
  counterCut-=dt;if(!Defense22::guard&&Defense22::breakTime<=0)stamina=mn(100,stamina+dt*(trained(TRAVEL)?27.6:23)*(1+Artisan::bonus(Artisan::NEFES)*.01f)*Implant30::regen());
@@ -1169,8 +1176,8 @@ void combat(float dt){
   swing-=dt;
   if(connecting&&swing<swingTime*.52f){
    connecting=false;
-   if(Kit::ranged(Kit::weapon()))rangedStrike();
-   else {bool touched=false;for(auto&e:foes)if(e.hp>0&&dxz(hero,e.pos)<(Kit::arms[Kit::weapon()].reach+Society::reachBonus(Kit::weapon())+(attackType?.32f:0))&&dot(norm(planar(e.pos-hero)),strikeDir)>(Kit::weapon()==3?.58f:-.14f)){
+   if(Kit::ranged(Kit::weapon())){Chain105::clear();rangedStrike();}
+   else {unsigned contacts=0;bool touched=false;for(auto&e:foes)if(e.hp>0&&dxz(hero,e.pos)<(Kit::arms[Kit::weapon()].reach+Society::reachBonus(Kit::weapon())+(attackType?.32f:0))&&dot(norm(planar(e.pos-hero)),strikeDir)>(Kit::weapon()==3?.58f:-.14f)){
     V stop;int mat;if(!traceSurface(hero+Y*1.17f,e.pos+Y*1.17f,stop,mat)){if(!touched)Feel21::contact(stop,mat,Feel21::Blocked,attackType,false);touched=true;continue;}
     touched=true;float dmg=(attackType?30:16)+(story.origin==2?5:0)+(combo==3?10:0);
     if(story.link&&route()==1&&story.style==2)dmg+=5;
@@ -1192,18 +1199,21 @@ void combat(float dt){
     if(!attackType){skill.quick=1.72;plus.light=plus.streak>0?plus.light+1:1;plus.streak=3;if(has(READ))skill.focus=2.75;}
     dmg=mx(1,dmg+stat(ROOT)-7+Kit::arms[Kit::weapon()].hit+Society::damageBonus(Kit::weapon())+Artisan::bonus(Artisan::HASAR));
     Kit::fire(e,dmg);
-    float before=e.hp;impact(e,dmg+Hybrid90::finish(e,false),.137,true);if(e.hp<before){Relic::onHit(e,attackType!=0);Artisan::hitWear();}if(Society::s.mod[Kit::weapon()]==3&&e.hp<before)energy(attackType?6:3);if(route()==0)energy(attackType?19:14);
+    float before=e.hp;impact(e,dmg+Hybrid90::finish(e,false),.137,true);if(e.hp<before){contacts|=1u<<int(&e-foes);Relic::onHit(e,attackType!=0);Artisan::hitWear();}if(Society::s.mod[Kit::weapon()]==3&&e.hp<before)energy(attackType?6:3);if(route()==0)energy(attackType?19:14);
    }
+   Chain105::resolve(contacts);
    if(!touched){V from=hero+Y*1.16f,stop;int mat;float reach=Kit::arms[Kit::weapon()].reach+Society::reachBonus(Kit::weapon());if(!traceSurface(from,from+strikeDir*reach,stop,mat))Feel21::contact(stop,mat,Feel21::Blocked,attackType,false);}
    }
   }
  }
- InputBuf102::tick(dt);
  if(!tact&&InputBuf102::kind>=0&&Feel21::pending<0&&!Defense22::guard&&Defense22::breakTime<=0){
   int k=InputBuf102::kind;
   bool ready=(k==2)?(dashCD<=0):(attackCD<=.012f&&evade<=0);
-  if(ready){InputBuf102::clear();act(k,true);}
+  if(ready&&wait103<=InputBuf102::timer+.000001f){
+   InputBuf102::clear();act(k,true);
+  }
  }
+ InputBuf102::tick(dt);
  if(!tact&&actionCount&&attackCD<=0&&evade<=0&&Feel21::pending<0){
   int kind=actions[0];actions[0]=actions[1];actions[1]=actions[2];actionCount--;act(kind,true);
  }
