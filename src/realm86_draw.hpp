@@ -41,6 +41,7 @@ void draw(){
      circle(center,radius,.082f,golden*1.25f,56);
      circle(center,radius+.11f,.028f,c*.75f,56);
      circle(center,radius*frac,.048f,c*1.35f,48);
+     for(int k=0;k<4;k++){V d=flat(k*PI*.5f);streak(center+d*(radius-.14f),center+d*(radius+.24f),.042f,golden*1.35f);}
     };
     ring(e.aim);
     if(Realm86::phase87==3)ring(e.pos);

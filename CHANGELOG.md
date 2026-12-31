@@ -3,6 +3,9 @@
 ## Linux başlatıcısı
 `baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
 
+## V98 — Bağımsız ses kanalları, profil sürekliliği ve erişilebilirlik
+Ayarlar menüsüne `Efekt sesi / Müzik sesi / Ortam kanalı` (`%0–%100`) eklendi; eski 44-baytlık `profil47lore.cfg` ile tam uyumlu `AudioPref` eklentisi, duraklatma/menüde ses kısma ve `Ayboynuz` tehlike halkalarında renk körü dostu 4 yönlü çentikler uygulandı. [Ayrıntılar ve doğrulama](V98.md).
+
 ## V97 — Görsel okunabilirlik, Karis bloom, hibrit kombo ve güvenli ses
 Ruh düzlemi girişi ve muhafız/Ayboynuz kontrastı iyileştirildi, portal halka-kamera çakışması giderildi, `bloom.frag` Karis average yumuşak eşiğe yükseltildi, `Yankı Bağı` için dünya-içi halka ve ses/darbe geri bildirimi eklendi, `sound.hpp` içine bağımsız SFX/Müzik/Ortam kanalları ile `-1 dBTP` soft limiter kuruldu ve doğrulanmış derleyici uyarıları temizlendi. Kayıt düzeni bozulmadı. [Ayrıntılar ve doğrulama](V97.md).
 

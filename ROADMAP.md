@@ -27,7 +27,11 @@
 - [x] 5-tap Karis average soft-knee bloom (`shaders/bloom.frag`).
 - [x] `Yankı Bağı` ve `Ayboynuz` faz geçişlerinde ses/kıvılcım/hitstop geri bildirimi.
 - [x] `sound.hpp` bağımsız SFX/Müzik/Ortam kazançları ve `-1 dBTP` soft limiter + doğrulanmış derleyici uyarı temizliği.
-- [ ] Bağımsız ses kanalları için Ayarlar menüsü kaydırıcıları ve profil kaydı.
+
+## [V98 ses ayarları ve erişilebilirlik](V98.md)
+- [x] Bağımsız `Efekt sesi / Müzik sesi / Ortam kanalı` Ayarlar kaydırıcıları ve eski `profil47lore.cfg` uyumlu `AudioPref` eklentisi.
+- [x] Duraklatma/menüde yumuşak müzik/ortam kısma (`Audio::setPaused`).
+- [x] `Ayboynuz` tehlike halkalarında renk körü dostu 4 yönlü çentik işaretleri.
 
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.

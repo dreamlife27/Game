@@ -4,7 +4,7 @@ bool audioOn=true;
 float volume=1;
 namespace Audio {
  constexpr float truePeakCeiling=.89125f; // -1 dBTP safe loudness ceiling (GANG / EBU R128)
- float sfxGain=1.f,musicGain=1.f,ambientGain=1.f;
+ float sfxGain=1.f,musicGain=1.f,ambientGain=1.f,pauseScale=1.f,pauseTarget=1.f;
  inline float softLimit(float x){
   if(!std::isfinite(x))return 0.f;
   float a=fabsf(x);
@@ -19,6 +19,10 @@ namespace Audio {
   musicGain=lim(music,0.f,1.f);
   ambientGain=lim(ambient,0.f,1.f);
   if(audioDev)SDL_UnlockAudioDevice(audioDev);
+ }
+ inline void setPaused(bool paused){
+  pauseTarget=paused?.55f:1.f;
+  if(!audioDev)pauseScale=pauseTarget;
  }
  u32 state=932449;
  float noise(){state=state*1664525+1013904223;return float(state>>9)/4194304.f-1;}
@@ -185,12 +189,14 @@ namespace Audio {
     float amp=wall.gain*(.33f+.57f*wall.gain)/32768.f;
     int idx=2*sampleAt;
     if(wall.gain>.001f&&++sampleAt==frames)sampleAt=0;
-    float combatL=0,combatR=0;mixCombat(f,thump,combatL,combatR);combatL*=sfxGain;combatR*=sfxGain;Samples::mix(combatL,combatR);
-    float a=amb*ambientGain+sfx*sfxGain;
-    float ambR=amb*.91f+.052f*water*(wall.inside?0:1-wall.gain);
+    pauseScale+=(pauseTarget-pauseScale)*.0006f;
+    float combatL=0,combatR=0;mixCombat(f,thump,combatL,combatR);combatL*=sfxGain;combatR*=sfxGain;
+    float musicL=0,musicR=0;Samples::mix(musicL,musicR);
+    float a=amb*ambientGain*pauseScale+sfx*sfxGain;
+    float ambR=(amb*.91f+.052f*water*(wall.inside?0:1-wall.gain))*ambientGain*pauseScale;
     if(audioOn){
-     out[i*2]=volume*softLimit(a+combatL+(fault+amp*breaths[idx])*ambientGain*(1-.36f*wall.pan));
-     out[i*2+1]=volume*softLimit(combatR+ambR*ambientGain+sfx*sfxGain+(fault+amp*breaths[idx+1])*ambientGain*(1+.36f*wall.pan));
+     out[i*2]=volume*softLimit(a+combatL+musicL*pauseScale+(fault+amp*breaths[idx])*ambientGain*pauseScale*(1-.36f*wall.pan));
+     out[i*2+1]=volume*softLimit(combatR+musicR*pauseScale+ambR+sfx*sfxGain+(fault+amp*breaths[idx+1])*ambientGain*pauseScale*(1+.36f*wall.pan));
     }
     else out[i*2]=out[i*2+1]=0;
     step+=1.f/48000;pulse+=1.f/48000;clockTime+=1.f/48000;

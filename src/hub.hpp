@@ -10,10 +10,15 @@ const char* names[]={"Ana hikâye","İlk Temas","Lonca ve meslekler","Vardün","
 const char* detail[]={"Kuzey Obası     /     AHG-01","Batı Pazarı     /     AHG-02","Esma     /     Denge Borcu","Kadim Orman     /     Üç oba","Yol eğitimi     /     AHG-05","Kuzey Kapısı     /     AHG-07","Doğu patikası     /     AHG-09","Sarka     /     AHG-10 - 12","Kızıl Eşik     /     Kayıtsız"};
 const char* modes[]={"Hikâye","Dengeli","Zorlu"};
 const char* cams[]={"Omuz","Yüksek açı","Birinci şahıs"};
-const char* settingsList[]={"Zorluk","Görüntü","Kamera","Ortam sesi","Duvar paraziti","Tam ekran","Gölge","Yansıma","FPS göstergesi","Ses düzeyi","Fare hassasiyeti","Azaltılmış kamera hareketi","Düşük parlama","Geri dön"};
+const char* settingsList[]={"Zorluk","Görüntü","Kamera","Ortam sesi","Duvar paraziti","Tam ekran","Gölge","Yansıma","FPS göstergesi","Ses düzeyi","Fare hassasiyeti","Azaltılmış kamera hareketi","Düşük parlama","Efekt sesi","Müzik sesi","Ortam kanalı","Geri dön"};
 struct Pref{
  int code=11002,level=1,q=2,cam=0,sound=1,dist=1,full=0,mask=31,last=0,vol=5,speed=2;
 } pref;
+// Additive trailer kept separate from Pref so legacy 44-byte profil47lore.cfg files load cleanly.
+struct AudioPref{
+ int code=98001,sfx=5,music=5,ambient=5;
+ bool valid()const{return code==98001&&sfx>=0&&sfx<=5&&music>=0&&music<=5&&ambient>=0&&ambient<=5;}
+} audioPref;
 struct SlotInfo{int status=0,level=0,mins=0,step=0;bool backup=false;};
 SlotInfo info[9];
 void readProfile();
@@ -23,14 +28,20 @@ void readPrefs(){
  readProfile();
 }
 void readProfile(){
+ audioPref={};
  char path[4120];snprintf(path,sizeof(path),"%sprofil47lore.cfg",dir);
  FILE*f=fopen(path,"rb");if(!f){snprintf(path,sizeof(path),"%sprofil11.cfg",dir);f=fopen(path,"rb");}
  if(f){
   Pref v{};
-  if(fread(&v,sizeof(v),1,f)==1&&v.code==11002&&v.level>=0&&v.level<3&&v.q>=0&&v.q<3&&v.cam>=0&&v.cam<3&&v.last>=0&&v.last<=7)pref=v;
+  if(fread(&v,sizeof(v),1,f)==1&&v.code==11002&&v.level>=0&&v.level<3&&v.q>=0&&v.q<3&&v.cam>=0&&v.cam<3&&v.last>=0&&v.last<=7){
+   pref=v;
+   AudioPref ap{};
+   if(fread(&ap,sizeof(ap),1,f)==1&&ap.valid())audioPref=ap;
+  }
   fclose(f);
  }
  volume=std::clamp(pref.vol,1,5)*.2f;sensitivity=std::clamp(pref.speed,0,4);
+ Audio::setBuses(audioPref.sfx*.2f,audioPref.music*.2f,audioPref.ambient*.2f);
  latest=pref.last;difficulty=pref.level;quality=pref.q;distortion=pref.dist;cameraMode=pref.cam;audioOn=pref.sound;
  Feel21::reduced=(pref.mask&64)!=0;
  softFlash=(pref.mask&128)!=0;
@@ -39,6 +50,9 @@ void readProfile(){
 void savePrefs(){
  if(testing||!*dir)return;
  pref.vol=int(volume*5+.5);pref.speed=sensitivity;pref.level=difficulty;pref.q=quality;pref.dist=distortion;pref.cam=cameraMode;
+ audioPref.sfx=std::clamp(int(Audio::sfxGain*5+.5f),0,5);
+ audioPref.music=std::clamp(int(Audio::musicGain*5+.5f),0,5);
+ audioPref.ambient=std::clamp(int(Audio::ambientGain*5+.5f),0,5);
  if(!mutedCLI&&audioDev)pref.sound=audioOn;
  pref.full=fullscreen;pref.last=latest;pref.mask=(Feel21::reduced?64:0)|(softFlash?128:0);
  for(int i=1;i<=6;i++)pref.mask|=int(*flags[i])<<(i-1);
@@ -49,7 +63,7 @@ void savePrefs(){
   if(fd>=0){
    FILE*f=fdopen(fd,"wb");
    if(f){
-    bool ok=fwrite(&pref,sizeof(pref),1,f)==1&&!fflush(f)&&!fsync(fileno(f));
+    bool ok=fwrite(&pref,sizeof(pref),1,f)==1&&fwrite(&audioPref,sizeof(audioPref),1,f)==1&&!fflush(f)&&!fsync(fileno(f));
     if(fclose(f)==0&&ok&&rename(tmp,path)==0&&Save33::syncDirectory(path))return;
    }else close(fd);
    unlink(tmp);
@@ -107,7 +121,7 @@ void play(int i,bool force=false){
  else{reset();if(Slice58::live())Slice58::launch();else if(i==0)Scenes48::startOrResume();}
  pauseGame(false);savePrefs();
 }
-int rows(){return tab==HOME?4:tab==SLOTS?10:tab==PREFERENCES?14:2;}
+int rows(){return tab==HOME?4:tab==SLOTS?10:tab==PREFERENCES?17:2;}
 void select(int dx=1){
  if(tab==HOME){
   if(!pick)play(playing?slot():latest);
@@ -142,7 +156,22 @@ void select(int dx=1){
   if(pick==10)sensitivity=(sensitivity+5+dx)%5;
   if(pick==11)Feel21::reduced=!Feel21::reduced;
   if(pick==12)softFlash=!softFlash;
-  if(pick==13)set(HOME,2);
+  if(pick==13){
+   int v=(std::clamp(int(Audio::sfxGain*5+.5f),0,5)+6+dx)%6;
+   Audio::setBuses(v*.2f,Audio::musicGain,Audio::ambientGain);
+   Audio::event(1);
+  }
+  if(pick==14){
+   int v=(std::clamp(int(Audio::musicGain*5+.5f),0,5)+6+dx)%6;
+   Audio::setBuses(Audio::sfxGain,v*.2f,Audio::ambientGain);
+   Audio::event(1);
+  }
+  if(pick==15){
+   int v=(std::clamp(int(Audio::ambientGain*5+.5f),0,5)+6+dx)%6;
+   Audio::setBuses(Audio::sfxGain,Audio::musicGain,v*.2f);
+   Audio::event(1);
+  }
+  if(pick==16)set(HOME,2);
   savePrefs();
  }
 }
