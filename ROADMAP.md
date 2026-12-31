@@ -76,5 +76,10 @@
 - [x] V111 ile üç isabet, tur özeti ve yeniden deneme.
 - [ ] İlk kez oynayanlarla yönergelerin okunabilirliğini ve zamanlamayı değerlendir.
 
+## [V112–V114 talim zamanlaması](V112-V114.md)
+- [x] V112 ile yarı hız ve hız seçerek tekrar.
+- [x] V113 ile görsel zamanlama ve erken blok geri bildirimi.
+- [x] V114 ile normal ve destekli turlar için ayrı rekorlar.
+
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.

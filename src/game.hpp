@@ -837,7 +837,7 @@ void decide(int a){
  if(Scenes48::owns(oldPage)){Scenes48::apply(oldPage,a);return;}
  if(Evac25::pageOwned(oldPage)){Evac25::apply(oldPage,a);return;}
  if(oldPage==77||oldPage==78||oldPage==79){Polity23::apply(oldPage,a);return;}
- if(oldPage==Drill111::summary){practice();if(!a){openPage(0);Drill111::start();}return;}
+ if(oldPage==Drill111::summary){practice();if(a!=1){openPage(0);Drill111::start(a==2);}return;}
  if(oldPage>=70){Road::apply(oldPage,a);return;}
  if(zone==3&&oldPage>=60){Grove::resolve(oldPage,a);return;}
  switch(oldPage){
@@ -1261,7 +1261,7 @@ void update(float dt,const u8*k){
  if(lookout){elapsed+=dt;flight+=dt;return;}
  if(!menu&&!tree.open&&!journal&&!book&&!help){
   if(page){Kit::draw=mx(0,Kit::draw-dt/.44f);Kit::gesture=mx(0,Kit::gesture-dt);speedMix=mx(0,speedMix-dt*6);}
-  else if(!examine)Kit::tick(dt*(tact?.1f:1.f),k[225]||k[229]);
+  else if(!examine)Kit::tick(dt*(tact?.1f:Drill111::pace()),k[225]||k[229]);
  }
  if(tree.open&&!menu){tree.time+=dt;return;}
  if(examine&&!menu){
@@ -1286,7 +1286,8 @@ void update(float dt,const u8*k){
   else signal=mn(100,signal+dt*.6);
  }
  float real=dt;
- dt*=tact?.1f:1.f;faceLock=mx(0,faceLock-dt);Artisan::tick(dt);Relic::tick(dt);CombatFX::tick(dt);elapsed+=dt;flash=mx(0,flash-dt);stepWave.z+=dt;
+ if(tact&&Drill111::active())Drill111::run.assisted=true;
+ dt*=tact?.1f:Drill111::pace();faceLock=mx(0,faceLock-dt);Artisan::tick(dt);Relic::tick(dt);CombatFX::tick(dt);elapsed+=dt;flash=mx(0,flash-dt);stepWave.z+=dt;
  if(story.stage>=7)opened=mn(1,opened+dt*.71);
  for(int i=0;i<3;i++)if(story.stones&(1<<i))seal[i]=mn(1,seal[i]+dt*1.67);
  yaw+=(float(k[79])-k[80])*real*1.91;
@@ -1362,6 +1363,7 @@ void selectOption(int id,int direction=1){
  }
 }
 void keyDown(int code){
+ if(code==61&&Drill111::active()&&!overlay()){Drill111::toggle();return;}
  if(code==42&&Drill111::active()&&!overlay()){practice();return;}
  if(Realm86::active()&&!menu){if(code==62||code==66){message("Kayıt eşiğe güvenli dönüş konumuyla işlenir.");return;}if(journal&&code!=13&&code!=41)return;if(!overlay()&&!inFight()&&(code==39||code==69||code==67||code==17||code==38||code==63||code==64)){message("Bu işlem fiziksel dünyada yapılabilir.");return;}}
  if(!menu&&page==Lore47::logPage){Lore47::logKey(code);return;}

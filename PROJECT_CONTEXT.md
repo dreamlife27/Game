@@ -1,5 +1,5 @@
 # VERAXIS / Kara Duvar — Kalıcı proje bağlamı
-Son doğrulanmış oynanabilir taban V111. V86 kaynak tabanı v86-native etiketiyle izlenir. GitHub ilk yüklemesinde ham RGB dokulardaki anahtar benzeri bayt dizileri temizlendi. Bu belge yeni sohbetlerde projeyi devralmak için kullanılır.
+Son doğrulanmış oynanabilir taban V114. V86 kaynak tabanı v86-native etiketiyle izlenir. GitHub ilk yüklemesinde ham RGB dokulardaki anahtar benzeri bayt dizileri temizlendi. Bu belge yeni sohbetlerde projeyi devralmak için kullanılır.
 
 ## Kimlik
 Doğukan'ın özgün Türk şamanizmi + cyberpunk mitolojik aksiyon RPG'si. 2.5D/3B; omuz, yüksek açı ve birinci kişi kamera seçenekleri. Tek kıta/üç bölge hedefi, Kara Duvar, Omnis, Norm (Künbit), Veri Rahipleri, Çarklar, Dişliler, Buglar. Referanslar yalnızca tasarım kalitesi ve tür özelliği için: Dishonored, Cyberpunk 2077, Transistor, Hyper Light Drifter, SOMA, Hades, Signalis, Observer. Mevcut depo Godot değil; C++17 native özel motor.
@@ -28,7 +28,8 @@ Doğukan'ın özgün Türk şamanizmi + cyberpunk mitolojik aksiyon RPG'si. 2.5D
 - V103–V105 sürümü V102'nin 110 ms tamponunu kare sınırında düzeltir. src/chain105.hpp hedef başına gerçek isabetleri sayar. Üç yakın isabette en fazla 8 nefes kazanılır. src/checks105.hpp ve V103-V105.md ayrıntıları içerir. Kayıt şeması değişmedi.
 - V106–V108 ile Defense22 karşı saldırı hedefini izler. Ayboynuz ilk fazda ağır fiziksel darbe, diğer fazlarda gardı aşan ritüel kullanır. src/boss87.hpp ortak denge zamanlayıcısını çağırır. V106-V108.md ve src/checks108.hpp ayrıntıları içerir. Kayıt düzeni değişmedi.
 - V109–V111 ile Dövüş talimi ekranına dördüncü seçenek eklendi. src/drill111.hpp oturum içi gard, savuşturma ve üç isabet dersini yönetir. V109-V111.md ve src/checks111.hpp ayrıntıları içerir. Hikâye kaydı değişmez.
+- V112–V114 ile rehberli talimde F4 yarı hız, gard zamanlaması ve ayrı oturum rekorları var. Drill111::best yalnızca bellekte tutulur. src/checks114.hpp ile sınanır.
 - Yeni seslendirme/AAA modelleri veya tam açık dünya streaming yok. Şehir geçidi bir yürünebilir koridor/ayrı sahne. Sanat ve ruh düşmanları prosedürel prototip; NPC'ler serbest üretken AI değil. Yaratıcı hedefler ile uygulanmış özellikler birbirine karıştırılmamalı.
 
 ## Sonraki oturum
-Önce mevcut HEAD ve dosyaları doğrula; README.md ile BASLA.md'yi aç; V109-V111.md, V106-V108.md, V103-V105.md, V102.md, V101.md, V100.md, V99.md, V98.md, V97.md, V94-V96.md, V91-V93.md, V88-V90.md, V87.md, V86.md, V85.md, V78-V84.md ile ilgili kaynakları incele. V111 sonrası için ROADMAP.md sürekli hedeflerini ve güncel kullanıcı önceliğini kontrol et. GDD.md tasarım özeti ve hedefler; orijinal GDD geldiğinde karşılaştır. Gerçek test ve commit ile bitir.
+Önce mevcut HEAD ve dosyaları doğrula; README.md ile BASLA.md'yi aç; V112-V114.md, V109-V111.md, V106-V108.md, V103-V105.md, V102.md, V101.md, V100.md, V99.md, V98.md, V97.md, V94-V96.md, V91-V93.md, V88-V90.md, V87.md, V86.md, V85.md, V78-V84.md ile ilgili kaynakları incele. V114 sonrası için ROADMAP.md sürekli hedeflerini ve güncel kullanıcı önceliğini kontrol et. GDD.md tasarım özeti ve hedefler; orijinal GDD geldiğinde karşılaştır. Gerçek test ve commit ile bitir.

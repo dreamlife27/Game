@@ -14,7 +14,7 @@ void input(bool down,float dt){
  if(!down){guard=false;requiresRelease=false;window=0;}
  else if(guard&&stamina<=4){breakGuard();}
  else if(!requiresRelease&&guardReady()){
-  if(!guard&&pressed){window=.19f;Audio::combat(0,Feel21::Metal,.30f,0,route());}
+  if(!guard&&pressed){Drill111::guardPressed();window=.19f;Audio::combat(0,Feel21::Metal,.30f,0,route());}
   guard=true;guardDir=flat(yaw-PI*.5f);
   stamina=mx(0,stamina-dt*7.2f);
   if(stamina<=4)breakGuard();
@@ -116,6 +116,7 @@ void enemyTick(int j,float dt){
  bool ranged=j!=0;
  float reach=ranged?8.25f:2.32f;
  if(e.delay<=0&&dist<reach&&(los||(shade&&j))&&!otherWinding){
+  if(Drill111::active())Drill111::run.leadMs=-1;
   b.attacks++;b.type=ranged?(shade?Ritual:Shot):(b.attacks%3==0?Heavy:Light);
   b.windTotal=b.type==Ritual?1.58f:b.type==Shot?1.18f:b.type==Heavy?1.24f:.79f;
   e.wind=b.windTotal;e.aim=b.type==Ritual?hero:e.pos+dir*(ranged?10.f:b.type==Heavy?3.0f:2.58f);

@@ -3,6 +3,9 @@
 ## Linux başlatıcısı
 `baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
 
+## V112–V114 — Talimde zamanlama ve rekorlar
+Rehberli talime F4 ile yarı hız, renkli zamanlama çubuğu ve milisaniye geri bildirimi eklendi. Normal ve destekli turların oturum rekorları ayrı tutuluyor. [Ayrıntılar](V112-V114.md)
+
 ## V109–V111 — Rehberli yakın dövüş talimi
 Dövüş talimine tek rakipli bir ders eklendi. Gard, zamanında savuşturma, karşı saldırı ve üç isabet çalışılabilir. Sonuç ekranından ders tekrarlanabilir. [Ayrıntılar](V109-V111.md).
 
