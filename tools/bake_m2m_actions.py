@@ -20,6 +20,10 @@ CLIPS = [
     ("Slash", "m2m_sword-regular-a-30hz.bvh", -0.14, 0.55),
     ("Block", "m2m_sword-block-30hz.bvh", -0.12, 0.55),
     ("Roll", "m2m_roll-30hz.bvh", -0.32, 0.45),
+    ("SlashB", "m2m_sword-regular-b-30hz.bvh", -0.14, 0.55),
+    ("SlashC", "m2m_sword-regular-c-30hz.bvh", -0.16, 0.55),
+    ("HitChest", "m2m_hit-chest-30hz.bvh", -0.10, 0.50),
+    ("HeavySlam", "m2m_two-handed-overhead-slam-30hz.bvh", -0.18, 0.55),
 ]
 SAMPLES = 32
 FEATURES = 18

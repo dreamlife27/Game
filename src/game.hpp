@@ -69,6 +69,13 @@ float hp=100,charge=0,signal=100,stamina=100;
 float attackCD=0,dashCD=0,evade=0,iFrames=0,swing=0,swingTime=0,comboTime=0,castTimer=0,hitTimer=0,damage=0,faceLock=0,waitAction=0;
 float guardBuff=0,practiceTime=0;
 int combo=0,attackType=0,actionCount=0,actions[3]={},potions=1;
+namespace InputBuf102 {
+ constexpr float Window=.11f;
+ int kind=-1;float timer=0;
+ void clear(){kind=-1;timer=0;}
+ void push(int k){if(k>=0&&k<=2){kind=k;timer=Window;}}
+ void tick(float dt){if(timer>0){timer=mx(0,timer-dt);if(timer<=0)kind=-1;}}
+}
 bool tact=false,connecting=false,didParry=false;
 struct Foe{
  V pos,aim;float hp,maxHP,delay,wind,stun,hit,slash,stride,yaw,death;
@@ -385,7 +392,7 @@ void camera(){
  eye=pivot-d*lenCam;
 }
 void positionAt(V p){
- Kit::clearMotion();CombatFX::clear();Feel21::clear();Defense22::clear();practiceTime=0;connecting=false;
+ Kit::clearMotion();CombatFX::clear();Feel21::clear();Defense22::clear();InputBuf102::clear();practiceTime=0;connecting=false;
  hero=p;hero.y=floorY(p);yaw=bodyAngle=0;faceLock=0;Motion26::reset();pitch=cameraMode==1?-.94:-.171;
  fov=cameraMode==1?47:55;walk=gaitPhase=bob=glide=speedMix=0;Anim35::reset();facing=-Z;moveDir={};stepWave.z=9;camera();shadowDirty=true;
 }
@@ -399,7 +406,7 @@ void battle(){
  if(story.trade&4)charge+=8;
  if(story.link&&route()==0&&story.lesson==1)charge+=10;
  charge=mn(100,charge);
- attackCD=dashCD=evade=iFrames=swing=comboTime=castTimer=hitTimer=faceLock=waitAction=0;
+ attackCD=dashCD=evade=iFrames=swing=comboTime=castTimer=hitTimer=faceLock=waitAction=0;InputBuf102::clear();
  combo=actionCount=0;tracking=false;tact=connecting=false;redHit=slowFx=0;
  foes[0]={{-.68f,-.12f,2.5f},{},262,262,story.path==2?3.f:.85f,0,0,0,0,0,PI,0};
  foes[1]={{2.06f,-.12f,-.37f},{},177,177,3.15,0,0,0,0,0,PI,0};
@@ -1087,7 +1094,9 @@ void act(int kind,bool queued=false){
  }
  if(kind==2){
   float cost=(story.perk==3?9:18)-3*trained(FLEET);
-  if(dashCD>0||stamina<cost)return;
+  if(dashCD>0){if(!queued)InputBuf102::push(2);return;}
+  if(stamina<cost)return;
+  InputBuf102::clear();
   Feel21::cancel();Defense22::guard=false;Defense22::window=0;Defense22::requiresRelease=Defense22::held;stamina-=cost;evade=.25;iFrames=.34;didParry=false;dashCD=story.origin==1||(story.link&&route()==1&&story.style==3)?.47:.66;
   dashCD*=(trained(FLEET)?.75f:1.f)*(1-.04f*(stat(REFLEXES)-5));
   evadeDir=len(moveDir)>.1?moveDir:-facing;skill.dodged=1.52;if(!route())energy(8);Audio::event(5);return;
@@ -1097,7 +1106,8 @@ void act(int kind,bool queued=false){
   if(has(FAST))plus.fast=3;
   potions--;float old=hp;hp=mn(hpMax(),hp+39+14*trained(FIRSTAID)+equipped(HEALER)+Artisan::bonus(Artisan::SIFA));char msg[84];snprintf(msg,sizeof(msg),"Şifa otu    /    +%.0f can",hp-old);message(msg,.86);Audio::event(1);return;
  }
- if(attackCD>.012||evade>0||Feel21::pending>=0||Defense22::guard||Defense22::breakTime>0)return;
+ if(attackCD>.012||evade>0||Feel21::pending>=0||Defense22::guard||Defense22::breakTime>0){if(!queued&&kind<=1&&!Defense22::guard)InputBuf102::push(kind);return;}
+ InputBuf102::clear();
  int id=Defense22::target(closest());if(id<0)return;
  V to=planar(foes[id].pos-hero);
  if(kind==3||kind>=5){strikeDir=norm(to);usePower(slotFor(kind),id);if(Feel21::pending>=0||castTimer>.0f)faceLock=.25f;return;}
@@ -1187,6 +1197,12 @@ void combat(float dt){
    if(!touched){V from=hero+Y*1.16f,stop;int mat;float reach=Kit::arms[Kit::weapon()].reach+Society::reachBonus(Kit::weapon());if(!traceSurface(from,from+strikeDir*reach,stop,mat))Feel21::contact(stop,mat,Feel21::Blocked,attackType,false);}
    }
   }
+ }
+ InputBuf102::tick(dt);
+ if(!tact&&InputBuf102::kind>=0&&Feel21::pending<0&&!Defense22::guard&&Defense22::breakTime<=0){
+  int k=InputBuf102::kind;
+  bool ready=(k==2)?(dashCD<=0):(attackCD<=.012f&&evade<=0);
+  if(ready){InputBuf102::clear();act(k,true);}
  }
  if(!tact&&actionCount&&attackCD<=0&&evade<=0&&Feel21::pending<0){
   int kind=actions[0];actions[0]=actions[1];actions[1]=actions[2];actionCount--;act(kind,true);

@@ -53,5 +53,11 @@
 - [x] `--test-101` / `--capture-101` çekili kılıç görsel doğrulaması + `--test-motion36/35/100/97/87/86` regresyonları.
 - [ ] Gerçek **GeForce 940M / Intel HD 520** donanımında canlı FPS ve oynanış hissi testi.
 
+## [V102 kombo, düşman tepkileri ve `110 ms` girdi tamponu](V102.md)
+- [x] 4 yeni CC0 Mesh2Motion klibi (`SlashB`, `SlashC`, `HitChest`, `HeavySlam`) — toplam 7 pişmiş savaş/eylem klibi.
+- [x] Oyuncu kombo 1/2/3 + ağır vuruş çeşitliliği ve düşman/boss `HitChest` sendeleme / `HeavySlam` saldırısı (`src/rig.hpp`).
+- [x] `InputBuf102` (`110 ms`) savaş girdi tamponu ve süre aşımı / sıfırlama testleri (`src/game.hpp`, `src/checks102.hpp`).
+- [ ] Gerçek **GeForce 940M / Intel HD 520** donanımında canlı FPS ve savaş hissi testi.
+
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.

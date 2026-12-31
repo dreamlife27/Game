@@ -174,17 +174,24 @@ struct Pose {
   Mocap36::Features36 capture{};
   if(capture36)capture=Mocap36::locomotion(phase,natural,run,sneak,pivot,elapsed,identity36,player);
   bool useM2M=player&&Anim35::enabled&&M2MActions::enabled&&!Raid24::active&&!Drum24::open&&!Kit::open&&!smith;
+  bool enemyM2M=enemy&&Anim35::enabled&&M2MActions::enabled&&!Raid24::active;
   float slashW=useM2M&&!ranged&&!thrust&&cut>.01f?Grove::fade(cut/.22f):0.f;
   float blockW=useM2M&&!ranged?lim(guard22*(1.f-slashW)):0.f;
   float rollW=useM2M&&evade>.001f?lim(drop):0.f;
-  M2MActions::Pose m2mSlash=slashW>0?M2MActions::sample(M2MActions::Slash,u):M2MActions::Pose{};
+  int slashClip=heavy?M2MActions::HeavySlam:combo==2?M2MActions::SlashB:combo==3?M2MActions::SlashC:M2MActions::Slash;
+  float slashMirror=(slashClip==M2MActions::Slash&&swingSide<0)?-1.f:1.f;
+  M2MActions::Pose m2mSlash=slashW>0?M2MActions::sample(slashClip,u):M2MActions::Pose{};
   M2MActions::Pose m2mBlock=blockW>0?M2MActions::sample(M2MActions::Block,.50f):M2MActions::Pose{};
   M2MActions::Pose m2mRoll=rollW>0?M2MActions::sample(M2MActions::Roll,1.f-lim(evade/.25f)):M2MActions::Pose{};
-  float m2mPelvis=m2mSlash.pelvisY()*slashW*.50f+m2mBlock.pelvisY()*blockW*.40f+m2mRoll.pelvisY()*rollW*.28f;
-  float m2mSpineP=m2mSlash.spinePitch()*slashW*.34f+m2mBlock.spinePitch()*blockW*.38f+m2mRoll.spinePitch()*rollW*.48f;
-  float m2mSpineR=m2mSlash.spineRoll()*swingSide*slashW*.35f+m2mBlock.spineRoll()*blockW*.35f+m2mRoll.spineRoll()*rollW*.35f;
-  float m2mTwist=m2mSlash.shoulderTwist()*swingSide*slashW*.42f+m2mBlock.shoulderTwist()*blockW*.28f+m2mRoll.shoulderTwist()*rollW*.25f;
-  float m2mHeadP=m2mSlash.headPitch()*slashW*.32f+m2mBlock.headPitch()*blockW*.25f+m2mRoll.headPitch()*rollW*.42f;
+  float eHitW=enemyM2M&&hurt>.02f?lim(hurt):0.f;
+  float eSlamW=enemyM2M&&(wind>.02f||cut>.02f)?lim(mx(wind,cut)*(1.f-eHitW*.7f)):0.f;
+  M2MActions::Pose m2mEHit=eHitW>0?M2MActions::sample(M2MActions::HitChest,1.f-hurt):M2MActions::Pose{};
+  M2MActions::Pose m2mESlam=eSlamW>0?M2MActions::sample(M2MActions::HeavySlam,cut>.02f?.48f+cut*.48f:wind*.48f):M2MActions::Pose{};
+  float m2mPelvis=m2mSlash.pelvisY()*slashW*.50f+m2mBlock.pelvisY()*blockW*.40f+m2mRoll.pelvisY()*rollW*.28f+m2mEHit.pelvisY()*eHitW*.35f+m2mESlam.pelvisY()*eSlamW*.35f;
+  float m2mSpineP=m2mSlash.spinePitch()*slashW*.34f+m2mBlock.spinePitch()*blockW*.38f+m2mRoll.spinePitch()*rollW*.48f+m2mEHit.spinePitch()*eHitW*.65f+m2mESlam.spinePitch()*eSlamW*.45f;
+  float m2mSpineR=m2mSlash.spineRoll()*slashMirror*slashW*.35f+m2mBlock.spineRoll()*blockW*.35f+m2mRoll.spineRoll()*rollW*.35f+m2mEHit.spineRoll()*eHitW*.4f+m2mESlam.spineRoll()*eSlamW*.3f;
+  float m2mTwist=m2mSlash.shoulderTwist()*slashMirror*slashW*.42f+m2mBlock.shoulderTwist()*blockW*.28f+m2mRoll.shoulderTwist()*rollW*.25f+m2mEHit.shoulderTwist()*eHitW*.4f+m2mESlam.shoulderTwist()*eSlamW*.45f;
+  float m2mHeadP=m2mSlash.headPitch()*slashW*.32f+m2mBlock.headPitch()*blockW*.25f+m2mRoll.headPitch()*rollW*.42f+m2mEHit.headPitch()*eHitW*.55f+m2mESlam.headPitch()*eSlamW*.32f;
   float weight36=capture36?(player?(1-Grove::fade(cut/.32f))*(1-Grove::fade(drop/.3f)):1.f):0.f;
   float pelvis36=Gait19::pelvis(phase,run);
   if(capture36)pelvis36=lerp(pelvis36,.018f+lim(capture.v[0],-.055f,.065f),weight36*.78f);
@@ -306,7 +313,11 @@ struct Pose {
     goal=mix(goal,V{-.153f*s,-.167f+.148f*nod,.392f},gesture);
     if(shade)goal={s*.158f,wind*.56f-.27f,.28f+.27f*wind};
    }
-   if(k>0&&enemy)goal={.048f-.48f*cut,-.185f+.46f*wind+cut*.31f,.409f+.205f*cut-.08f*wind};
+   if(k>0&&enemy){
+    goal={.048f-.48f*cut,-.185f+.46f*wind+cut*.31f,.409f+.205f*cut-.08f*wind};
+    if(eSlamW>0)goal=mix(goal,m2mESlam.wrist(1),eSlamW*.45f);
+    if(eHitW>0)goal=mix(goal,m2mEHit.wrist(1),eHitW*.40f);
+   }
    if(k<0&&player){
     goal=mix(goal,V{-.056f,.058f,.653f},cast);
     goal=mix(goal,V{.186f,-.391f,.58f},take);
@@ -340,7 +351,7 @@ struct Pose {
      V carry={.11f+.028f*weightShift,-.40f+.12f*run,.13f-leg*.28f+.08f*run};
      stance=mix(carry,stance,mx(windup*recover,inFight()?.38f:0.f));
     }
-    if(slashW>0){V sw=m2mSlash.wrist(1);sw.x*=swingSide;stance=mix(stance,sw,slashW*.52f);}
+    if(slashW>0){V sw=m2mSlash.wrist(1);sw.x*=slashMirror;stance=mix(stance,sw,slashW*.52f);}
     if(guard22>0){stance=mix(stance,V{-.14f,.015f,.43f},guard22);if(blockW>0)stance=mix(stance,m2mBlock.wrist(1),blockW*.46f);}
     if(rollW>0)stance=mix(stance,m2mRoll.wrist(1),rollW*.45f);
     if(Kit::open&&!thrust)stance={.066f,-.279f,.263f};

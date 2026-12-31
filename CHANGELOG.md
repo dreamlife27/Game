@@ -3,6 +3,9 @@
 ## Linux başlatıcısı
 `baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
 
+## V102 — Kombo 1/2/3, düşman sendeleme/ağır vuruş ve `110 ms` girdi tamponu
+4 yeni CC0 Mesh2Motion klibi (`SlashB`, `SlashC`, `HitChest`, `HeavySlam`) eklenip toplam 7 klip `src/m2m_actions_data.hpp` içine pişirildi. Oyuncu kombo 1/2/3 + ağır vuruş çeşitliliği, düşman/boss `HitChest` sendeleme ve `HeavySlam` saldırı animasyonları ile `InputBuf102` (`110 ms`) savaş girdi tamponu eklendi. [Ayrıntılar ve doğrulama](V102.md).
+
 ## V101 — CC0 Mesh2Motion savaş ve kaçınma animasyonları
 `SanatKaynaklari/Mesh2Motion/` altındaki `Slash`, `Block` ve `Roll` CC0 klipleri `Z`-up → `Y`-up eksen düzeltmesiyle `tools/bake_m2m_actions.py` tarafından `src/m2m_actions_data.hpp` içine pişirildi ve `src/m2m_actions.hpp` + `src/rig.hpp` ile oyuncu savurma (kombo aynalamalı), yüksek blok ve alçak kaçınma animasyonlarına bağlandı (`--no-m2m-actions` ile kapatılabilir). Mevcut CMU `Mocap36` klipleri ve kayıt yuvaları korundu. [Ayrıntılar ve doğrulama](V101.md).
 

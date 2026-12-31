@@ -13,5 +13,9 @@ Bu klasördeki `30 Hz` `.bvh` klipleri [Mesh2Motion/mesh2motion-app](https://git
 | `m2m_sword-regular-a-30hz.bvh` | 11 | 0.37 s | Kılıç saldırı vuruşu |
 | `m2m_sword-block-30hz.bvh` | 30 | 1.00 s | Savunma / blok duruşu |
 | `m2m_roll-30hz.bvh` | 45 | 1.50 s | Kaçınma yuvarlanması |
+| `m2m_sword-regular-b-30hz.bvh` | 14 | 0.47 s | Kombo 2 geniş yatay savurma |
+| `m2m_sword-regular-c-30hz.bvh` | 41 | 1.37 s | Kombo 3 bitiriş savurması |
+| `m2m_hit-chest-30hz.bvh` | 10 | 0.33 s | Düşman göğüs darbesi / sendeleme |
+| `m2m_two-handed-overhead-slam-30hz.bvh` | 44 | 1.47 s | Ağır saldırı / düşman baş üstü darbesi |
 
-> Not: Bu klipler henüz `src/mocap36_data.hpp` içine pişirilmedi; mevcut CMU `Mocap36` verisi korundu. Yeni bir klibi oyuna pişirmek için `tools/mocap36.py` içindeki `CLIPS` listesine ekleyip `python3 tools/mocap36.py` çalıştırabilirsiniz.
+> Not: `tools/bake_m2m_actions.py` bu klasördeki 7 savaş/eylem klibini `src/m2m_actions_data.hpp` içine pişirmiştir (`Y`-up eksen düzeltmeli). Mevcut CMU `Mocap36` verisi korunmuştur.
