@@ -173,6 +173,18 @@ struct Pose {
   int identity36=Living::activeID>=0?Living::activeID:who*13+index;
   Mocap36::Features36 capture{};
   if(capture36)capture=Mocap36::locomotion(phase,natural,run,sneak,pivot,elapsed,identity36,player);
+  bool useM2M=player&&Anim35::enabled&&M2MActions::enabled&&!Raid24::active&&!Drum24::open&&!Kit::open&&!smith;
+  float slashW=useM2M&&!ranged&&!thrust&&cut>.01f?Grove::fade(cut/.22f):0.f;
+  float blockW=useM2M&&!ranged?lim(guard22*(1.f-slashW)):0.f;
+  float rollW=useM2M&&evade>.001f?lim(drop):0.f;
+  M2MActions::Pose m2mSlash=slashW>0?M2MActions::sample(M2MActions::Slash,u):M2MActions::Pose{};
+  M2MActions::Pose m2mBlock=blockW>0?M2MActions::sample(M2MActions::Block,.50f):M2MActions::Pose{};
+  M2MActions::Pose m2mRoll=rollW>0?M2MActions::sample(M2MActions::Roll,1.f-lim(evade/.25f)):M2MActions::Pose{};
+  float m2mPelvis=m2mSlash.pelvisY()*slashW*.50f+m2mBlock.pelvisY()*blockW*.40f+m2mRoll.pelvisY()*rollW*.28f;
+  float m2mSpineP=m2mSlash.spinePitch()*slashW*.34f+m2mBlock.spinePitch()*blockW*.38f+m2mRoll.spinePitch()*rollW*.48f;
+  float m2mSpineR=m2mSlash.spineRoll()*swingSide*slashW*.35f+m2mBlock.spineRoll()*blockW*.35f+m2mRoll.spineRoll()*rollW*.35f;
+  float m2mTwist=m2mSlash.shoulderTwist()*swingSide*slashW*.42f+m2mBlock.shoulderTwist()*blockW*.28f+m2mRoll.shoulderTwist()*rollW*.25f;
+  float m2mHeadP=m2mSlash.headPitch()*slashW*.32f+m2mBlock.headPitch()*blockW*.25f+m2mRoll.headPitch()*rollW*.42f;
   float weight36=capture36?(player?(1-Grove::fade(cut/.32f))*(1-Grove::fade(drop/.3f)):1.f):0.f;
   float pelvis36=Gait19::pelvis(phase,run);
   if(capture36)pelvis36=lerp(pelvis36,.018f+lim(capture.v[0],-.055f,.065f),weight36*.78f);
@@ -181,7 +193,7 @@ struct Pose {
   float easeIdle=(1-motion)*(1-drop)*(1-cut)*(1-sneak);
   float breath58=(.65f*sinf(elapsed*1.81f+who)+.35f*sinf(elapsed*2.14f+.27f*who))*easeIdle;
   float rest58=.008f*sinf(elapsed*.77f+who)*easeIdle;
-  add(Pelvis,Root,{.038f*weightShift+rest58,lerp(.950f,lerp(.837f,.813f,run)+pelvis36,motion)-squat+sway*.24f,-.014f*run},angles(-step*.095f-.038f*crossBody,.022f*motion+.065f*run,lerp(.047f*weightShift,lim(-capture.v[4],-.12f,.12f),weight36*.75f)));
+  add(Pelvis,Root,{.038f*weightShift+rest58,lerp(.950f,lerp(.837f,.813f,run)+pelvis36,motion)-squat+m2mPelvis+sway*.24f,-.014f*run},angles(-step*.095f-.038f*crossBody,.022f*motion+.065f*run,lerp(.047f*weightShift,lim(-capture.v[4],-.12f,.12f),weight36*.75f)));
   // Solve both ankle targets before building upper-body hierarchy, allowing
   // the pelvis to lower just enough to keep a planted leg inside its reach.
   bool terrainIK=Anim35::enabled&&player&&Anim35::ordinary()&&Motion26::valid&&drop<.1f&&cut<.2f;
@@ -199,10 +211,10 @@ struct Pose {
    correction=lim(correction,0,.13f);
    j[Pelvis].p.y-=correction;j[Pelvis].delta.y-=correction;
   }
-  add(Spine,Pelvis,{0,.218f,0},angles(.11f*step+.060f*crossBody+.31f*turn+turning*.52f-weight36*lim(capture.v[3],-.16f,.16f)*.48f,.029f*motion+.168f*run+weight36*lim(capture.v[1],-.16f,.17f)*.66f+.09f*cut+.52f*drop-.21f*hurt-.26f*fall+crouch+.26f*take+.12f*guard22+inertial*.65f));
-  add(Chest,Spine,{0,.227f+.38f*sway+.0038f*breath58,0},angles(.13f*step+.45f*turn-.11f*cast+turning*.86f-weight36*lim(capture.v[3],-.16f,.16f)*.52f,.156f*hit+.31f*drop+.12f*wind+sway+crouch+.25f*take-.086f*lift+smith*.24f+inertial*.35f,lerp(-.055f*weightShift,lim(capture.v[2],-.13f,.13f),weight36*.72f)-.091f*cut+.12f*hurt+.23f*tilt-turning*.70f));
+  add(Spine,Pelvis,{0,.218f,0},angles(.11f*step+.060f*crossBody+.31f*turn+turning*.52f-weight36*lim(capture.v[3],-.16f,.16f)*.48f-m2mTwist*.46f,.029f*motion+.168f*run+weight36*lim(capture.v[1],-.16f,.17f)*.66f+.09f*cut+.52f*drop-.21f*hurt-.26f*fall+crouch+.26f*take+.12f*guard22+inertial*.65f+m2mSpineP*.52f));
+  add(Chest,Spine,{0,.227f+.38f*sway+.0038f*breath58,0},angles(.13f*step+.45f*turn-.11f*cast+turning*.86f-weight36*lim(capture.v[3],-.16f,.16f)*.52f-m2mTwist*.54f,.156f*hit+.31f*drop+.12f*wind+sway+crouch+.25f*take-.086f*lift+smith*.24f+inertial*.35f+m2mSpineP*.48f,lerp(-.055f*weightShift,lim(capture.v[2],-.13f,.13f),weight36*.72f)-.091f*cut+.12f*hurt+.23f*tilt-turning*.70f+m2mSpineR));
   add(Neck,Chest,{0,.171f,.009f},angles(-.28f*turn+turning*.75f,-drop*.31f-.06f*motion));
-  add(Head,Neck,{0,.142f,.018f},angles(.062f*sinf(elapsed*.72+who*.71f)-.22f*turn,-sway-.09f*run+.018f*sinf(elapsed*1.02f)+weight36*lim(capture.v[5],-.16f,.16f)*.58f-.07f*cut+.086f*nod+.11f*take,.04f*speak));
+  add(Head,Neck,{0,.142f,.018f},angles(.062f*sinf(elapsed*.72+who*.71f)-.22f*turn,-sway-.09f*run+.018f*sinf(elapsed*1.02f)+weight36*lim(capture.v[5],-.16f,.16f)*.58f-.07f*cut+.086f*nod+.11f*take+m2mHeadP,.04f*speak));
   add(Mount,Chest,(w==0||w==2)?V{.289f,-.274f,.133f}:V{.275f,.251f,-.247f});
   V mount=pt(Mount);
   V rest=j[Chest].world.world(sheathed(w));
@@ -304,6 +316,10 @@ struct Pose {
     }
    }
    if(player&&k<0&&guard22>0)goal=mix(goal,V{.11f,-.02f,.43f},guard22);
+   if(player&&k<0&&(blockW>0||rollW>0)){
+    V mw=blockW>0?m2mBlock.wrist(0):m2mRoll.wrist(0);
+    goal=mix(goal,mw,(blockW>0?blockW*.42f:rollW*.45f));
+   }
    if(smith){int job=Relic::work.kind;
     if(job<=2)goal=k>0?V{-.07f,-.36f+hammer*.51f,.38f+hammer*.04f}:V{.03f,-.34f,.41f};
     else if(job==4)goal=k>0?V{-.10f,-.26f+.07f*sinf(elapsed*6),.41f}:V{.10f,-.34f,.40f};
@@ -324,7 +340,9 @@ struct Pose {
      V carry={.11f+.028f*weightShift,-.40f+.12f*run,.13f-leg*.28f+.08f*run};
      stance=mix(carry,stance,mx(windup*recover,inFight()?.38f:0.f));
     }
-    if(guard22>0)stance=mix(stance,V{-.14f,.015f,.43f},guard22);
+    if(slashW>0){V sw=m2mSlash.wrist(1);sw.x*=swingSide;stance=mix(stance,sw,slashW*.52f);}
+    if(guard22>0){stance=mix(stance,V{-.14f,.015f,.43f},guard22);if(blockW>0)stance=mix(stance,m2mBlock.wrist(1),blockW*.46f);}
+    if(rollW>0)stance=mix(stance,m2mRoll.wrist(1),rollW*.45f);
     if(Kit::open&&!thrust)stance={.066f,-.279f,.263f};
     V posed=origin+j[Chest].world.world(stance);
     V reachPoint=mount+right*(swap*.37f)+Y*(swap*.27f);

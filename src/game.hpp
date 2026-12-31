@@ -92,6 +92,7 @@ bool wet(V p){return zone==3?Grove::level(p)<.017f:zone==2&&p.z<9&&p.z> -5.44&&f
 float floorY(V p){return zone==3?Grove::level(p):wet(p)?-.12f:zone==0?.296f:.323f;}
 
 #include "mocap36.hpp"
+#include "m2m_actions.hpp"
 #include "anim35.hpp"
 void message(const char*s,float t=2.5f){snprintf(notice,sizeof(notice),"%s",s);noticeTime=t;}
 void cursorMode(){

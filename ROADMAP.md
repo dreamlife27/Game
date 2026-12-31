@@ -47,5 +47,11 @@
 - [x] Blender 4.0 Mesh2Motion CC0 `.glb` → `Mocap36` `.bvh` dönüştürücü (`tools/import_mesh2motion.py`) ve doğrulanmış 6 klip (`SanatKaynaklari/Mesh2Motion/`).
 - [ ] Gerçek **GeForce 940M / Intel HD 520** donanımında canlı FPS doğrulaması; seçilen Mesh2Motion/Mixamo kliplerinin `src/mocap36_data.hpp` içine pişirilmesi ve oyun içi test edilmesi.
 
+## [V101 CC0 Mesh2Motion savaş ve kaçınma animasyonları](V101.md)
+- [x] `Z`-up → `Y`-up eksen düzeltmeli `tools/bake_m2m_actions.py` ve `src/m2m_actions_data.hpp` (`Slash`, `Block`, `Roll`).
+- [x] `src/rig.hpp` oyuncu savurma (kombo aynalamalı), yüksek blok ve palto-temiz alçak kaçınma entegrasyonu (`--no-m2m-actions`).
+- [x] `--test-101` / `--capture-101` çekili kılıç görsel doğrulaması + `--test-motion36/35/100/97/87/86` regresyonları.
+- [ ] Gerçek **GeForce 940M / Intel HD 520** donanımında canlı FPS ve oynanış hissi testi.
+
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.

@@ -3,6 +3,9 @@
 ## Linux başlatıcısı
 `baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
 
+## V101 — CC0 Mesh2Motion savaş ve kaçınma animasyonları
+`SanatKaynaklari/Mesh2Motion/` altındaki `Slash`, `Block` ve `Roll` CC0 klipleri `Z`-up → `Y`-up eksen düzeltmesiyle `tools/bake_m2m_actions.py` tarafından `src/m2m_actions_data.hpp` içine pişirildi ve `src/m2m_actions.hpp` + `src/rig.hpp` ile oyuncu savurma (kombo aynalamalı), yüksek blok ve alçak kaçınma animasyonlarına bağlandı (`--no-m2m-actions` ile kapatılabilir). Mevcut CMU `Mocap36` klipleri ve kayıt yuvaları korundu. [Ayrıntılar ve doğrulama](V101.md).
+
 ## Mesh2Motion CC0 animasyon hattı (`tools/import_mesh2motion.py`)
 `Mesh2Motion/mesh2motion-app` reposundaki `EXT_meshopt_compression` sıkıştırmalı CC0 `.glb` kliplerini Blender 4.0 ile `Mocap36` uyumlu `30 Hz` `.bvh` dosyalarına çeviren araç eklendi (`tools/MESH2MOTION.md`). Altı gerçek klip (`walk`, `idle-subtle`, `crouch-walk`, `sword-regular-a`, `sword-block`, `roll`) dönüştürülüp `SanatKaynaklari/Mesh2Motion/` altında `mocap36.py:parse()` doğrulamasıyla saklandı; mevcut `src/mocap36_data.hpp` ve kayıt şeması değiştirilmedi.
 
