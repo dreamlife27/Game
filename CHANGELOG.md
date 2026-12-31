@@ -1,5 +1,8 @@
 # Değişiklik günlüğü
 
+## V94–V96 — Kayıt seçimi ve görüntü konforu
+Ana menü artık V66 sonrasındaki kayıtları bulur. Kamera salınımı ve ekran parlaması ayrı ayrı azaltılabilir. İki ayar da profilde saklanır. [Kullanım ve doğrulama](V94-V96.md).
+
 ## V91–V93 — Bölgesel yardım
 F7 defterinde dokuz yerleşimin stokları görünür. Yerinde bağışlar depoya ulaşır ve tanıkların hafızasına işlenir. Kapalı hatlardaki yükler kaynakta yeniden yönlendirilebilir. [Kurallar ve kayıt geçişi](V91-V93.md).
 

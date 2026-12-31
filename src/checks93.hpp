@@ -29,7 +29,7 @@ void checks93(){
  keyDown(64);decide(3);expect(page==W::relief&&W::viewed==2,"V93 valid diversion first");
  decide(2);expect(W::s.cargo.to==2&&W::s.cargo.due==due&&W::s.cargo.pay==12&&src.stock[0]==20,"V93 preserve load and deadline");
  char old[4096],prior[128];snprintf(old,sizeof(old),"%s",saveFile);
- snprintf(saveFile,sizeof(saveFile),"/tmp/veraxis-%d-v93life.dat",getpid());
+ snprintf(saveFile,sizeof(saveFile),"/tmp/veraxis-%d-v96life.dat",getpid());
  snprintf(prior,sizeof(prior),"/tmp/veraxis-%d-v90life.dat",getpid());
  saveHealth=0;testing=false;expect(writeGame(),"V93 save");testing=true;
  expect(rename(saveFile,prior)==0,"V90 fixture");W::s={};

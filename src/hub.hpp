@@ -10,15 +10,19 @@ const char* names[]={"Ana hikâye","İlk Temas","Lonca ve meslekler","Vardün","
 const char* detail[]={"Kuzey Obası     /     AHG-01","Batı Pazarı     /     AHG-02","Esma     /     Denge Borcu","Kadim Orman     /     Üç oba","Yol eğitimi     /     AHG-05","Kuzey Kapısı     /     AHG-07","Doğu patikası     /     AHG-09","Sarka     /     AHG-10 - 12","Kızıl Eşik     /     Kayıtsız"};
 const char* modes[]={"Hikâye","Dengeli","Zorlu"};
 const char* cams[]={"Omuz","Yüksek açı","Birinci şahıs"};
-const char* settingsList[]={"Zorluk","Görüntü","Kamera","Ortam sesi","Duvar paraziti","Tam ekran","Gölge","Yansıma","FPS göstergesi","Ses düzeyi","Fare hassasiyeti","Geri dön"};
+const char* settingsList[]={"Zorluk","Görüntü","Kamera","Ortam sesi","Duvar paraziti","Tam ekran","Gölge","Yansıma","FPS göstergesi","Ses düzeyi","Fare hassasiyeti","Azaltılmış kamera hareketi","Düşük parlama","Geri dön"};
 struct Pref{
  int code=11002,level=1,q=2,cam=0,sound=1,dist=1,full=0,mask=31,last=0,vol=5,speed=2;
 } pref;
-struct SlotInfo{int status=0,level=0,mins=0,step=0;};
+struct SlotInfo{int status=0,level=0,mins=0,step=0;bool backup=false;};
 SlotInfo info[9];
+void readProfile();
 void readPrefs(){
  char*p=SDL_GetPrefPath("Omni",Slice58::active?"VeraxisDemo58":"Veraxis");if(!p)return;
  snprintf(dir,sizeof(dir),"%s",p);SDL_free(p);
+ readProfile();
+}
+void readProfile(){
  char path[4120];snprintf(path,sizeof(path),"%sprofil47lore.cfg",dir);
  FILE*f=fopen(path,"rb");if(!f){snprintf(path,sizeof(path),"%sprofil11.cfg",dir);f=fopen(path,"rb");}
  if(f){
@@ -28,13 +32,15 @@ void readPrefs(){
  }
  volume=std::clamp(pref.vol,1,5)*.2f;sensitivity=std::clamp(pref.speed,0,4);
  latest=pref.last;difficulty=pref.level;quality=pref.q;distortion=pref.dist;cameraMode=pref.cam;audioOn=pref.sound;
+ Feel21::reduced=(pref.mask&64)!=0;
+ softFlash=(pref.mask&128)!=0;
  for(int i=1;i<=6;i++)*flags[i]=pref.mask>>(i-1)&1;
 }
 void savePrefs(){
  if(testing||!*dir)return;
  pref.vol=int(volume*5+.5);pref.speed=sensitivity;pref.level=difficulty;pref.q=quality;pref.dist=distortion;pref.cam=cameraMode;
  if(!mutedCLI&&audioDev)pref.sound=audioOn;
- pref.full=fullscreen;pref.last=latest;pref.mask=0;
+ pref.full=fullscreen;pref.last=latest;pref.mask=(Feel21::reduced?64:0)|(softFlash?128:0);
  for(int i=1;i<=6;i++)pref.mask|=int(*flags[i])<<(i-1);
  char path[4120],tmp[4140];snprintf(path,sizeof(path),"%sprofil47lore.cfg",dir);snprintf(tmp,sizeof(tmp),"%s.tmp.XXXXXX",path);
  Save33::Lock lock(path);
@@ -54,10 +60,10 @@ void savePrefs(){
 void scan(){
  for(int j=0;j<8;j++){
   auto &inf=info[j];inf={};
-  for(int rev:{66,49,48,47,36,35,34,33,32,31,30,29,28,27,26,25,24,23,18,17,16,15,14,11,10,9,8,7,6,5,4,2}){
+  for(int rev:Slots94::versions){
    if(rev<(j==7?11:j>=5?10:j==4?8:j==3?7:j==2?6:j==1?5:2))break;
-   char path[4120];if(rev==66)snprintf(path,sizeof(path),"%s%s-v66lore.dat",dir,slotName[j]);else if(rev==49)snprintf(path,sizeof(path),"%s%s-v49lore.dat",dir,slotName[j]);else if(rev==48)snprintf(path,sizeof(path),"%s%s-v48lore.dat",dir,slotName[j]);else if(rev==47)snprintf(path,sizeof(path),"%s%s-v47lore.dat",dir,slotName[j]);else snprintf(path,sizeof(path),"%s%s-v%d.dat",dir,slotName[j],rev);
-   FILE*f=fopen(path,"rb");if(!f&&(rev==66||rev==49||rev==48||rev==47||rev==36)){char backup[4130];snprintf(backup,sizeof(backup),"%s.bak",path);f=fopen(backup,"rb");}if(!f)continue;
+   char path[4120];Slots94::path(path,sizeof(path),dir,slotName[j],rev);
+   FILE*f=Slots94::open(path,rev,inf.backup);if(!f)continue;
    Memory x{};inf.status=rev;
    if(fread(&x,sizeof(x),1,f)==1&&x.magic==247128)inf.level=std::clamp(x.g.level,1,30);
    if(rev>=11){
@@ -68,7 +74,10 @@ void scan(){
    fclose(f);break;
   }
  }
- if(!playing&&!info[latest].status)latest=0;
+ if(!playing&&!info[latest].status){
+  latest=0;
+  for(int i=1;i<8;i++)if(info[i].status>info[latest].status)latest=i;
+ }
 }
 void set(int pane,int n=0){tab=pane;pick=n;time=0;Audio::event(1);}
 void home(){
@@ -98,7 +107,7 @@ void play(int i,bool force=false){
  else{reset();if(Slice58::live())Slice58::launch();else if(i==0)Scenes48::startOrResume();}
  pauseGame(false);savePrefs();
 }
-int rows(){return tab==HOME?4:tab==SLOTS?10:tab==PREFERENCES?12:2;}
+int rows(){return tab==HOME?4:tab==SLOTS?10:tab==PREFERENCES?14:2;}
 void select(int dx=1){
  if(tab==HOME){
   if(!pick)play(playing?slot():latest);
@@ -131,7 +140,9 @@ void select(int dx=1){
    Audio::event(1);
   }
   if(pick==10)sensitivity=(sensitivity+5+dx)%5;
-  if(pick==11)set(HOME,2);
+  if(pick==11)Feel21::reduced=!Feel21::reduced;
+  if(pick==12)softFlash=!softFlash;
+  if(pick==13)set(HOME,2);
   savePrefs();
  }
 }

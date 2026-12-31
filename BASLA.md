@@ -1,4 +1,4 @@
-# VERAXIS — Kara Duvar • V93
+# VERAXIS — Kara Duvar • V96
 
 Arşivin tamamını çıkart. Game klasöründe terminal aç.
 
@@ -9,7 +9,7 @@ Arşivin tamamını çıkart. Game klasöründe terminal aç.
 
 Kül ve Kayıt ilk açılışta baskına geçme veya obadaki son akşamı oynama seçimi sunar. Baskın sonrası Eren'i bul. Tahliye günlüğü J, etkileşim E, hikâye günlüğü F10, kamera V, hareket WASD, koşma Shift, kam davulu 0, silah L. Ara sahneyi boşlukla geçebilirsin.
 
-Demo kaydı Omni/VeraxisDemo58 altında tutulur, ana oyun Omni/Veraxis altında. V93 eski V90 (ve önceki desteklenen) kayıtlarını okuyup yeni -v93life.dat dosyalarına kaydeder; eski kayıtları değiştirmez. İlerlemene dokunmadan denemek için demo.sh ile başla.
+Demo kaydı Omni/VeraxisDemo58 altında tutulur, ana oyun Omni/Veraxis altında. V96 eski V93 (ve önceki desteklenen) kayıtlarını okuyup yeni -v96life.dat dosyalarına kaydeder; eski kayıtları değiştirmez. İlerlemene dokunmadan denemek için demo.sh ile başla.
 
 Zorin OS ve x86-64 Linux için hazır ikili. OpenGL 3.3, SDL2, libGL ve zlib gerekiyor. Blender veya derleyici gerekmez. Başlatıcı eksik Linux kitaplıklarını bildirir. Önce pencere modunda dene.
 
@@ -111,3 +111,6 @@ Atölyede 9 ile implantını iki kez kalibre et ve çalışır bir implant tak. 
 
 ## V91–V93
 F7 menüsünde **Bölgesel yardım** ile açıkları incele. Yerel tezgâhta veya bir sakinin yanında bağış yap. Hat kapanırsa kaynak tezgâhında yeni hedef seç. [Ayrıntılar](V91-V93.md).
+
+## V94–V96
+Ana menüde Ayarlar bölümünden **Azaltılmış kamera hareketi** ve **Düşük parlama** seçeneklerini ayrı ayrı açabilirsin. Bölümler ekranı yeni kayıtları ve ana dosyası bulunmayan yedekleri de listeler. [Ayrıntılar](V94-V96.md).

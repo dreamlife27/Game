@@ -25,7 +25,7 @@ void checks90(){
  bond(a,b,40);cargo={0,4,3,3};int tension=A::s.tension[3];
  Society::simulate(3);expect(town.received==received+7&&A::s.tension[3]==tension-8,"V89 escort");
  char old[4096];snprintf(old,sizeof(old),"%s",saveFile);
- snprintf(saveFile,sizeof(saveFile),"/tmp/veraxis-%d-v93life.dat",getpid());saveHealth=0;
+ snprintf(saveFile,sizeof(saveFile),"/tmp/veraxis-%d-v96life.dat",getpid());saveHealth=0;
  testing=false;expect(writeGame(),"V90 save");testing=true;
  char prior[128];snprintf(prior,sizeof(prior),"/tmp/veraxis-%d-v87life.dat",getpid());
  expect(rename(saveFile,prior)==0,"V87 fixture");

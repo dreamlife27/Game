@@ -1,6 +1,6 @@
 float hubX(){return mx(48,w*.078);}
 float hubY(){return .5f*h+(Hub::tab==Hub::HOME?-47:Hub::rows()==2?-12:-206);}
-float gap(){return Hub::tab==Hub::HOME?62:Hub::rows()==2?58:Hub::tab==Hub::PREFERENCES?38:46;}
+float gap(){return Hub::tab==Hub::HOME?62:Hub::rows()==2?58:Hub::tab==Hub::PREFERENCES?33:46;}
 void hubPointer(int x,int y,bool click){
  int a,b;SDL_GetWindowSize(win,&a,&b);if(!a||!b)return;
  float u=x*w/a-hubX(),v=y*h/b-hubY();
@@ -31,7 +31,7 @@ void hubView(){
  auto on=[](bool f){return f?"Açık":"Kapalı";};
  const char* gains[]={"%20","%40","%60","%80","%100"};
  const char* speeds[]={"%50","%75","%100","%125","%150"};
- const char* values[]={modes[difficulty],qualityName[quality],cams[cameraMode],audioDev?on(audioOn):"Aygıt yok",on(distortion),on(fullscreen),on(showShadow),on(showMirror),on(showFPS),gains[std::clamp(int(volume*5+.5)-1,0,4)],speeds[sensitivity],""};
+ const char* values[]={modes[difficulty],qualityName[quality],cams[cameraMode],audioDev?on(audioOn):"Aygıt yok",on(distortion),on(fullscreen),on(showShadow),on(showMirror),on(showFPS),gains[std::clamp(int(volume*5+.5)-1,0,4)],speeds[sensitivity],on(Feel21::reduced),on(softFlash),""};
  for(int i=0;i<rows();i++){
   float v=y+i*gap(),base=v+gap()*.61;bool hot=i==pick;
   V col=hot?ivory:muted;
@@ -48,6 +48,7 @@ void hubView(){
    if(i<9){
     char t[100];auto a=info[i];
     if(playing&&i==slot())snprintf(t,sizeof(t),"Oturum açık");
+    else if(a.backup)snprintf(t,sizeof(t),"V%d / Yedek kayıt",a.status);
     else if(a.status==11)snprintf(t,sizeof(t),"%sSv %d    /    %d dk",a.step==Road::CODA?"Bitti    /    ":"",a.level,a.mins);
     else if(a.status)snprintf(t,sizeof(t),"V%d kaydı    /    Devam",a.status);
     else snprintf(t,sizeof(t),"%s",detail[i]);
@@ -60,9 +61,9 @@ void hubView(){
  if(tab==HOME){
   const char* tip[]={playing?"Açık oturumu kaldığın yerden sürdür.":info[latest].status?"Son kontrol noktasını yükle.":"Şamanın oğlu olarak Kuzey Obası'nda uyan.","Her bölümün ilerlemesi ayrı kaydedilir.","Zorluk, kamera, ses ve görüntüyü ayarla.","Masaüstüne dön."};
   text(x+1,y+285,tip[pick],16,ivory);
- }else if(tab==PREFERENCES)text(x,y+492,"Zorluk alınan hasarı ve arşivdeki geçişleri etkiler.",15,muted);
+ }else if(tab==PREFERENCES)text(x,y+492,pick==11?"Adım salınımını kapatır, darbe hareketini azaltır.":pick==12?"Ekran parlamasını ve darbe ışıklarını azaltır.":"Zorluk alınan hasarı ve arşivdeki geçişleri etkiler.",15,muted);
  else if(tab==SLOTS)text(x,y+492,pick<9?detail[pick]:"Her başlangıcın kendi kontrol noktası vardır.",15,muted);
  if(*Hub::error)text(w*.5,45,Hub::error,15,accent,2,1);
  text(x,h-35,"Yön tuşları veya fare     /     Enter   Seç     /     Esc   Geri",14,muted,2);
- text(w-49,h-35,"V 1 3     /     L I N U X",12,ivory,2,2,1.6);
+ text(w-49,h-35,"V 9 6     /     L I N U X",12,ivory,2,2,1.6);
 }

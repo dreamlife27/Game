@@ -87,6 +87,6 @@ void feelCamera(){
 void feelUniforms(){
  for(int i=0;i<4;i++){char name[40];auto &l=Feel21::lights[i];
   snprintf(name,sizeof(name),"feelPos[%d]",i);uni(name,l.pos);
-  snprintf(name,sizeof(name),"feelCol[%d]",i);uni(name,l.total>0?l.col*sq(l.life/l.total):V{});
+  snprintf(name,sizeof(name),"feelCol[%d]",i);uni(name,l.total>0?l.col*(sq(l.life/l.total)*flashScale()):V{});
  }
 }

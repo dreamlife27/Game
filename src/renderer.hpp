@@ -6,6 +6,8 @@ int W=1280,H=720,quality=1;
 bool showWire20=false,showBaked20=true;
 u32 skinBake20=0;
 bool showMap=true,showColor=true,showMirror=true,showSSS=true,showShadow=true,menu=false,shadowDirty=true;
+bool softFlash=false;
+float flashScale(){return softFlash?.2f:1.f;}
 float elapsed=1.2,flash=0,opened=0,seal[3]={};
 V stepWave={0,0,10};
 V eye={0,1.96,12.54};
@@ -205,7 +207,7 @@ void render(){
  float zoom=tanf(fov*PI/360);
  uni("forward",d);uni("right",r*(zoom*W/H));uni("up",u*zoom);uni("sun",sun);
  uni("eye",eye);uni("lightVP",lightVP);uni("shadowTex",3);uni("useShadow",int(showShadow));
- uni("day58",Art50::daylight);uni("worldNight",Art50::enabled?0.f:worldNightValue());uni("rain",Weather30::rain);uni("quality",quality);uni("rift",wallView());uni("time",elapsed);uni("flash",flash);uni("wound",redHit);uni("slow",slowFx);uni("zone",Grove::field()?12:zone);uni("closeUp",int(closeUp&&!testimony()));uni("menu",int(menu));pair("invSize",1.f/mainView.w,1.f/mainView.h);full();
+ uni("day58",Art50::daylight);uni("worldNight",Art50::enabled?0.f:worldNightValue());uni("rain",Weather30::rain);uni("quality",quality);uni("rift",wallView());uni("time",elapsed);uni("flash",flash*flashScale());uni("wound",redHit*(softFlash?.45f:1.f));uni("slow",slowFx);uni("zone",Grove::field()?12:zone);uni("closeUp",int(closeUp&&!testimony()));uni("menu",int(menu));pair("invSize",1.f/mainView.w,1.f/mainView.h);full();
  eye=oldEye;yaw=oldYaw;pitch=oldPitch;fov=oldFov;
  Tech33::perf.postMs=Tech33::nowMs()-mark;Tech33::perf.submitMs=Tech33::nowMs()-start;
  frame++;

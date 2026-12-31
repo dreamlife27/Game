@@ -109,6 +109,7 @@ char saveFile[4096]={};
 float saveFlash=0,saveError=0;
 bool restoredBackup=false;
 int saveHealth=0; // 0=new slot, 1=ok, 2=recovered, -1=damaged
+#include "slots94.hpp"
 const char*slotName[]={"esik","pazar","lonca","vardun","yol","ferrum","duvar","final","arena"};
 int slot(){return arena?8:Road::jump?4+Road::jump:Road::shortcut?4:woodland?3:directRPG?2:directMarket?1:0;}
 bool fileCRC(FILE*f,u32 &v){
@@ -123,7 +124,7 @@ void storage(){
  if(testing)return;
  char*p=SDL_GetPrefPath("Omni",Slice58::active?"VeraxisDemo58":"Veraxis");
  *saveFile=0;restoredBackup=false;saveHealth=0;
- if(p){snprintf(saveFile,sizeof(saveFile),"%s%s-v93life.dat",p,slotName[slot()]);SDL_free(p);}
+ if(p){Slots94::path(saveFile,sizeof(saveFile),p,slotName[slot()],Slots94::current);SDL_free(p);}
 }
 // Each slot has a persistent lock inode. Never unlink it while another process may hold it.
 #include <fcntl.h>
@@ -195,12 +196,18 @@ bool readGame(const char*file,bool allowLegacy){
  FILE*f=*file?fopen(file,"rb"):nullptr;
  int legacy=0;
  if(!f&&!allowLegacy)return false;
- // Never overwrite V11-V17 saves. The first V18 write uses a new slot.
- for(int rev:{90,87,86,85,84,77,76,75,74,66,49,48,47,36,35,34,33,32,31,30,29,28,27,26,25,24,23,18,17,16,15,14,11,10,9,8})if(!f&&*saveFile&&(rev>=11||(!Road::jump||(Road::jump!=3&&rev==10)))){
-  char path[4096];snprintf(path,sizeof(path),"%s",saveFile);
-  char *p=strrchr(path,'/');
-  if(p&&strlen(p)>13&&!strcmp(p+strlen(p)-12,"-v93life.dat")){
-   if(rev==90)snprintf(p+strlen(p)-12,13,"-v90life.dat");else if(rev==87)snprintf(p+strlen(p)-12,13,"-v87life.dat");else if(rev==86)snprintf(p+strlen(p)-12,13,"-v86life.dat");else if(rev==85)snprintf(p+strlen(p)-12,13,"-v85life.dat");else if(rev==84)snprintf(p+strlen(p)-12,13,"-v84life.dat");else if(rev==77)snprintf(p+strlen(p)-12,13,"-v77life.dat");else if(rev==76)snprintf(p+strlen(p)-12,13,"-v76life.dat");else if(rev==75)snprintf(p+strlen(p)-12,13,"-v75life.dat");else if(rev==74)snprintf(p+strlen(p)-12,13,"-v74road.dat");else if(rev==66)snprintf(p+strlen(p)-12,13,"-v66lore.dat");else if(rev==49)snprintf(p+strlen(p)-12,13,"-v49lore.dat");else if(rev==48)snprintf(p+strlen(p)-12,13,"-v48lore.dat");else if(rev==47)snprintf(p+strlen(p)-12,13,"-v47lore.dat");else snprintf(p+strlen(p)-12,13,"-v%d.dat",rev);f=fopen(path,"rb");if(!f&&(rev==90||rev==87||rev==86||rev==85||rev==84||rev==77||rev==76||rev==75||rev==74||rev==66||rev==49||rev==48||rev==47)){char backup[4120];snprintf(backup,sizeof(backup),"%s.bak",path);f=fopen(backup,"rb");}if(f)legacy=rev>=11?0:rev;
+ if(!f&&*saveFile){
+  char suffix[32];Slots94::path(suffix,sizeof(suffix),"","",Slots94::current);
+  const size_t n=strlen(saveFile),k=strlen(suffix);
+  if(n>k&&!strcmp(saveFile+n-k,suffix)){
+   for(int rev:Slots94::versions){
+    if(rev==Slots94::current||rev<8)continue;
+    if(rev<11&&Road::jump&&(Road::jump==3||rev!=10))continue;
+    char path[4096];memcpy(path,saveFile,n-k);
+    Slots94::path(path+n-k,sizeof(path)-n+k,"","",rev);
+    bool backup=false;f=Slots94::open(path,rev,backup);
+    if(f){legacy=rev>=11?0:rev;restoredBackup=backup;break;}
+   }
   }
  }
  if(!f&&Road::shortcut)return false;
@@ -348,9 +355,10 @@ bool canContinue(){
 }
 void camera(){
  if(cameraMode==1){pitch=-.94;fov=47;}
+ float sway=Feel21::reduced?0.f:bob;
  V d=forward(),r=norm(cross(d,Y));
- if(cameraMode==2){eye=hero+Y*(1.62f+bob-.44f*Polity23::crouchMix);return;}
- V pivot=hero+Y*(cameraMode==1?.63f:1.416f+bob*.24f-.30f*Polity23::crouchMix);
+ if(cameraMode==2){eye=hero+Y*(1.62f+sway-.44f*Polity23::crouchMix);return;}
+ V pivot=hero+Y*(cameraMode==1?.63f:1.416f+sway*.24f-.30f*Polity23::crouchMix);
  float lenCam=cameraMode==1?(boss()?12.4f:9.1f):boss()?5.39f:4.23f;
  if(cameraMode==0){V shoulder=r*(inFight()?(boss()?.81f:1.07f):.91f);if(zone<2&&fabsf(pivot.x+shoulder.x)>3.95f)shoulder=-shoulder;pivot=pivot+shoulder;}
  for(float j=.45;j<lenCam;j+=.13){
@@ -1234,7 +1242,7 @@ void update(float dt,const u8*k){
  for(int i=0;i<3;i++)if(story.stones&(1<<i))seal[i]=mn(1,seal[i]+dt*1.67);
  yaw+=(float(k[79])-k[80])*real*1.91;
  if(cameraMode!=1)pitch=lim(pitch+(float(k[82])-k[81])*real*1.35,cameraMode==2?-1.42:-.87,cameraMode==2?1.42:.49);
- fov=lerp(fov,k[29]?35.f:cameraMode==2?64.f:inFight()?64.f:55.f,lim(real*12));
+ fov=lerp(fov,k[29]?35.f:cameraMode==2?64.f:inFight()&&!Feel21::reduced?64.f:55.f,lim(real*12));
  if(tracking&&inFight()&&closest()>=0){
   V target=(boss()&&fight.seal?links[fight.rune]:foes[Defense22::target(closest())].pos)-hero;
   float angle=len(planar(target))<.62f?yaw:turnTo(target);

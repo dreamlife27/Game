@@ -17,5 +17,10 @@
 - [x] V92 ile yerinde bağış, yerel baskı ve tanık hafızası.
 - [x] V93 ile kapalı hatlarda süreyi koruyan yeni teslim noktası.
 
+## [V94–V96 birleşik sürümü](V94-V96.md)
+- [x] V94 ile ana menüde güncel kayıtları ve yedekleri bulma.
+- [x] V95 ile adım salınımını ve çatışma kamerasının hareketini azaltma.
+- [x] V96 ile bağımsız düşük parlama ayarı ve kalıcı tercihler.
+
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.
