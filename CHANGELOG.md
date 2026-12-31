@@ -3,6 +3,9 @@
 ## Linux başlatıcısı
 `baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
 
+## V121–V123 — Yerel tedarik
+F7 üzerinden kıtlık yaşayan yerleşimlere ücretli malzeme satışı eklendi. Ödeme yerel kasadan yapılır. [Ayrıntılar](V121-V123.md)
+
 ## V118–V120 — Saldırı uyarıları
 Standart savaşlarda saldırı türü, geri sayım, gard önerileri ve ritüel alanı uyarısı görünür. F4 ile kapatılabilir. [Ayrıntılar](V118-V120.md)
 

@@ -86,6 +86,7 @@ void open(){selectedTown=desk();selectedDest=nextDest(selectedTown,-1);openPage(
 Speech line(){
  static char title[120],body[480],a[120],b[120],d[120];
  int here=desk();auto c=s.cargo;
+ if(page==supplyPage)return supplyLine();
  if(page==relief)return reliefLine();
  if(page==care){
   int p=patron(here);snprintf(body,sizeof(body),"Yara yükü %.0f/100. Tedavi 1 yerel Lif tüketir, 45 yara yükünü azaltır ve 40 can verir. %s",s.strain,p>=0?"Yakındaki tanıdığın bir iyilik borçlu.":here<0?"Yerleşim tezgâhına yaklaş.":"Tedavi ücreti 4 VK.");
@@ -109,9 +110,15 @@ Speech line(){
 }
 bool choose(int n){
  if(!owned(page))return false;int pg=page;openPage(0);
+ if(pg==supplyPage){
+  if(n==0&&quoted.item>=0&&!supplyLocal(quoted)){quoted=quote(viewed);openPage(supplyPage);}
+  else openPage(relief);
+  return true;
+ }
  if(pg==relief){
   if(n==0){viewed=(viewed+1)%9;openPage(relief);}
   else if(n==1){if(!donate(viewed))message("Yerel tanık veya tezgâh, izin ve iki ihtiyaç malzemesi gerekir.",3);}
+  else if(n==2&&s.cargo.from<0){quoted=quote(viewed);openPage(supplyPage);}
   else if(n==2){if(!redirect(viewed))message("Kaynakta olmalısın. Açık hat, ihtiyaç ve yeterli kasa gerekir.",3);}
   else open();
   return true;

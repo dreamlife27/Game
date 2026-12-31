@@ -92,5 +92,11 @@
 - [x] V120 ile ritüel alanı uyarısı ve F4 seçeneği.
 - [ ] Farklı çözünürlüklerde ve oyuncularla uyarıların okunabilirliğini değerlendir.
 
+## [V121–V123 yerel tedarik](V121-V123.md)
+- [x] V121 ile stok açığına bağlı fiyat teklifi.
+- [x] V122 ile tezgâh veya yerel sakin üzerinden ticaret denetimi.
+- [x] V123 ile kasa, depo ve oyuncu bakiyesinin kayıtla korunması.
+- [ ] Uzun oyunlarda satış ve bağış tercihlerini değerlendir.
+
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.

@@ -55,6 +55,7 @@ void report(){
  }
  openPage(relief);
 }
+#include "supply123.hpp"
 Speech reliefLine(){
  static char title[128],body[420],aid[104],route[120];
  int t=viewed,m=shortage(t),pay=newPay(t);
@@ -62,5 +63,5 @@ Speech reliefLine(){
  snprintf(body,sizeof(body),"Baskı %d, gerilim %d. En az bulunan malzeme öncelikli. Yardımı yerel tezgâha veya yakındaki sakine ver. Kapalı hattı kaynak tezgâhında değiştir. Süre uzamaz.",s.stress[t],Age84::s.tension[t]);
  if(m>=0)snprintf(aid,sizeof(aid),"2 %s bağışla / sende %d",Artisan::materialNames[m],rpg.material[m]);
  if(pay)snprintf(route,sizeof(route),"Hedefi değiştir / en çok %d VK",pay);
- return {-1,title,body,"Sonraki yerleşim",m<0?"Acil ihtiyaç yok":aid,pay?route:"Alternatif hat yok","Deftere dön"};
+ return {-1,title,body,"Sonraki yerleşim",m<0?"Acil ihtiyaç yok":aid,s.cargo.from<0?"Yerel tedarik fiyatı":pay?route:"Alternatif hat yok","Deftere dön"};
 }

@@ -1,5 +1,5 @@
 # VERAXIS / Kara Duvar — Kalıcı proje bağlamı
-Son doğrulanmış oynanabilir taban V120. V86 kaynak tabanı v86-native etiketiyle izlenir. GitHub ilk yüklemesinde ham RGB dokulardaki anahtar benzeri bayt dizileri temizlendi. Bu belge yeni sohbetlerde projeyi devralmak için kullanılır.
+Son doğrulanmış oynanabilir taban V123. V86 kaynak tabanı v86-native etiketiyle izlenir. GitHub ilk yüklemesinde ham RGB dokulardaki anahtar benzeri bayt dizileri temizlendi. Bu belge yeni sohbetlerde projeyi devralmak için kullanılır.
 
 ## Kimlik
 Doğukan'ın özgün Türk şamanizmi + cyberpunk mitolojik aksiyon RPG'si. 2.5D/3B; omuz, yüksek açı ve birinci kişi kamera seçenekleri. Tek kıta/üç bölge hedefi, Kara Duvar, Omnis, Norm (Künbit), Veri Rahipleri, Çarklar, Dişliler, Buglar. Referanslar yalnızca tasarım kalitesi ve tür özelliği için: Dishonored, Cyberpunk 2077, Transistor, Hyper Light Drifter, SOMA, Hades, Signalis, Observer. Mevcut depo Godot değil; C++17 native özel motor.
@@ -31,7 +31,8 @@ Doğukan'ın özgün Türk şamanizmi + cyberpunk mitolojik aksiyon RPG'si. 2.5D
 - V112–V114 ile rehberli talimde F4 yarı hız, gard zamanlaması ve ayrı oturum rekorları var. Drill111::best yalnızca bellekte tutulur. src/checks114.hpp ile sınanır.
 - V115–V117 ile N rehberli talimde tam ders, karşı saldırı ve üçlü seri arasında geçer. Altı oturum kategorisi ve tekrar seçimi src/checks117.hpp içinde sınanır.
 - V118–V120 ile Defense22::threat ve advice standart düşmanların saldırı hazırlığını gösterir. F4 tercihi oturum içidir. Rehberli talim ve boss kapsam dışıdır. Test src/checks120.hpp içinde.
+- V121–V123 ile F7 bölgesel yardım defterinde yerel tedarik var. src/supply123.hpp World76 içinde çalışır. Geçici fiyat teklifi kaydedilmez. src/checks123.hpp kasa, stok ve kayıt yüklemeyi sınar.
 - Yeni seslendirme/AAA modelleri veya tam açık dünya streaming yok. Şehir geçidi bir yürünebilir koridor/ayrı sahne. Sanat ve ruh düşmanları prosedürel prototip; NPC'ler serbest üretken AI değil. Yaratıcı hedefler ile uygulanmış özellikler birbirine karıştırılmamalı.
 
 ## Sonraki oturum
-Önce mevcut HEAD ve dosyaları doğrula; README.md ile BASLA.md'yi aç; V118-V120.md, V115-V117.md, V112-V114.md, V109-V111.md, V106-V108.md, V103-V105.md, V102.md, V101.md, V100.md, V99.md, V98.md, V97.md, V94-V96.md, V91-V93.md, V88-V90.md, V87.md, V86.md, V85.md, V78-V84.md ile ilgili kaynakları incele. V120 sonrası için ROADMAP.md sürekli hedeflerini ve güncel kullanıcı önceliğini kontrol et. GDD.md tasarım özeti ve hedefler; orijinal GDD geldiğinde karşılaştır. Gerçek test ve commit ile bitir.
+Önce mevcut HEAD ve dosyaları doğrula; README.md ile BASLA.md'yi aç; V121-V123.md, V118-V120.md, V115-V117.md, V112-V114.md, V109-V111.md, V106-V108.md, V103-V105.md, V102.md, V101.md, V100.md, V99.md, V98.md, V97.md, V94-V96.md, V91-V93.md, V88-V90.md, V87.md, V86.md, V85.md, V78-V84.md ile ilgili kaynakları incele. V123 sonrası için ROADMAP.md sürekli hedeflerini ve güncel kullanıcı önceliğini kontrol et. GDD.md tasarım özeti ve hedefler; orijinal GDD geldiğinde karşılaştır. Gerçek test ve commit ile bitir.
