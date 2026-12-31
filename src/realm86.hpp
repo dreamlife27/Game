@@ -6,7 +6,7 @@ bool legal(V p){if(fabsf(p.x)>7.35f||p.z< -14.45f||p.z>14.f||(s.progress<2&&p.z<
 V target(){return s.progress==0?first:s.progress==1?battleAt:s.progress==2?second:s.progress==3?altar:s.progress==4?battleAt:exitAt;}
 const char* goal(){
  if(hunting()){
-  if(foes[0].wind>0)return phase87==3?"III / İki halkadan da çık":"Halkadan çık!";
+  if(foes[0].wind>0)return phase87==1?"I / Gard al veya kaç":phase87==3?"III / İki halkadan da çık":"II / Halkadan çık!";
   if(foes[0].delay>0||foes[0].stun>0)return "Savunması açık / saldır";
   return phase87==1?"I / Boynuz":phase87==2?"II / Gölge":"III / Çifte yankı";
  }
@@ -26,7 +26,7 @@ void challenge(){
  int stock=potions;freshPlus();potions=stock;
  charge=mx(charge,55);phase87=1;
  foes[0]={{0,.323f,-6},{},450,450,1.5f,0,0,0,0,0,0,0};
- message("Ayboynuz / Halkalardan kaç, durduğunda vur.",3);
+ message("Ayboynuz / Boynuzu savuştur, ruh halkalarından kaç.",3);
 }
 void finish(){
  if(hunting()&&foes[0].hp<=0){

@@ -3,6 +3,9 @@
 ## Linux başlatıcısı
 `baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
 
+## V106–V108 — Hedefli karşı saldırı
+Savuşturma bonusu artık doğru hedefte tüketilir. Ayboynuz’un ilk darbesi bloklanabilir ve dengesi tekrar kırılabilir. Hedef işareti karşı saldırı süresini gösterir. [Savunma ve testler](V106-V108.md).
+
 ## V103–V105 — Komut ve isabet takibi
 110 ms sınırındaki geçerli girdilerin kare sonunda silinmesi düzeltildi. Aynı hedefe üç yakın isabet nefes kazandırır. Savaş göstergesi bekleyen komutu ve seri süresini izler. [Ayrıntılar](V103-V105.md).
 

@@ -390,10 +390,16 @@ namespace UI {
     if(Age84::linkTime[i]>0){
      snprintf(s,sizeof(s),"Silahla vur / %.1f sn",Age84::linkTime[i]);t=s;
     }else if(Age84::weak[i]>0)t="Zayıf / Büyüyle bağla";
-    text(x,y-10,t,13,e.wind>0?accent:ivory,2,1);
+    bool counter=Defense22::canRiposte(i);
+    if(counter){
+     snprintf(s,sizeof(s),"Karşı vur / %.2f sn",Defense22::riposte);t=s;
+    }
+    text(x,y-10,t,13,counter?green:e.wind>0?accent:ivory,2,1);
     line(x-75,y-4,150,e.hp/e.maxHP,e.stun>0?green:blood);
     rect(x-75,y+6,150,3,{.18f,.21f,.23f});
-    rect(x-75,y+6,150*lim(Defense22::brains[i].poise/100.f),3,accent);
+    auto &brain=Defense22::brains[i];
+    if(brain.exposed>0)rect(x-75,y+6,150*lim(brain.exposed/1.65f),3,green);
+    else rect(x-75,y+6,150*lim(brain.poise/100.f),3,accent);
     if(tracking&&Defense22::selected==i){diamond(x-92,y-9,7,green);diamond(x-92,y-9,3,ink);}
    }else{
     x=dot(norm(cross(forward(),Y)),e.pos-eye)>0?w-46:46;diamond(x,h*.52,13,blood);diamond(x,h*.52,7,ink);

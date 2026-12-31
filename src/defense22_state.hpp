@@ -10,11 +10,14 @@ struct Brain {
 Brain brains[2];
 bool held=false,requested=false,guard=false,requiresRelease=false;
 float pose=0,window=0,breakTime=0,riposte=0,feedback=0;
+int riposteTarget=-1;
+void cancelRiposte(){riposte=0;riposteTarget=-1;}
+bool canRiposte(int i){return i>=0&&i<2&&i==riposteTarget&&riposte>0&&foes[i].hp>0;}
 int result=Unblocked,selected=-1,parries=0,blocks=0,breaks=0,poiseBreaks=0,intercepts=0,enemyShots=0,flanks=0;
 V guardDir={0,0,-1};
 void stop(){held=requested=guard=requiresRelease=false;window=0;}
 void clear(){
- stop();pose=breakTime=riposte=feedback=0;result=Unblocked;selected=-1;guardDir=-Z;
+ stop();cancelRiposte();pose=breakTime=feedback=0;result=Unblocked;selected=-1;guardDir=-Z;
  for(int i=0;i<2;i++){brains[i]={};brains[i].side=i?-1:1;}
 }
 bool valid(int i){return i>=0&&i<2&&foes[i].hp>0;}

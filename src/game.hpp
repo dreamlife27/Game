@@ -351,7 +351,7 @@ bool readGame(const char*file,bool allowLegacy){
  if(!craftLoaded)craft.stockTick=Society::clock(rec.seconds);
  Artisan::s=craft;Artisan::open=false;Relic::s=relic;Relic::resetRuntime();
  Road::pact=pact;Grove::w=rec;Grove::frontier=front;Road::s=progress;Road::data=ext;
- clearSequence105();story=x;Realm86::s=realm86;Realm86::runtime();Spirit85::s=spirit85;Spirit85::runtime();Age84::s=age84;Age84::runtime();Stealth77::s=stealth77;Stealth77::runtime();World76::s=world76;Life75::s=life75;Life75::selected=Life75::bookID=-1;Border74::s=border74;Frontier66::s=frontier66;if(!woodland&&!progress.step)Grove::w.seconds=mx(frontier66.cityClock,float(soc.tick)*30.f);Chronicle49::s=chronicle;Scenes48::s=scenes;Scenes48::runtime();Lore47::s=lore;Lore47::clearRuntime();Raid24::resetRuntime();Raid24::s=raid;Evac25::s=evac;Evac25::runtime();if(!evacLoaded)Evac25::migrate();return true;
+ clearSequence105();Defense22::cancelRiposte();story=x;Realm86::s=realm86;Realm86::runtime();Spirit85::s=spirit85;Spirit85::runtime();Age84::s=age84;Age84::runtime();Stealth77::s=stealth77;Stealth77::runtime();World76::s=world76;Life75::s=life75;Life75::selected=Life75::bookID=-1;Border74::s=border74;Frontier66::s=frontier66;if(!woodland&&!progress.step)Grove::w.seconds=mx(frontier66.cityClock,float(soc.tick)*30.f);Chronicle49::s=chronicle;Scenes48::s=scenes;Scenes48::runtime();Lore47::s=lore;Lore47::clearRuntime();Raid24::resetRuntime();Raid24::s=raid;Evac25::s=evac;Evac25::runtime();if(!evacLoaded)Evac25::migrate();return true;
 }
 bool canContinue(){
  restoredBackup=false;
@@ -439,7 +439,7 @@ void newMarket(){
  resumeGame();checkpoint();message(directRPG?"U   Karakter     O   Meslekler     /     Esma pazarın ilerisinde.":"İlk Temas    /    Kai pazarın ortasında.   P   Beceriler",4);
 }
 void reset(){
- clearSequence105();
+ clearSequence105();Defense22::cancelRiposte();
  Realm86::s=Realm86::State{};Realm86::runtime();Spirit85::s=Spirit85::State{};Spirit85::runtime();Age84::s=Age84::State{};Age84::runtime();Stealth77::s=Stealth77::State{};Stealth77::runtime();World76::s=World76::State{};Life75::s=Life75::State{};Life75::selected=Life75::bookID=-1;
  Border74::s=Border74::State{};
  Chronicle49::s=Chronicle49::State{};Frontier66::s=Frontier66::State{};
@@ -1185,7 +1185,8 @@ void combat(float dt){
     if(trained(CRUSH)&&attackType)dmg*=1.2f;
     if(trained(DUEL)&&(foes[0].hp<=0||foes[1].hp<=0))dmg*=1.18f;
     if(counterCut>0){dmg+=25;counterCut=0;}
-    dmg+=Defense22::riposteBonus();
+    bool counter=Defense22::canRiposte(int(&e-foes));
+    if(counter)dmg+=18;
     if(trained(VETERAN)&&combo==3){dmg+=20;stamina=mn(100,stamina+14);}
     if(g.tradeoff)dmg+=15;
     if(has(BS2)&&story.pressure>=30)dmg*=1.1;
@@ -1199,7 +1200,9 @@ void combat(float dt){
     if(!attackType){skill.quick=1.72;plus.light=plus.streak>0?plus.light+1:1;plus.streak=3;if(has(READ))skill.focus=2.75;}
     dmg=mx(1,dmg+stat(ROOT)-7+Kit::arms[Kit::weapon()].hit+Society::damageBonus(Kit::weapon())+Artisan::bonus(Artisan::HASAR));
     Kit::fire(e,dmg);
-    float before=e.hp;impact(e,dmg+Hybrid90::finish(e,false),.137,true);if(e.hp<before){contacts|=1u<<int(&e-foes);Relic::onHit(e,attackType!=0);Artisan::hitWear();}if(Society::s.mod[Kit::weapon()]==3&&e.hp<before)energy(attackType?6:3);if(route()==0)energy(attackType?19:14);
+    float before=e.hp;impact(e,dmg+Hybrid90::finish(e,false),.137,true);if(e.hp<before){
+     if(counter){Defense22::cancelRiposte();message("Karşı saldırı / +18 temel hasar",.95f);}
+     contacts|=1u<<int(&e-foes);Relic::onHit(e,attackType!=0);Artisan::hitWear();}if(Society::s.mod[Kit::weapon()]==3&&e.hp<before)energy(attackType?6:3);if(route()==0)energy(attackType?19:14);
    }
    Chain105::resolve(contacts);
    if(!touched){V from=hero+Y*1.16f,stop;int mat;float reach=Kit::arms[Kit::weapon()].reach+Society::reachBonus(Kit::weapon());if(!traceSurface(from,from+strikeDir*reach,stop,mat))Feel21::contact(stop,mat,Feel21::Blocked,attackType,false);}

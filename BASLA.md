@@ -1,4 +1,4 @@
-# VERAXIS — Kara Duvar • V105
+# VERAXIS — Kara Duvar • V108
 
 Arşivin tamamını çıkart. `baslat.sh` dosyasının bulunduğu klasörde terminal aç ve `bash baslat.sh` çalıştır. İlk açılışta ve kaynak kodu değiştiğinde oyun otomatik derlenir.
 
@@ -9,7 +9,7 @@ Arşivin tamamını çıkart. `baslat.sh` dosyasının bulunduğu klasörde term
 
 Kül ve Kayıt ilk açılışta baskına geçme veya obadaki son akşamı oynama seçimi sunar. Baskın sonrası Eren'i bul. Tahliye günlüğü J, etkileşim E, hikâye günlüğü F10, kamera V, hareket WASD, koşma Shift, kam davulu 0, silah L. Ara sahneyi boşlukla geçebilirsin.
 
-Demo kaydı Omni/VeraxisDemo58 altında tutulur, ana oyun Omni/Veraxis altında. V105 eski V93 (ve önceki desteklenen) kayıtlarını okuyup yeni -v96life.dat dosyalarına kaydeder; eski kayıtları değiştirmez. İlerlemene dokunmadan denemek için demo.sh ile başla.
+Demo kaydı Omni/VeraxisDemo58 altında tutulur, ana oyun Omni/Veraxis altında. V108 eski V93 (ve önceki desteklenen) kayıtlarını okuyup yeni -v96life.dat dosyalarına kaydeder; eski kayıtları değiştirmez. İlerlemene dokunmadan denemek için demo.sh ile başla.
 
 Zorin OS / Ubuntu x86-64 ve OpenGL 3.3 gerekir. Eksik paketleri `sudo apt install build-essential libsdl2-2.0-0 libgl1 zlib1g-dev` ile bir kez kurabilirsin. Derleme hatalarının ayrıntıları `build/derle.log` dosyasına yazılır.
 
@@ -117,3 +117,6 @@ Ana menüde Ayarlar bölümünden **Azaltılmış kamera hareketi** ve **Düşü
 
 ## V103–V105
 Yakın dövüşte aynı düşmana üst üste üç kez isabet ettirerek en fazla 8 nefes geri kazanabilirsin. Alttaki gösterge sıradaki komutu veya 1,25 saniyelik isabet süresini gösterir. [Ayrıntılar](V103-V105.md).
+
+## V106–V108
+Ayboynuz’un ilk darbesini Ctrl ile savuştur. Gardı bırakıp **Karşı vur** işaretli düşmana 1,05 saniye içinde yakın vuruş yap. Sonraki fazlarda ruh halkalarından çık. [Savunma kuralları](V106-V108.md).

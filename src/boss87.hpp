@@ -3,6 +3,7 @@ namespace Realm86 {
 void hunt(float dt){
  Foe &e=foes[0];
  if(e.hp<=0){finish();return;}
+ Defense22::tickPoise(Defense22::brains[0],dt);
  e.hit=mx(0,e.hit-dt);
  e.slash=mx(0,e.slash-dt);
  if(e.stun>0){
@@ -18,7 +19,11 @@ void hunt(float dt){
   e.delay=1.65f;
   bool hit=dxz(hero,e.aim)<=radius();
   if(phase87==3)hit=hit||dxz(hero,e.pos)<=radius();
-  if(hit&&!Age84::confused(0))hurt((phase87==1?24:30)*Age84::enemyScale(0),phase87==1);
+  if(hit&&!Age84::confused(0)){
+   float scale=Age84::enemyScale(0);
+   if(phase87==1)Defense22::incoming(e,24*scale,Defense22::Heavy);
+   else hurt(30*scale,false);
+  }
   return;
  }
  if(e.delay>0){
@@ -37,5 +42,8 @@ void hunt(float dt){
  }
  e.aim=phase87==1?e.pos+dir*1.35f:hero;
  e.wind=tell87();
+ auto &brain=Defense22::brains[0];
+ brain.type=phase87==1?Defense22::Heavy:Defense22::Ritual;
+ brain.windTotal=e.wind;
 }
 }

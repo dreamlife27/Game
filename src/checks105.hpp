@@ -7,8 +7,8 @@ void checks105(bool save){
  snprintf(old,sizeof(old),"%s",saveFile);
  snprintf(saveFile,sizeof(saveFile),"%s/test.dat",folder);
  testing=false;expect(writeGame(),"V105 save");testing=true;
- C::resolve(1);B::push(0);
- expect(readGame(saveFile,false)&&!C::best&&B::kind<0,"V105 transient state cleared on load");
+ C::resolve(1);B::push(0);Defense22::riposteTarget=1;Defense22::riposte=1;
+ expect(readGame(saveFile,false)&&!C::best&&B::kind<0&&Defense22::riposteTarget==-1&&!Defense22::riposte,"V105 transient state cleared on load");
  unlink(saveFile);char lock[4120];snprintf(lock,sizeof(lock),"%s.lock",saveFile);unlink(lock);
  rmdir(folder);snprintf(saveFile,sizeof(saveFile),"%s",old);
  zone=Realm86Geo::area;positionAt(Realm86Geo::battleAt);Realm86::engage();

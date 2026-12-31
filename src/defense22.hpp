@@ -2,7 +2,7 @@
 namespace Defense22 {
 bool guardReady(){return inFight()&&!page&&!menu&&!tact&&hp>0&&evade<=0&&swing<=0&&Feel21::pending<0&&castTimer<=.06f&&breakTime<=0&&stamina>4&&Kit::draw>.60f;}
 void breakGuard(){
- guard=false;window=0;requiresRelease=true;breakTime=.92f;riposte=0;result=Broken;feedback=.95f;breaks++;
+ guard=false;window=0;requiresRelease=true;breakTime=.92f;cancelRiposte();result=Broken;feedback=.95f;breaks++;
  Feel21::cameraImpulse(.48f,1.5f);Audio::combat(3,Feel21::Metal,.82f,0,route());
  message("GARD KIRILDI / Dayanıklılık tükendi",1.25f);
 }
@@ -10,6 +10,7 @@ void input(bool down,float dt){
  if(!inFight()||tact){stop();pose=mx(0,pose-dt*8);return;}
  bool pressed=down&&!held;held=down;requested=down;
  window=mx(0,window-dt);breakTime=mx(0,breakTime-dt);riposte=mx(0,riposte-dt);feedback=mx(0,feedback-dt);
+ if(!canRiposte(riposteTarget))cancelRiposte();
  if(!down){guard=false;requiresRelease=false;window=0;}
  else if(guard&&stamina<=4){breakGuard();}
  else if(!requiresRelease&&guardReady()){
@@ -42,7 +43,7 @@ int incoming(Foe&e,float damage,int type){
  bool melee=type==Light||type==Heavy,perfect=window>0&&melee&&!Kit::ranged(Kit::weapon());
  float cost=(type==Heavy?31.f:type==Shot?15.f:17.f)*(1-.035f*lim(stat(BODY)-6.f,-3,4));
  if(perfect&&stamina>=6){
-  stamina-=6;window=0;result=Parried;feedback=.85f;parries++;riposte=1.05f;
+  stamina-=6;window=0;result=Parried;feedback=.85f;parries++;riposte=1.05f;riposteTarget=int(&e-foes);
   e.wind=0;e.stun=mx(e.stun,1.02f);e.delay=mx(e.delay,1.18f);addPoise(e,42);iFrames=.17f;
   V at=hero+dir*.71f+Y*1.18f;
   Feel21::contact(at,Feel21::Metal,Feel21::Blocked,true,false);Feel21::light(at,{2.0f,2.8f,2.2f},.22f);
@@ -59,9 +60,12 @@ int incoming(Foe&e,float damage,int type){
  message(type==Heavy?"Ağır darbe karşılandı":"Darbe bloklandı",.65f);
  return Blocked;
 }
-float riposteBonus(){
- if(riposte<=0)return 0;
- riposte=0;message("KARŞI SALDIRI / +18 hasar",.95f);return 18;
+void tickPoise(Brain &b,float dt){
+ b.exposed=mx(0,b.exposed-dt);
+ b.recover=mx(0,b.recover-dt);
+ float decay=mx(0,dt-b.poiseDelay);
+ b.poiseDelay=mx(0,b.poiseDelay-dt);
+ b.poise=mx(0,b.poise-decay*19);
 }
 bool shadeEncounter(){return Realm86::active()||zone==3&&Grove::encounter>=0&&Grove::shade(Grove::encounter);}
 bool clearLine(V from,V to){V end;return shotClear(from,to,end);}
@@ -74,8 +78,7 @@ bool tryStep(Foe&e,V dir,float speed,float dt,int j){
 void enemyTick(int j,float dt){
  Foe &e=foes[j];Brain &b=brains[j];
  e.death-=dt;e.hit-=dt;e.slash-=dt;Mocap36::updateFall(j,dt,e.hp>0);
- b.exposed=mx(0,b.exposed-dt);b.poiseDelay=mx(0,b.poiseDelay-dt);b.recover=mx(0,b.recover-dt);
- if(b.poiseDelay<=0)b.poise=mx(0,b.poise-dt*19);
+ tickPoise(b,dt);
  b.motion=mx(0,b.motion-dt*4.6f);
  if(e.hp<=0||plus.invisible>0){b.intent=Idle;return;}
  e.stun-=dt;e.delay-=dt;

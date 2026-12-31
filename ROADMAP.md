@@ -65,5 +65,10 @@
 - [x] V105 ile komut ve isabet sürelerinin savaş ekranında gösterimi.
 - [ ] GeForce 940M ve Intel HD 520 üzerinde farklı kare hızlarında giriş hissi ve okunabilirlik testi.
 
+## [V106–V108 hedefli karşı saldırı](V106-V108.md)
+- [x] V106 ile savuşturulan düşmana özel karşı saldırı.
+- [x] V107 ile Ayboynuz boynuz darbesine gard ve tekrar denge kırılması.
+- [x] V108 ile hedef üzerinde geri sayım ve denge göstergeleri.
+
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.
