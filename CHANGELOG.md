@@ -1,0 +1,23 @@
+# Değişiklik günlüğü
+
+## V86 — Kırık Hafıza (2026-12-31)
+Ruh geçidi, yeni alan, iki düşman, hafıza izleri, karar ve siyasi sonuç, rezonans, geri çekilme, güvenli kayıt. V86.md; testler TestKayitlari/V86 (Git dışında kalan günlükler önceki ZIP'te). V85 geçişi ve 9 regresyon başarılı. Eksik kapsam PROJECT_CONTEXT.md'de.
+
+## V85 ve önceki sürümler
+- V85: V85.md
+- V78–84: V78-V84.md
+- V77: V77.md
+- V76: V76.md
+- V75: V75.md
+- V74: V74.md
+- V68–72: V68-V72.md
+- V67: V67.md
+- V60–66: V60-V66.md
+- V59: V59.md
+- V51–58: V58.md
+
+## Repo devralma
+Kalıcı proje bağlamı, geliştirme protokolü, GDD çalışma özeti ve yol haritası eklendi; bu dokümantasyon değişikliği yeni oynanış sürümü değildir.
+
+## GitHub ilk yükleme güvenliği
+Ham RGB doku verisindeki erişim anahtarı benzeri bayt dizileri yerel piksel interpolasyonuyla temizlendi; boyutlar ve varlık formatı korundu. Bu, yeni grafik güncellemesi değildir.

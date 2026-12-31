@@ -1,0 +1,98 @@
+[
+  {
+    "id": "35_01",
+    "kind": "walk",
+    "first": 19,
+    "last": 52,
+    "seconds": 1.1,
+    "source_speed": 1.261208288110612,
+    "source_duty": 0.62,
+    "phase_offset": 0.0,
+    "frame_count": 64,
+    "feature_count": 26
+  },
+  {
+    "id": "35_02",
+    "kind": "walk",
+    "first": 30,
+    "last": 65,
+    "seconds": 1.1666666666666667,
+    "source_speed": 1.2336449253298554,
+    "source_duty": 0.62,
+    "phase_offset": 0.0,
+    "frame_count": 64,
+    "feature_count": 26
+  },
+  {
+    "id": "35_17",
+    "kind": "run",
+    "first": 6,
+    "last": 29,
+    "seconds": 0.7666666666666667,
+    "source_speed": 3.1115689532998516,
+    "source_duty": 0.39,
+    "phase_offset": 0.5,
+    "frame_count": 64,
+    "feature_count": 26
+  },
+  {
+    "id": "35_18",
+    "kind": "run",
+    "first": 17,
+    "last": 40,
+    "seconds": 0.7666666666666667,
+    "source_speed": 3.090267243395508,
+    "source_duty": 0.39,
+    "phase_offset": 0.0,
+    "frame_count": 64,
+    "feature_count": 26
+  },
+  {
+    "id": "136_09",
+    "kind": "crouch",
+    "first": 127,
+    "last": 165,
+    "seconds": 1.2666666666666666,
+    "source_speed": 0.9213776564751168,
+    "source_duty": 0.69,
+    "phase_offset": 0.0,
+    "frame_count": 64,
+    "feature_count": 26
+  },
+  {
+    "id": "139_29",
+    "kind": "sneak",
+    "first": 106,
+    "last": 146,
+    "seconds": 1.3333333333333333,
+    "source_speed": 0.7523333139113745,
+    "source_duty": 0.69,
+    "phase_offset": 0.0,
+    "frame_count": 64,
+    "feature_count": 26
+  },
+  {
+    "id": "140_06",
+    "kind": "idle",
+    "first": 450,
+    "last": 540,
+    "seconds": 3.0,
+    "source_speed": 0.07564423983063337,
+    "source_duty": 0.62,
+    "phase_offset": 0.0,
+    "frame_count": 64,
+    "feature_count": 26
+  },
+  {
+    "id": "69_16",
+    "kind": "pivot",
+    "first": 60,
+    "last": 105,
+    "seconds": 1.5,
+    "source_speed": 0.15381262373216018,
+    "source_duty": 0.62,
+    "phase_offset": 0.0,
+    "frame_count": 64,
+    "feature_count": 26
+  }
+]

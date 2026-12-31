@@ -1,0 +1,52 @@
+void chronicle49Checks(bool save){
+ namespace C=Chronicle49;namespace S=Scenes48;namespace P=Polity23;
+ woodland=arena=directMarket=directRPG=Road::shortcut=false;Road::jump=0;
+ Polity23::preview=Raid24::preview=Motion26::preview=false;menu=Hub::open=false;C::testMode=true;S::testMode=true;Evac25::liveTest=true;
+ reset();Raid24::begin();Raid24::finish();story.origin=0;story.stage=1;
+ expect(C::local()==0,"V49 Yalin's trace available during evacuation");
+ auto use=[](int q,int n){V t=C::target(q);approach(t);expect(nearObject()==n,"V49 actual reachable trace");keyDown(8);};
+ int before=P::reputation(P::Outnodes),lif=rpg.material[0];
+ use(0,900);expect(page==96,"V49 Yalin offer");decide(1);expect(C::s.steps[0]==0,"V49 side quest optional");
+ use(0,900);decide(0);use(0,901);expect(C::s.steps[0]==2,"V49 physical lens trace");
+ use(0,902);expect(C::s.steps[0]==3,"V49 physical ring trace");use(0,903);screen("v49-yalin.ppm",save);decide(0);
+ expect(C::s.choices[0]==1&&P::reputation(P::Outnodes)==before+6&&rpg.material[0]==lif+2,"V49 Yalin result on supplies");
+ story.stage=3;Evac25::s.departed=1;S::s.market=3;S::s.ledger=1;arrive(1);
+ before=P::reputation(P::Vapora);int supply=P::s.supply[P::Cogs],trust=story.trust;
+ use(1,904);decide(0);use(1,905);use(1,906);use(1,907);screen("v49-kervan.ppm",save);decide(0);
+ expect(C::s.choices[1]==1&&P::reputation(P::Vapora)==before+6&&P::s.supply[P::Cogs]==supply+8&&story.trust==trust+10,"V49 protected medicine shipment");
+ expect(Road::price()==int(42*discount()*.8f),"V49 later Kai discount");
+ approach(C::sites[1][0]);expect(nearObject()==913,"V49 broker persists after quest");keyDown(8);expect(page==101&&strstr(speech().line,"ulaştı"),"V49 remembered outcome");int xp=g.gxp;decide(0);expect(g.gxp==xp,"V49 no repeat rewards");
+ story.stage=4;S::s.rescue=4;S::s.method=1;S::s.progress=3;arrive(2);before=P::reputation(P::Obscura);
+ use(2,908);expect(page==104,"V49 Ilkin decides her own side quest");decide(0);
+ use(2,909);use(2,910);use(2,911);screen("v49-ilkin.ppm",save);decide(1);
+ expect(C::s.choices[2]==2&&P::reputation(P::Obscura)==before+7,"V49 protected representative choice");
+ approach(C::sites[2][0]);expect(nearObject()==914,"V49 Ilkin remembers rescue");keyDown(8);expect(page==105&&strstr(speech().line,"Şifreli"),"V49 Ilkin recall");decide(0);
+ expect(C::completed()==3,"V49 all character quests completed");
+ // Known stage fixture, not a pretend walkthrough of the intermediate campaign.
+ story.path=0;story.stage=9;Road::enter(Road::HUNT,true);Road::data.asked=1;Road::data.log=1;
+ expect(C::memoryAvailable(),"V49 memory unlocked by actual two evidence flags");
+ use(3,923);expect(page==108,"V49 reconstruction terminal");decide(0);expect(C::projection()&&C::s.memory==1,"V49 playable Eren projection");
+ expect(Road::s.step==Road::HUNT,"V49 projection does not skip main story");
+ Road::travel();expect(zone==14&&!Road::s.forest,"V49 reconstruction cannot be stranded by travel");
+ V start=C::s.anchor;
+ use(3,924);expect(page==109,"V49 first Eren record");decide(1);expect(page==109&&C::s.memory==1,"V49 false evidence retry");decide(0);
+ use(3,925);expect(page==110,"V49 second Eren record");decide(0);expect(page==110&&C::s.memory==2,"V49 unsupported accusation rejected");decide(1);
+ yaw=turnTo(C::target(3)-hero);camera();screen("v49-eren-yanki.ppm",save);
+ // Save while walking the projection, reload and verify the exact anchor and step.
+ char old[4096];snprintf(old,sizeof(old),"%s",saveFile);snprintf(saveFile,sizeof(saveFile),"/tmp/veraxis-chronicle49-%ld.dat",long(getpid()));
+ Evac25::s=Evac25::State{};bool prev=testing;testing=false;saveHealth=0;bool wrote=writeGame(false);testing=prev;expect(wrote,"V49 mid-projection save");
+ C::s=C::State{};expect(readGame(saveFile,false)&&C::s.memory==3&&C::s.choices[1]==1,"V49 CRC persistence");resumeGame();expect(C::projection()&&dxz(C::s.anchor,start)<.01f,"V49 mid-projection resume");
+ use(3,926);expect(page==111,"V49 final Eren record");screen("v49-eren-son.ppm",save);decide(1);
+ expect(C::s.memory==4&&C::s.conclusion==2&&dxz(hero,start)<.1f&&C::completed()==4&&!Road::data.passed,"V49 projection returns and does not invent proof");
+ expect(strstr(C::recap(7),"yorum"),"V49 journal labels interpretation");
+ Road::enter(Road::COGS,true);expect(strstr(Road::lastTalk().line,"şifreli"),"V49 future Ilkin consequence");
+ Road::enter(Road::VOTE,true);expect(strstr(Road::lastTalk().line,"İlaç"),"V49 future Kai consequence");
+ testing=false;wrote=writeGame(false);testing=prev;expect(wrote,"V49 final save");expect(readGame(saveFile,false)&&C::s.valid(),"V49 final save validated");
+ FILE*f=fopen(saveFile,"rb");expect(f,"V49 save bytes");fseek(f,0,SEEK_END);long size=ftell(f);rewind(f);std::vector<u8>b(size);expect(fread(b.data(),1,b.size(),f)==b.size(),"V49 read bytes");fclose(f);
+ size_t at=b.size()-sizeof(Road::State)-4-sizeof(Road::Pact)-sizeof(Road::Trace)-sizeof(C::State)-sizeof(Frontier66::State);b.erase(b.begin()+at,b.begin()+at+sizeof(C::State)+sizeof(Frontier66::State));
+ size_t footer=b.size()-sizeof(Road::State)-4;u32 crc=crc32(0,b.data(),footer);crc=crc32(crc,b.data()+footer+4,sizeof(Road::State));memcpy(b.data()+footer,&crc,4);
+ char legacy[4096];snprintf(legacy,sizeof(legacy),"/tmp/veraxis-chronicle49-v48-%ld.dat",long(getpid()));f=fopen(legacy,"wb");expect(f&&fwrite(b.data(),1,b.size(),f)==b.size()&&!fclose(f),"V49 synthetic V48 envelope");
+ expect(readGame(legacy,false)&&C::completed()==0&&S::s.rescue==4&&S::s.ledger==1,"V49 migration preserves V48 without inventing quests");
+ unlink(legacy);unlink(saveFile);char bak[4140],lock[4140];snprintf(bak,sizeof(bak),"%s.bak",saveFile);snprintf(lock,sizeof(lock),"%s.lock",saveFile);unlink(bak);unlink(lock);snprintf(saveFile,sizeof(saveFile),"%s",old);saveHealth=0;
+ C::testMode=false;S::testMode=false;Evac25::liveTest=false;printf("V49 PASS / 3 character quests / 3-step playable reconstruction / persistent choices / later dialogue and discount / mid-projection reload / V48 migration\n");checkGL();reset();
+}

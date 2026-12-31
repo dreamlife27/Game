@@ -1,0 +1,19 @@
+# Local build outputs and runtime state
+/Veraxis
+/Veraxis.exe
+/build/
+/dist/
+*.o
+*.obj
+*.so
+*.dat
+*.dat.bak
+*.dat.lock
+*.pin
+*.ppm
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__/

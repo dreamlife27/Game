@@ -1,0 +1,826 @@
+{
+  "rig_bones": 100,
+  "parts": [
+    {
+      "index": 0,
+      "name": "Trouser.L",
+      "kind": "leg",
+      "closed": true,
+      "split": 0.64,
+      "levels": [
+        {
+          "verts": 2160,
+          "quads": 2068,
+          "triangles": 4136,
+          "cols": 44,
+          "rows": 47
+        },
+        {
+          "verts": 576,
+          "quads": 529,
+          "triangles": 1058,
+          "cols": 23,
+          "rows": 23
+        },
+        {
+          "verts": 154,
+          "quads": 130,
+          "triangles": 260,
+          "cols": 10,
+          "rows": 13
+        },
+        {
+          "verts": 40530,
+          "quads": 40128,
+          "triangles": 80256,
+          "cols": 192,
+          "rows": 209
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name": "Trouser.R",
+      "kind": "leg",
+      "closed": true,
+      "split": 0.64,
+      "levels": [
+        {
+          "verts": 2160,
+          "quads": 2068,
+          "triangles": 4136,
+          "cols": 44,
+          "rows": 47
+        },
+        {
+          "verts": 576,
+          "quads": 529,
+          "triangles": 1058,
+          "cols": 23,
+          "rows": 23
+        },
+        {
+          "verts": 154,
+          "quads": 130,
+          "triangles": 260,
+          "cols": 10,
+          "rows": 13
+        },
+        {
+          "verts": 40530,
+          "quads": 40128,
+          "triangles": 80256,
+          "cols": 192,
+          "rows": 209
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Sleeve.L",
+      "kind": "arm",
+      "closed": true,
+      "split": 0.62,
+      "levels": [
+        {
+          "verts": 2160,
+          "quads": 2068,
+          "triangles": 4136,
+          "cols": 44,
+          "rows": 47
+        },
+        {
+          "verts": 576,
+          "quads": 529,
+          "triangles": 1058,
+          "cols": 23,
+          "rows": 23
+        },
+        {
+          "verts": 154,
+          "quads": 130,
+          "triangles": 260,
+          "cols": 10,
+          "rows": 13
+        },
+        {
+          "verts": 40530,
+          "quads": 40128,
+          "triangles": 80256,
+          "cols": 192,
+          "rows": 209
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name": "Sleeve.R",
+      "kind": "arm",
+      "closed": true,
+      "split": 0.62,
+      "levels": [
+        {
+          "verts": 2160,
+          "quads": 2068,
+          "triangles": 4136,
+          "cols": 44,
+          "rows": 47
+        },
+        {
+          "verts": 576,
+          "quads": 529,
+          "triangles": 1058,
+          "cols": 23,
+          "rows": 23
+        },
+        {
+          "verts": 154,
+          "quads": 130,
+          "triangles": 260,
+          "cols": 10,
+          "rows": 13
+        },
+        {
+          "verts": 40530,
+          "quads": 40128,
+          "triangles": 80256,
+          "cols": 192,
+          "rows": 209
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name": "Anatomical fitted jacket",
+      "kind": "torso",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 3705,
+          "quads": 3584,
+          "triangles": 7168,
+          "cols": 64,
+          "rows": 56
+        },
+        {
+          "verts": 667,
+          "quads": 616,
+          "triangles": 1232,
+          "cols": 28,
+          "rows": 22
+        },
+        {
+          "verts": 187,
+          "quads": 160,
+          "triangles": 320,
+          "cols": 16,
+          "rows": 10
+        },
+        {
+          "verts": 50625,
+          "quads": 50176,
+          "triangles": 100352,
+          "cols": 224,
+          "rows": 224
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "name": "Coat L",
+      "kind": "skirt",
+      "closed": false,
+      "split": 0.89,
+      "levels": [
+        {
+          "verts": 1110,
+          "quads": 1044,
+          "triangles": 2088,
+          "cols": 36,
+          "rows": 29
+        },
+        {
+          "verts": 238,
+          "quads": 208,
+          "triangles": 416,
+          "cols": 16,
+          "rows": 13
+        },
+        {
+          "verts": 110,
+          "quads": 90,
+          "triangles": 180,
+          "cols": 10,
+          "rows": 9
+        },
+        {
+          "verts": 29946,
+          "quads": 29600,
+          "triangles": 59200,
+          "cols": 160,
+          "rows": 185
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "name": "Coat R",
+      "kind": "skirt",
+      "closed": false,
+      "split": 0.89,
+      "levels": [
+        {
+          "verts": 1110,
+          "quads": 1044,
+          "triangles": 2088,
+          "cols": 36,
+          "rows": 29
+        },
+        {
+          "verts": 238,
+          "quads": 208,
+          "triangles": 416,
+          "cols": 16,
+          "rows": 13
+        },
+        {
+          "verts": 110,
+          "quads": 90,
+          "triangles": 180,
+          "cols": 10,
+          "rows": 9
+        },
+        {
+          "verts": 29946,
+          "quads": 29600,
+          "triangles": 59200,
+          "cols": 160,
+          "rows": 185
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "name": "Boot.L",
+      "kind": "boot",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 575,
+          "quads": 528,
+          "triangles": 1056,
+          "cols": 24,
+          "rows": 22
+        },
+        {
+          "verts": 289,
+          "quads": 256,
+          "triangles": 512,
+          "cols": 16,
+          "rows": 16
+        },
+        {
+          "verts": 121,
+          "quads": 100,
+          "triangles": 200,
+          "cols": 10,
+          "rows": 10
+        },
+        {
+          "verts": 21025,
+          "quads": 20736,
+          "triangles": 41472,
+          "cols": 144,
+          "rows": 144
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "name": "Boot.R",
+      "kind": "boot",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 575,
+          "quads": 528,
+          "triangles": 1056,
+          "cols": 24,
+          "rows": 22
+        },
+        {
+          "verts": 289,
+          "quads": 256,
+          "triangles": 512,
+          "cols": 16,
+          "rows": 16
+        },
+        {
+          "verts": 121,
+          "quads": 100,
+          "triangles": 200,
+          "cols": 10,
+          "rows": 10
+        },
+        {
+          "verts": 21025,
+          "quads": 20736,
+          "triangles": 41472,
+          "cols": 144,
+          "rows": 144
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "name": "Palm.L",
+      "kind": "palm",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 357,
+          "quads": 320,
+          "triangles": 640,
+          "cols": 20,
+          "rows": 16
+        },
+        {
+          "verts": 143,
+          "quads": 120,
+          "triangles": 240,
+          "cols": 12,
+          "rows": 10
+        },
+        {
+          "verts": 81,
+          "quads": 64,
+          "triangles": 128,
+          "cols": 8,
+          "rows": 8
+        },
+        {
+          "verts": 9409,
+          "quads": 9216,
+          "triangles": 18432,
+          "cols": 96,
+          "rows": 96
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "name": "Digit1.L",
+      "kind": "digit",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 225,
+          "quads": 196,
+          "triangles": 392,
+          "cols": 14,
+          "rows": 14
+        },
+        {
+          "verts": 81,
+          "quads": 64,
+          "triangles": 128,
+          "cols": 8,
+          "rows": 8
+        },
+        {
+          "verts": 36,
+          "quads": 25,
+          "triangles": 50,
+          "cols": 5,
+          "rows": 5
+        },
+        {
+          "verts": 5265,
+          "quads": 5120,
+          "triangles": 10240,
+          "cols": 64,
+          "rows": 80
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "name": "Digit2.L",
+      "kind": "digit",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 225,
+          "quads": 196,
+          "triangles": 392,
+          "cols": 14,
+          "rows": 14
+        },
+        {
+          "verts": 81,
+          "quads": 64,
+          "triangles": 128,
+          "cols": 8,
+          "rows": 8
+        },
+        {
+          "verts": 36,
+          "quads": 25,
+          "triangles": 50,
+          "cols": 5,
+          "rows": 5
+        },
+        {
+          "verts": 5265,
+          "quads": 5120,
+          "triangles": 10240,
+          "cols": 64,
+          "rows": 80
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "name": "Digit3.L",
+      "kind": "digit",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 225,
+          "quads": 196,
+          "triangles": 392,
+          "cols": 14,
+          "rows": 14
+        },
+        {
+          "verts": 81,
+          "quads": 64,
+          "triangles": 128,
+          "cols": 8,
+          "rows": 8
+        },
+        {
+          "verts": 36,
+          "quads": 25,
+          "triangles": 50,
+          "cols": 5,
+          "rows": 5
+        },
+        {
+          "verts": 5265,
+          "quads": 5120,
+          "triangles": 10240,
+          "cols": 64,
+          "rows": 80
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "name": "Digit4.L",
+      "kind": "digit",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 225,
+          "quads": 196,
+          "triangles": 392,
+          "cols": 14,
+          "rows": 14
+        },
+        {
+          "verts": 81,
+          "quads": 64,
+          "triangles": 128,
+          "cols": 8,
+          "rows": 8
+        },
+        {
+          "verts": 36,
+          "quads": 25,
+          "triangles": 50,
+          "cols": 5,
+          "rows": 5
+        },
+        {
+          "verts": 5265,
+          "quads": 5120,
+          "triangles": 10240,
+          "cols": 64,
+          "rows": 80
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "name": "Digit5.L",
+      "kind": "digit",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 225,
+          "quads": 196,
+          "triangles": 392,
+          "cols": 14,
+          "rows": 14
+        },
+        {
+          "verts": 81,
+          "quads": 64,
+          "triangles": 128,
+          "cols": 8,
+          "rows": 8
+        },
+        {
+          "verts": 36,
+          "quads": 25,
+          "triangles": 50,
+          "cols": 5,
+          "rows": 5
+        },
+        {
+          "verts": 5265,
+          "quads": 5120,
+          "triangles": 10240,
+          "cols": 64,
+          "rows": 80
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "name": "Palm.R",
+      "kind": "palm",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 357,
+          "quads": 320,
+          "triangles": 640,
+          "cols": 20,
+          "rows": 16
+        },
+        {
+          "verts": 143,
+          "quads": 120,
+          "triangles": 240,
+          "cols": 12,
+          "rows": 10
+        },
+        {
+          "verts": 81,
+          "quads": 64,
+          "triangles": 128,
+          "cols": 8,
+          "rows": 8
+        },
+        {
+          "verts": 9409,
+          "quads": 9216,
+          "triangles": 18432,
+          "cols": 96,
+          "rows": 96
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "name": "Digit1.R",
+      "kind": "digit",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 225,
+          "quads": 196,
+          "triangles": 392,
+          "cols": 14,
+          "rows": 14
+        },
+        {
+          "verts": 81,
+          "quads": 64,
+          "triangles": 128,
+          "cols": 8,
+          "rows": 8
+        },
+        {
+          "verts": 36,
+          "quads": 25,
+          "triangles": 50,
+          "cols": 5,
+          "rows": 5
+        },
+        {
+          "verts": 5265,
+          "quads": 5120,
+          "triangles": 10240,
+          "cols": 64,
+          "rows": 80
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "name": "Digit2.R",
+      "kind": "digit",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 225,
+          "quads": 196,
+          "triangles": 392,
+          "cols": 14,
+          "rows": 14
+        },
+        {
+          "verts": 81,
+          "quads": 64,
+          "triangles": 128,
+          "cols": 8,
+          "rows": 8
+        },
+        {
+          "verts": 36,
+          "quads": 25,
+          "triangles": 50,
+          "cols": 5,
+          "rows": 5
+        },
+        {
+          "verts": 5265,
+          "quads": 5120,
+          "triangles": 10240,
+          "cols": 64,
+          "rows": 80
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "name": "Digit3.R",
+      "kind": "digit",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 225,
+          "quads": 196,
+          "triangles": 392,
+          "cols": 14,
+          "rows": 14
+        },
+        {
+          "verts": 81,
+          "quads": 64,
+          "triangles": 128,
+          "cols": 8,
+          "rows": 8
+        },
+        {
+          "verts": 36,
+          "quads": 25,
+          "triangles": 50,
+          "cols": 5,
+          "rows": 5
+        },
+        {
+          "verts": 5265,
+          "quads": 5120,
+          "triangles": 10240,
+          "cols": 64,
+          "rows": 80
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "name": "Digit4.R",
+      "kind": "digit",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 225,
+          "quads": 196,
+          "triangles": 392,
+          "cols": 14,
+          "rows": 14
+        },
+        {
+          "verts": 81,
+          "quads": 64,
+          "triangles": 128,
+          "cols": 8,
+          "rows": 8
+        },
+        {
+          "verts": 36,
+          "quads": 25,
+          "triangles": 50,
+          "cols": 5,
+          "rows": 5
+        },
+        {
+          "verts": 5265,
+          "quads": 5120,
+          "triangles": 10240,
+          "cols": 64,
+          "rows": 80
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "name": "Digit5.R",
+      "kind": "digit",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 225,
+          "quads": 196,
+          "triangles": 392,
+          "cols": 14,
+          "rows": 14
+        },
+        {
+          "verts": 81,
+          "quads": 64,
+          "triangles": 128,
+          "cols": 8,
+          "rows": 8
+        },
+        {
+          "verts": 36,
+          "quads": 25,
+          "triangles": 50,
+          "cols": 5,
+          "rows": 5
+        },
+        {
+          "verts": 5265,
+          "quads": 5120,
+          "triangles": 10240,
+          "cols": 64,
+          "rows": 80
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "name": "Neck",
+      "kind": "neck",
+      "closed": true,
+      "split": null,
+      "levels": [
+        {
+          "verts": 425,
+          "quads": 384,
+          "triangles": 768,
+          "cols": 24,
+          "rows": 16
+        },
+        {
+          "verts": 165,
+          "quads": 140,
+          "triangles": 280,
+          "cols": 14,
+          "rows": 10
+        },
+        {
+          "verts": 88,
+          "quads": 70,
+          "triangles": 140,
+          "cols": 10,
+          "rows": 7
+        },
+        {
+          "verts": 12769,
+          "quads": 12544,
+          "triangles": 25088,
+          "cols": 112,
+          "rows": 112
+        }
+      ]
+    }
+  ],
+  "lod_triangles": [
+    35968,
+    9360,
+    3016
+  ],
+  "high_triangles": 787072,
+  "bake_resolution": 512
+}

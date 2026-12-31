@@ -1,0 +1,27 @@
+# VERAXIS — Kara Duvar (Native V86)
+
+Türk şamanizmi ve cyberpunk dünyasını birleştiren özgün aksiyon RPG prototipi. Bu kaynak ağacı C++17, SDL2 ve OpenGL kullanan sürümdür; Godot projesi değildir.
+
+## Zorin OS / Ubuntu, x86-64
+
+```bash
+sudo apt install build-essential libsdl2-2.0-0 libgl1 zlib1g-dev
+bash derle.sh
+bash baslat.sh --hafif
+```
+
+Derleme çıktısı Git'e dahil edilmez; çalışma zamanı verileri, shader'lar ve sanat kaynakları depoda tutulur.
+
+## Test
+
+```bash
+bash baslat.sh --test-86 --hafif --sessiz
+```
+
+- [Başlangıç ve kontroller](BASLA.md)
+- [V86 değişiklikleri](V86.md)
+- [V85 ruh antlaşmaları](V85.md)
+- [V78–V84 geliştirmeleri](V78-V84.md)
+- Oyun içi test görselleri: `TestKayitlari/V86/`
+
+V86, Kırık Hafıza ruh âlemi, fiziksel geçit, iki düşman, hikâye kararı ve önceki kayıtların uyumluluğunu ekler. Prototip; nihai AAA görsellik veya performans iddiası yoktur.

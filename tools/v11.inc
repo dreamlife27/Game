@@ -1,0 +1,36 @@
+ // Simulate a V10 save on the last page. This file stays unmodified on upgrade.
+ Hub::readPrefs();jump=1;shortcut=true;storage();
+ std::string path10=oldFile("ferrum-v10.dat");
+ State road10{};road10.step=DONE;road10.place=desk+Z*1.6f;road10.guest=2;
+ Trace trace{};trace.fragment=1;trace.eye=1;trace.sarka=45;
+ last.stage=9;last.path=2;last.g.level=20;
+ FILE*previous10=fopen(path10.c_str(),"wb");expect(previous10,"create V10 fixture");
+ fwrite(&last,sizeof(last),1,previous10);fwrite(&Kit::bag,sizeof(Kit::bag),1,previous10);fwrite(&Grove::ex,sizeof(Grove::ex),1,previous10);
+ fwrite(&v7w,sizeof(v7w),1,previous10);fwrite(&trace,sizeof(trace),1,previous10);fwrite(&road10,sizeof(road10),1,previous10);
+ auto n10=ftell(previous10);fclose(previous10);
+ reload();expect(s.step==DONE&&zone==14&&Road::data.eye&&Road::data.sarka==45,"V10 save imported");
+ inject(8);inject(30);expect(page==71&&s.step==LETTERS,"V10 continuation");
+ inject(30);expect(s.step==WING,"letters choice");inject(62);int cash=g.vk;
+ g.vk+=10;checkpoint();inject(66);expect(s.step==WING&&g.vk==cash,"pin restore");
+ auto orig10=fopen(path10.c_str(),"rb");fseek(orig10,0,SEEK_END);expect(ftell(orig10)==n10,"old file untouched");fclose(orig10);
+ g.vk=213;checkpoint();g.vk=246;checkpoint();
+ auto bad=fopen(saveFile,"r+b");fseek(bad,80,SEEK_SET);fputc(79,bad);fclose(bad);
+ reload();expect(restoredBackup&&g.vk==213,"CRC recovery");
+ checkpoint();reload();expect(!restoredBackup&&g.vk==213,"repaired primary");
+ puts("PASS | V10 bridge, F5/F9, CRC and automatic backup recovery");
+ difficulty=2;distortion=false;Hub::savePrefs();difficulty=1;distortion=true;Hub::readPrefs();expect(difficulty==2&&!distortion,"persisted settings");
+ Hub::playing=true;Hub::home();expect(menu&&Hub::open,"home from a running session");
+ inject(81);inject(40);expect(Hub::tab==Hub::SLOTS&&Hub::pick==5,"slot selection");
+ int sx,sy;SDL_GetWindowSize(win,&sx,&sy);click((UI::hubX()+70)*sx/UI::w,(UI::hubY()+7.45*UI::gap())*sy/UI::h);
+ expect(!Hub::open&&page==75&&jump==3,"mouse starts final");inject(31);
+ expect(s.step==LETTERS&&route()==1,"direct Künbit");
+ auto mission=[](int choice){approach(focus());inject(8);expect(page==71,"interact");inject(30+choice);};
+ mission(0);mission(0);reload();expect(s.step==LETTERS&&voted()==1,"first response");
+ mission(0);mission(0);mission(1);mission(0);mission(0);mission(0);mission(0);
+ expect(s.step==GRID,"grid access");approach(focus());inject(8);reload();expect(pact.picks==1&&s.step==GRID,"relay retained");
+ for(int j=0;j<2;j++){approach(focus());inject(8);}
+ mission(0);inject(30);inject(30);expect(s.step==CODA&&journal,"finished");
+ reload();expect(pact.ending==1&&zone==19,"saved coda");
+ inject(41);selectOption(11);expect(Hub::open,"Esc menu");
+ Hub::play(5);expect(g.vk==213&&s.step==WING,"switch character");Hub::play(7);expect(s.step==CODA&&pact.ending==1,"switch back");
+ puts("PASS | V11 preferences, hub keyboard and mouse, isolated slots, campaign, relay and epilogue saves");
