@@ -18,7 +18,7 @@ void hubView(){
  }
  if(tab==HOME){
   float t=y-189;
-  text(x+4,t,Slice58::active?"V114 / KÜL VE KAYIT":"V114 / KARA DUVAR",13,accent,2,0,1.1);
+  text(x+4,t,Slice58::active?"V117 / KÜL VE KAYIT":"V117 / KARA DUVAR",13,accent,2,0,1.1);
   rect(x+207,t-5,144,1,accent,.59);diamond(x+358,t-5,4,accent);
   text(x-3,t+91,"VERAXIS",78,ivory,0,0,5.1);
   text(x+4,t+135,"KARA DUVAR",21,accent,2,0,8.6);

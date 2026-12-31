@@ -2,13 +2,17 @@
 namespace Drill111 {
 constexpr int summary=208;
 struct Run {
- int step=0,blocks=0,parries=0,hitsTaken=0;
+ int mode=0,step=0,blocks=0,parries=0,hitsTaken=0;
  float seconds=0;
  bool slow=false,assisted=false,record=false;
  int leadMs=-1;
 
 } run;
-struct Best {int rounds=0,hits=0;float seconds=0;} best[2];
+struct Best {int rounds=0,hits=0;float seconds=0;} best[6];
+const char* lesson(){
+ return run.mode==1?"Karşı saldırı":run.mode==2?"Üçlü seri":"Tam ders";
+}
+int category(){return 2*run.mode+run.assisted;}
 bool active(){return arena&&run.step>0&&zone==2&&story.stage==6;}
 float pace(){return active()&&run.slow?.5f:1.f;}
 void toggle(){
@@ -19,9 +23,9 @@ void toggle(){
 void guardPressed(){
  if(active())run.leadMs=foes[0].wind>0?int(foes[0].wind*1000+.5f):-1;
 }
-void start(bool slow=false){
+void start(bool slow=false,int mode=0){
  story.path=story.origin=0;story.clue=1;
- battle();run={};run.step=1;run.slow=run.assisted=slow;
+ battle();run={};run.mode=mode;run.step=mode+1;run.slow=run.assisted=slow;
  Kit::bag.wear[0]=0;Kit::draw=1;tracking=true;Defense22::selected=0;
  foes[1]={};foes[0].pos=hero-Z*1.7f;foes[0].delay=1.2f;
  sceneTitle=noticeTime=0;
@@ -58,7 +62,7 @@ void contact(bool counter){
 }
 void finish(){
  if(!active()||run.step!=3)return;
- auto &b=best[run.assisted];
+ auto &b=best[category()];
  run.record=!b.rounds||run.hitsTaken<b.hits||
             (run.hitsTaken==b.hits&&run.seconds<b.seconds);
  if(run.record){b.hits=run.hitsTaken;b.seconds=run.seconds;}
@@ -69,15 +73,19 @@ void finish(){
 const char* hint(){
  if(Kit::ranged(Kit::weapon()))return "Yakın dövüş silahı kuşan";
  if(run.step==1)return "Ctrl basılı tut / Darbeyi karşıla";
- if(run.step==3)return "Sol tık / Üç kez isabet ettir";
+ if(run.step==3){
+  if(Chain105::best==2)return "2 / 3   Son bir isabet!";
+  if(Chain105::best==1)return "1 / 3   Seriyi sürdür";
+  return "0 / 3   Sol tıkla seri başlat";
+ }
  if(Defense22::canRiposte(0))return "Ctrl bırak / Sol tıkla karşılık ver";
  if(Defense22::held)return "Ctrl tuşunu bırak, tekrar dene";
  return foes[0].wind>0&&foes[0].wind<=.19f?"ŞİMDİ / Ctrl":"Son anda Ctrl ile savuştur";
 }
 Speech result(){
  static char body[320];
- const auto &b=best[run.assisted];
- snprintf(body,sizeof(body),"%s tur %d / %d blok, %d savuşturma, %d darbe aldın. Süre %.1f oyun sn. Oturumun en iyisi %d darbe, %.1f sn.",run.assisted?"Destekli":"Normal",b.rounds,run.blocks,run.parries,run.hitsTaken,run.seconds,b.hits,b.seconds);
+ const auto &b=best[category()];
+ snprintf(body,sizeof(body),"%s / %s tur %d / %d blok, %d savuşturma, %d darbe aldın. Süre %.1f oyun sn. Oturumun en iyisi %d darbe, %.1f sn.",lesson(),run.assisted?"Destekli":"Normal",b.rounds,run.blocks,run.parries,run.hitsTaken,run.seconds,b.hits,b.seconds);
  return {-1,run.record?"Yeni oturum rekoru":"Talim tamamlandı",body,"Normal hızda tekrarla","Yol seçimine dön","Yarı hızda tekrarla"};
 }
 }

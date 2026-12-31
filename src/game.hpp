@@ -837,7 +837,7 @@ void decide(int a){
  if(Scenes48::owns(oldPage)){Scenes48::apply(oldPage,a);return;}
  if(Evac25::pageOwned(oldPage)){Evac25::apply(oldPage,a);return;}
  if(oldPage==77||oldPage==78||oldPage==79){Polity23::apply(oldPage,a);return;}
- if(oldPage==Drill111::summary){practice();if(a!=1){openPage(0);Drill111::start(a==2);}return;}
+ if(oldPage==Drill111::summary){int mode=Drill111::run.mode;practice();if(a!=1){openPage(0);Drill111::start(a==2,mode);}return;}
  if(oldPage>=70){Road::apply(oldPage,a);return;}
  if(zone==3&&oldPage>=60){Grove::resolve(oldPage,a);return;}
  switch(oldPage){
@@ -1226,7 +1226,7 @@ void combat(float dt){
  }
  if(Drill111::active()){
   Drill111::run.seconds+=dt;
-  if(Drill111::run.step==3&&Chain105::best==3){Drill111::finish();return;}
+  if(Drill111::run.step==3&&(Drill111::run.mode==1||Chain105::best==3)){Drill111::finish();return;}
   if(foes[0].hp<=0){
    foes[0].hp=foes[0].maxHP;foes[0].death=0;foes[0].delay=1;
    Defense22::cancelRiposte();
@@ -1363,6 +1363,10 @@ void selectOption(int id,int direction=1){
  }
 }
 void keyDown(int code){
+ if(code==17&&Drill111::active()&&!overlay()){
+  Drill111::start(Drill111::run.slow,(Drill111::run.mode+1)%3);
+  return;
+ }
  if(code==61&&Drill111::active()&&!overlay()){Drill111::toggle();return;}
  if(code==42&&Drill111::active()&&!overlay()){practice();return;}
  if(Realm86::active()&&!menu){if(code==62||code==66){message("Kayıt eşiğe güvenli dönüş konumuyla işlenir.");return;}if(journal&&code!=13&&code!=41)return;if(!overlay()&&!inFight()&&(code==39||code==69||code==67||code==17||code==38||code==63||code==64)){message("Bu işlem fiziksel dünyada yapılabilir.");return;}}

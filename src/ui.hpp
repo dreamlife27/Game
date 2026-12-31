@@ -498,10 +498,13 @@ namespace UI {
   char s[136];
   if(Drill111::active()){
    rect(26,24,346,92,ink,.92f);rect(26,24,3,92,accent);
-   snprintf(s,sizeof(s),"TALİM   %d / 3     %s",Drill111::run.step,Drill111::run.slow?"YARI HIZ":"NORMAL");
+   if(!Drill111::run.mode)snprintf(s,sizeof(s),"TALİM   %d / 3   %s",Drill111::run.step,Drill111::run.slow?"YARI HIZ":"NORMAL");
+   else snprintf(s,sizeof(s),"%s   /   %s",Drill111::lesson(),Drill111::run.slow?"YARI HIZ":"NORMAL");
    headings(44,51,s);text(44,78,Drill111::hint(),16,ivory,2);
-   text(44,101,"F4 / Hız değiştir     Backspace / Dön",13,muted,2);
-   if(foes[0].wind>0){
+   text(44,101,"N / Ders    F4 / Hız    Backspace / Dön",13,muted,2);
+   if(Drill111::run.step==3){
+    line(44,108,305,lim(Chain105::left/1.25f),green);
+   }else if(foes[0].wind>0){
     float total=Defense22::tell(0);
     line(44,108,305,lim(1-foes[0].wind/total),accent);
     float start=349-305*.19f/total;

@@ -3,6 +3,9 @@
 ## Linux başlatıcısı
 `baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
 
+## V115–V117 — Kısa alıştırmalar
+N ile karşı saldırı ve üçlü seri ayrı çalışılabilir. Seri sayacı ve süre çubuğu eklendi. Tekrar seçimi dersi korur. [Ayrıntılar](V115-V117.md)
+
 ## V112–V114 — Talimde zamanlama ve rekorlar
 Rehberli talime F4 ile yarı hız, renkli zamanlama çubuğu ve milisaniye geri bildirimi eklendi. Normal ve destekli turların oturum rekorları ayrı tutuluyor. [Ayrıntılar](V112-V114.md)
 

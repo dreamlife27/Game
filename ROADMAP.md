@@ -81,5 +81,10 @@
 - [x] V113 ile görsel zamanlama ve erken blok geri bildirimi.
 - [x] V114 ile normal ve destekli turlar için ayrı rekorlar.
 
+## [V115–V117 kısa alıştırmalar](V115-V117.md)
+- [x] V115 ile karşı saldırı alıştırması.
+- [x] V116 ile üçlü seri, isabet sayacı ve süre çubuğu.
+- [x] V117 ile ders bazında rekor ve tekrar.
+
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.
