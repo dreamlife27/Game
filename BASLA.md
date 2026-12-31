@@ -1,6 +1,6 @@
 # VERAXIS — Kara Duvar • V96
 
-Arşivin tamamını çıkart. Game klasöründe terminal aç.
+Arşivin tamamını çıkart. `baslat.sh` dosyasının bulunduğu klasörde terminal aç ve `bash baslat.sh` çalıştır. İlk açılışta ve kaynak kodu değiştiğinde oyun otomatik derlenir.
 
 - Yeni demo için `bash demo.sh --hafif --otomatik-kalite`
 - Ana hikâye ve bölüm seçimi için `bash baslat.sh --hafif`
@@ -11,7 +11,7 @@ Kül ve Kayıt ilk açılışta baskına geçme veya obadaki son akşamı oynama
 
 Demo kaydı Omni/VeraxisDemo58 altında tutulur, ana oyun Omni/Veraxis altında. V96 eski V93 (ve önceki desteklenen) kayıtlarını okuyup yeni -v96life.dat dosyalarına kaydeder; eski kayıtları değiştirmez. İlerlemene dokunmadan denemek için demo.sh ile başla.
 
-Zorin OS ve x86-64 Linux için hazır ikili. OpenGL 3.3, SDL2, libGL ve zlib gerekiyor. Blender veya derleyici gerekmez. Başlatıcı eksik Linux kitaplıklarını bildirir. Önce pencere modunda dene.
+Zorin OS / Ubuntu x86-64 ve OpenGL 3.3 gerekir. Eksik paketleri `sudo apt install build-essential libsdl2-2.0-0 libgl1 zlib1g-dev` ile bir kez kurabilirsin. Derleme hatalarının ayrıntıları `build/derle.log` dosyasına yazılır.
 
 ## V59: Vapora'nın yaşayan pazarı
 

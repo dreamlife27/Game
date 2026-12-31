@@ -4,13 +4,21 @@ Türk şamanizmi ve cyberpunk dünyasını birleştiren özgün aksiyon RPG prot
 
 ## Zorin OS / Ubuntu, x86-64
 
+ZIP arşivini tamamen çıkart. `baslat.sh` dosyasının bulunduğu klasörde terminal aç ve çalıştır.
+
 ```bash
-sudo apt install build-essential libsdl2-2.0-0 libgl1 zlib1g-dev
-bash derle.sh
-bash baslat.sh --hafif
+bash baslat.sh
 ```
 
-Derleme çıktısı Git'e dahil edilmez; çalışma zamanı verileri, shader'lar ve sanat kaynakları depoda tutulur.
+İlk açılışta oyun otomatik derlenir. İlk derleme birkaç dakika sürebilir. Sonraki açılışlarda kaynaklar ve derleme betiği değişmediyse oyun doğrudan başlar. `bash demo.sh` aynı denetimi kullanır. Başlatıcı yalnızca yerel dosyaları denetler. Yeni sürüm için güncel ZIP'i indir.
+
+Eksik paket varsa aşağıdaki komutu bir kez çalıştırıp oyunu yeniden başlat.
+
+```bash
+sudo apt install build-essential libsdl2-2.0-0 libgl1 zlib1g-dev
+```
+
+Derleme günlüğü `build/derle.log` dosyasındadır. İstenirse `bash derle.sh` ile yeniden derleme zorlanabilir.
 
 ## Test
 

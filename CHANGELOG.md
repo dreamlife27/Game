@@ -1,5 +1,8 @@
 # Değişiklik günlüğü
 
+## Linux başlatıcısı
+`baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
+
 ## V94–V96 — Kayıt seçimi ve görüntü konforu
 Ana menü artık V66 sonrasındaki kayıtları bulur. Kamera salınımı ve ekran parlaması ayrı ayrı azaltılabilir. İki ayar da profilde saklanır. [Kullanım ve doğrulama](V94-V96.md).
 

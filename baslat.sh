@@ -5,10 +5,11 @@ if [ "$(uname -m)" != "x86_64" ]; then
   echo 'Hazır oyun dosyası 64 bit Intel veya AMD işlemci gerektiriyor.' >&2
   exit 1
 fi
-if [ ! -f ./data/mesh20.bin ] || [ ! -f ./data/bake20.rgb ] || [ ! -f ./data/pbr19.rgb ] || [ ! -f ./data/pbr19-nr.rgb ] || [ ! -f ./data/tempera.rgb ] || [ ! -f ./data/sokak.rgb ] || [ ! -f ./data/kam.rgb ] || [ ! -f ./data/life.rgb ] || [ ! -f ./data/skyline.rgb ] || [ ! -f ./data/mantle.rgb ] || [ ! -f ./data/brush.rgb ] || [ ! -f ./Veraxis ] || [ ! -f ./data/terrain.kd ] || [ ! -f ./data/faces.rgb ] || [ ! -f ./data/details.rgb ] || [ ! -f ./data/type.kd ] || [ ! -f ./shaders/scene.frag ]; then
+if [ ! -f ./data/mesh20.bin ] || [ ! -f ./data/bake20.rgb ] || [ ! -f ./data/pbr19.rgb ] || [ ! -f ./data/pbr19-nr.rgb ] || [ ! -f ./data/tempera.rgb ] || [ ! -f ./data/sokak.rgb ] || [ ! -f ./data/kam.rgb ] || [ ! -f ./data/life.rgb ] || [ ! -f ./data/skyline.rgb ] || [ ! -f ./data/mantle.rgb ] || [ ! -f ./data/brush.rgb ] || [ ! -f ./data/terrain.kd ] || [ ! -f ./data/faces.rgb ] || [ ! -f ./data/details.rgb ] || [ ! -f ./data/type.kd ] || [ ! -f ./shaders/scene.frag ]; then
   echo 'Arşivi klasörleriyle birlikte tamamen çıkart ve yeniden dene.' >&2
   exit 1
 fi
+sh ./derle.sh --if-needed
 if [ ! -x ./Veraxis ]; then chmod u+x ./Veraxis; fi
 if command -v ldd >/dev/null 2>&1; then
   missing=$(LC_ALL=C ldd ./Veraxis 2>&1 | grep 'not found' || true)
