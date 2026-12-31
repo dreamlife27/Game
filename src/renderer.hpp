@@ -53,13 +53,20 @@ void target(Target&t,int w,int h,bool color=true,bool depth=true){
  if(glCheckFramebufferStatus(FB)!=0x8cd5)fail("OpenGL framebuffer");
  glBindFramebuffer(FB,0);
 }
+namespace Renderer99 {
+bool forceFixed=false,allowAutoAdaptive=true;
+bool needsAdaptive(const char* gpu){
+ if(!gpu)return false;
+ return strstr(gpu,"Intel")||strstr(gpu,"HD Graphics")||strstr(gpu,"UHD")||strstr(gpu,"940M")||strstr(gpu,"930M")||strstr(gpu,"920M")||strstr(gpu,"llvmpipe")||strstr(gpu,"SwiftShader")||strstr(gpu,"Vega 3");
+}
+}
 void resize(){
  float scale=mn(1.f,(quality==0?854.f:quality==1?1280.f:1920.f)/W);
  scale=mn(scale,(quality==0?480.f:quality==1?720.f:1080.f)/H);
  if(Tech33::adaptive)scale*=Tech33::governor.scale;
  int w=mx(16,roundf(W*scale)),h=mx(16,roundf(H*scale));
- float r=quality==0?.34f:quality==1?.5f:.75f;
- target(mainView,w,h);target(mirror,int(w*r),int(h*r));int n=quality==0?1024:quality==1?2048:3072;
+ float r=quality==0?.25f:quality==1?.375f:.50f;
+ target(mainView,w,h);target(mirror,int(w*r),int(h*r));int n=quality==0?1024:quality==1?1536:2048;
  target(shadowMap,n,n,false,true);
  for(auto&g:glow)target(g,w/4,h/4,true,false);
  shadowDirty=true;
@@ -96,7 +103,12 @@ void initRenderer(){
  forestTexture();
  Weather30::init();
  surfaceAtlas();weave();pbr19();staticCount=nv;
- printf("GPU | %s | %s\n",glGetString(0x1f01),glGetString(0x1f02));
+ const char* gpu=(const char*)glGetString(0x1f01);
+ printf("GPU | %s | %s\n",gpu?gpu:"?",glGetString(0x1f02));
+ if(Renderer99::allowAutoAdaptive&&!Renderer99::forceFixed&&!Tech33::adaptive&&Renderer99::needsAdaptive(gpu)){
+  Tech33::adaptive=true;Tech33::targetFPS=30;
+  printf("V99 | Uyarlamalı çözünürlük etkin (hedef %d FPS, --sabit-cozunurluk ile kapatılabilir)\n",Tech33::targetFPS);
+ }
  world=program("shaders/scene.vert","shaders/scene.frag");depthProg=program("shaders/scene.vert","shaders/depth.frag");
  for(u32 p:{world,depthProg}){use(p);uni("skinPalette",16);uni("skinPass",0);}
  skyProg=program("shaders/full.vert","shaders/sky.frag");blur=program("shaders/full.vert","shaders/bloom.frag");post=program("shaders/full.vert","shaders/post.frag");
@@ -186,13 +198,15 @@ void render(){
  prepCast();
  Tech33::perf.castMs=Tech33::nowMs()-mark;mark=Tech33::nowMs();
 
+ int shadowStep=quality==0?6:quality==1?3:2;
+ bool updateShadow=shadowDirty||(zone==3&&frame%shadowStep==0);
  if(zone!=3)lightVP=ortho(21,53)*view({0,1.5,3},-sun);
- else if(shadowDirty||quality==2||frame%(quality==0?6:2)==0)lightVP=ortho(32,77)*view(eye+forward()*9,-sun);
- if(showShadow&&(shadowDirty||quality==2||frame%(quality==0?6:2)==0)){
+ else if(updateShadow)lightVP=ortho(32,77)*view(eye+forward()*9,-sun);
+ if(showShadow&&updateShadow&&(!menu||shadowDirty)){
   selectTarget(shadowMap);glClear(0x0100);glEnable(DT);use(depthProg);uni("vp",lightVP);animate();drawGroups(lightVP,true);drawCast();shadowDirty=false;
  }
  Tech33::perf.shadowMs=Tech33::nowMs()-mark;mark=Tech33::nowMs();
- if(visibleMirror())scenePass(mirror,true);
+ if(visibleMirror()&&!menu)scenePass(mirror,true);
  Tech33::perf.mirrorMs=Tech33::nowMs()-mark;mark=Tech33::nowMs();
  scenePass(mainView,false);
  Tech33::perf.mainMs=Tech33::nowMs()-mark;mark=Tech33::nowMs();

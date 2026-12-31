@@ -12,30 +12,30 @@ uniform mat4 lightVP;
 uniform sampler2DShadow shadowTex;
 uniform bool useShadow;
 vec3 scatter(float d){
- if(quality==0||!useShadow)return vec3(0.);
- vec3 dir=forward+right*(tc.x*2.-1.)+up*(tc.y*2.-1.);
- float reach=min(22.,length(dir)*d);
- dir=normalize(dir);
+ if(menu||quality==0||!useShadow||day58<.02)return vec3(0.);
+ vec3 rawDir=forward+right*(tc.x*2.-1.)+up*(tc.y*2.-1.);
+ float reach=min(22.,length(rawDir)*d);
+ vec3 dir=normalize(rawDir);
+ float facing=max(0.,dot(dir,sun));
+ if(facing<=.04)return vec3(0.);
  vec3 a=(lightVP*vec4(eye,1.)).xyz*.5+.5;
  vec3 b=(lightVP*vec4(dir*reach,0.)).xyz*.5;
  float k=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))));
  float s=0.;
- int steps=quality==2?32:16;
+ int steps=quality==2?12:8;
  for(int i=0;i<steps;i++){
-   float t=(float(i)+k)/float(steps);
-   vec3 q=a+b*t;
-   s+=texture(shadowTex,q)*(.75+.5*t);
+  float t=(float(i)+k)/float(steps);
+  s+=texture(shadowTex,a+b*t)*(.75+.5*t);
  }
- float facing=max(0.,dot(dir,sun));
  return day58*vec3(1.,.683,.339)*(.00084+.008*pow(facing,4.)+.027*pow(facing,29.))*s*reach/float(steps);
 }
 // Ray-integrated, spatial light scattering in rain mist. Local lights
 // correspond to visible signage/portal architecture, not full screen grading.
 vec3 wetScattering(float d){
- if(rain<.015||!(zone==1||zone==8||zone==11))return vec3(0.);
+ if(menu||rain<.015||!(zone==1||zone==8||zone==11))return vec3(0.);
  vec3 direction=forward+right*(tc.x*2.-1.)+up*(tc.y*2.-1.);
  float reach=min(24.,length(direction)*d);direction=normalize(direction);
- int steps=quality==0?6:quality==1?10:18;
+ int steps=quality==0?4:quality==1?6:10;
  float delta=reach/float(steps);vec3 sum=vec3(0.);
  for(int i=0;i<steps;i++){
   float t=(float(i)+.5)*delta;vec3 p=eye+direction*t;
@@ -60,18 +60,20 @@ vec3 filmic(vec3 x){
 }
 float depth(vec2 p){return .06/(1.00010527-texture(zbuf,p).r);}
 float occlusion(float d){
- if(quality==0||d>31.)return 1.;
+ if(menu||quality==0||d>26.)return 1.;
  float occ=0.;
  float radius=min(.85,d*.15);
  vec2 v=vec2(.788,.616);
- for(int i=0;i<6;i++){
+ int pairs=quality==2?6:4;
+ float normW=quality==2?.085:.125;
+ for(int i=0;i<pairs;i++){
   v=mat2(-.7374,.6755,-.6755,-.7374)*v;
   vec2 offset=vec2(invSize.x/invSize.y,1.)*v*radius/d*float(i+1)*.106;
   vec2 a=vec2(d-depth(tc+offset),d-depth(tc-offset));
   vec2 m=clamp(a/(radius*.08),-1.,1.)*(1.-smoothstep(vec2(0.),vec2(radius),abs(a)));
   occ+=sat(m.x+m.y);
  }
- return 1.-occ*.085;
+ return 1.-occ*normW;
 }
 float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
 // Four overlapping sectors, weighted by local luminance variance. A coherent
@@ -85,14 +87,15 @@ vec4 sector(vec3 c,vec3 a,vec3 b,vec3 e){
  float w=1./(1.+spread*spread*4.);
  return vec4(m*w,w);
 }
-// Contrast-guided, subpixel edge AA; no painterly neighborhood smearing.
+// Contrast-guided, subpixel edge AA; skips flat sky/wall pixels early.
 vec3 sampleAA(vec2 at){
  vec3 c=texture(source,at).rgb;
- if(quality==0)return c;
+ if(menu||quality==0)return c;
  vec3 l=texture(source,at-vec2(invSize.x,0)).rgb,r=texture(source,at+vec2(invSize.x,0)).rgb;
  vec3 t=texture(source,at+vec2(0,invSize.y)).rgb,b=texture(source,at-vec2(0,invSize.y)).rgb;
  vec2 grad=vec2(luma(r)-luma(l),luma(t)-luma(b));
  float edge=length(grad);
+ if(edge<=.065)return c;
  vec2 along=vec2(-grad.y,grad.x)/(edge+.00001)*invSize*.48;
  vec3 aa=.5*(texture(source,at+along).rgb+texture(source,at-along).rgb);
  return mix(c,aa,.25*smoothstep(.075,.38,edge));
@@ -115,12 +118,12 @@ void main(){
   hdr.r=mix(hdr.r,texture(source,at+shift).r,.85);
   hdr.b=mix(hdr.b,texture(source,at-shift).b,.85);
  }
-  if(closeUp&&d>3.35){
+  if(!menu&&closeUp&&d>3.35){
   // CoC in screen space; keep the foreground out of the distant bokeh.
   float blur=smoothstep(3.35,9.5,d);
   vec2 dir=vec2(0.,1.);
   vec3 base=hdr;float weight=1.;
-  int taps=quality==0?6:16;
+  int taps=quality==0?6:quality==1?10:14;
   for(int i=0;i<taps;i++){
    dir=mat2(-.7374,.6755,-.6755,-.7374)*dir;
    vec2 offset=dir*sqrt((float(i)+.35)/float(taps))*vec2(invSize.x/invSize.y,1.)*blur*.0065;
@@ -131,19 +134,18 @@ void main(){
  }
  vec3 bloom=texture(glow,tc).rgb;
  vec2 uv=tc-.5;
- // Neutral filmic curve: clean blacks, controlled saturation and highlight shoulder.
- vec3 color=hdr+bloom*(.105+.055*rain)+scatter(d)*.22+wetScattering(d);
- color*=1.-.28*dot(uv,uv);
+ // Rich filmic curve: clean blacks, vibrant midtones, controlled highlight shoulder.
+ vec3 color=hdr+bloom*(.115+.055*rain)+scatter(d)*.22+wetScattering(d);
+ color*=1.-.26*dot(uv,uv);
  color+=vec3(.27,.748,.617)*flash;
- color*=zone==3?vec3(1.035,1.02,.98):zone==0?vec3(1.04,1.,.96):zone==1?vec3(1.04,1.,.97):vec3(.99,1.,1.035);
+ color*=zone==3?vec3(1.04,1.02,.975):zone==0?vec3(1.045,1.005,.955):zone==1?vec3(1.04,1.0,.97):vec3(.985,1.005,1.04);
  float base=luma(color);
- color=mix(color,vec3(base),.045*smoothstep(.8,2.8,base));
+ color=mix(color,vec3(base),.035*smoothstep(.9,3.0,base));
  color=mix(color,color*vec3(.34,.47,.64)+vec3(.001,.004,.008),worldNight*(1.-.83*smoothstep(.65,2.1,luma(color))));
- color=filmic(color*1.03);
- color=pow(max(color,vec3(0.)),vec3(1.055));
+ color=filmic(color*1.08);
  float lit=luma(color);
  float chroma=max(max(color.r,color.g),color.b)-min(min(color.r,color.g),color.b);
- color=mix(vec3(lit),color,mix(1.02,.88,smoothstep(.18,.69,chroma)));
+ color=mix(vec3(lit),color,mix(1.18,1.02,smoothstep(.25,.80,chroma)));
  // Near-black protection without a colored veil.
  color=max(color,vec3(0.));
  color=pow(color,vec3(.4545));

@@ -33,5 +33,11 @@
 - [x] Duraklatma/menüde yumuşak müzik/ortam kısma (`Audio::setPaused`).
 - [x] `Ayboynuz` tehlike halkalarında renk körü dostu 4 yönlü çentik işaretleri.
 
+## [V99 performans ve canlı renk güncellemesi](V99.md)
+- [x] `baslat.sh` NVIDIA PRIME offload (`--intel` ile kapatılabilir).
+- [x] `shadowMap`/`mirror` VRAM bütçeleri, `zone==3` gölge seyreltme ve otomatik uyarlamalı çözünürlük (`--sabit-cozunurluk`).
+- [x] `post.frag` erken çıkış/adım optimizasyonu + canlı filmik doygunluk ve `scene.frag` 4-tap PCF.
+- [ ] Gerçek **GeForce 940M / Intel HD 520** donanımında canlı FPS doğrulaması.
+
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.

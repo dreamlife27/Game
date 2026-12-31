@@ -37,6 +37,13 @@ float shadow(vec3 n){
  p.z-=.00017+.00031*(1.-abs(dot(n,sun)));
  vec2 d=1./vec2(textureSize(shadowTex,0));
  if(reflected||quality==0)return texture(shadowTex,p);
+ if(quality==1||dot(P-eye,P-eye)>324.){
+  float k=texture(shadowTex,p+vec3(vec2(-.55,-1.15)*d,0.));
+  k+=texture(shadowTex,p+vec3(vec2(1.15,-.55)*d,0.));
+  k+=texture(shadowTex,p+vec3(vec2(-.55,1.15)*d,0.));
+  k+=texture(shadowTex,p+vec3(vec2(1.15,.55)*d,0.));
+  return k*.25;
+ }
  float k=0.;
  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)k+=texture(shadowTex,p+vec3(vec2(i,j)*d*1.18,0.));
  return k/9.;

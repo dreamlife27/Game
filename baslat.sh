@@ -20,4 +20,16 @@ if command -v ldd >/dev/null 2>&1; then
     exit 1
   fi
 fi
+use_nvidia=1
+for arg in "$@"; do
+  if [ "$arg" = "--intel" ]; then use_nvidia=0; fi
+done
+if [ "$use_nvidia" -eq 1 ] && [ -z "${__NV_PRIME_RENDER_OFFLOAD:-}" ] && command -v nvidia-smi >/dev/null 2>&1; then
+  if nvidia-smi -L >/dev/null 2>&1; then
+    export __NV_PRIME_RENDER_OFFLOAD=1
+    export __GLX_VENDOR_LIBRARY_NAME=nvidia
+    export __VK_LAYER_NV_optimus=NVIDIA_only
+    echo 'NVIDIA GPU algılandı: yüksek performanslı PRIME offload etkin (--intel ile kapatılabilir).'
+  fi
+fi
 exec ./Veraxis "$@"

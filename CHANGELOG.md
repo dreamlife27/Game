@@ -3,6 +3,9 @@
 ## Linux başlatıcısı
 `baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
 
+## V99 — GeForce 940M / Intel HD 520 / 4 GB RAM performans ve canlı renkler
+`baslat.sh` NVIDIA PRIME offload ekledi; `shadowMap`/`mirror` VRAM bütçeleri düşürüldü, mobil/entegre GPU'lar için otomatik uyarlamalı çözünürlük açıldı (`--sabit-cozunurluk` ile kapatılabilir), `post.frag` ve `scene.frag` ağır döngüleri erken çıkış/4-tap PCF ile hafifletildi ve renkleri solduran eski ton eğrisi canlı filmik eğriyle değiştirildi. `llvmpipe` sabit `1280×720` benchmark'ında `%13–%19.5` hızlanma ölçüldü. [Ayrıntılar ve ölçümler](V99.md).
+
 ## V98 — Bağımsız ses kanalları, profil sürekliliği ve erişilebilirlik
 Ayarlar menüsüne `Efekt sesi / Müzik sesi / Ortam kanalı` (`%0–%100`) eklendi; eski 44-baytlık `profil47lore.cfg` ile tam uyumlu `AudioPref` eklentisi, duraklatma/menüde ses kısma ve `Ayboynuz` tehlike halkalarında renk körü dostu 4 yönlü çentikler uygulandı. [Ayrıntılar ve doğrulama](V98.md).
 
