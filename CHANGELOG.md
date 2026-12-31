@@ -3,6 +3,9 @@
 ## Linux başlatıcısı
 `baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
 
+## Mesh2Motion CC0 animasyon hattı (`tools/import_mesh2motion.py`)
+`Mesh2Motion/mesh2motion-app` reposundaki `EXT_meshopt_compression` sıkıştırmalı CC0 `.glb` kliplerini Blender 4.0 ile `Mocap36` uyumlu `30 Hz` `.bvh` dosyalarına çeviren araç eklendi (`tools/MESH2MOTION.md`). Altı gerçek klip (`walk`, `idle-subtle`, `crouch-walk`, `sword-regular-a`, `sword-block`, `roll`) dönüştürülüp `SanatKaynaklari/Mesh2Motion/` altında `mocap36.py:parse()` doğrulamasıyla saklandı; mevcut `src/mocap36_data.hpp` ve kayıt şeması değiştirilmedi.
+
 ## V100 — Derin GPU/RAM optimizasyonu ve Mixamo boru hattı
 HDR hedefleri `RGBA16F` yerine `R11F_G11F_B10F` (`-50%` VRAM/bant genişliği) oldu; 4 renk atlasında isteğe bağlı `S3TC DXT1` (`--sikistirmasiz` ile kapatılabilir) ve gerçek GPU'da `1×/2×/4×` anizotropik filtreleme (`llvmpipe`/`SwiftShader` üzerinde otomatik kapalı) eklendi. `bloom.frag` 5-tap doğrusal Gauss'a geçti, `scene.frag` `pow()`/`mapped()`/`feelPos` maliyetleri azaltıldı, dinamik `cast_upload_bytes` `%17–%18` ve `cpu_cast_ms` `%14–%39` düştü. Mixamo `.fbx` → `Mocap36` `.bvh` dönüştürücü (`tools/import_mixamo.py`) eklendi ve Blender 4.0 ile doğrulandı. [Ayrıntılar ve ölçümler](V100.md).
 

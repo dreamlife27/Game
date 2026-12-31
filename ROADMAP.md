@@ -44,7 +44,8 @@
 - [x] `S3TC DXT1` 4 sRGB albedo atlası (`--sikistirmasiz`) ve gerçek GPU `1×/2×/4×` anizotropi (yazılım GL'de otomatik kapalı).
 - [x] 5-tap doğrusal Gauss bloom, `scene.frag` `mapped()`/`pow()`/`inversesqrt` sadeleştirmesi ve `%17–%18` daha düşük `cast_upload_bytes` (`cpu_cast_ms` `%14–%39` hızlı).
 - [x] Blender 4.0 Mixamo `.fbx` → `Mocap36` `.bvh` dönüştürücü (`tools/import_mixamo.py` + `tools/MIXAMO.md`).
-- [ ] Gerçek **GeForce 940M / Intel HD 520** donanımında canlı FPS doğrulaması ve kullanıcı tarafından indirilecek Mixamo kliplerinin oyuna pişirilmesi.
+- [x] Blender 4.0 Mesh2Motion CC0 `.glb` → `Mocap36` `.bvh` dönüştürücü (`tools/import_mesh2motion.py`) ve doğrulanmış 6 klip (`SanatKaynaklari/Mesh2Motion/`).
+- [ ] Gerçek **GeForce 940M / Intel HD 520** donanımında canlı FPS doğrulaması; seçilen Mesh2Motion/Mixamo kliplerinin `src/mocap36_data.hpp` içine pişirilmesi ve oyun içi test edilmesi.
 
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.
