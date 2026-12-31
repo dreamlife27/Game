@@ -412,6 +412,17 @@ namespace UI {
   if(hitTimer>0&&project(lastHit+Y*(.68-hitTimer),x,y)){
    snprintf(s,sizeof(s),"-%d",int(damage));text(x+38,y-11,s,25,accent,0,1);
   }
+  int incoming=Defense22::threat();
+  if(incoming>=0){
+   const char* names[]={"Darbe","Ağır darbe","Atış","Ritüel"};
+   float left=foes[incoming].wind;
+   V tint=left<=.19f?blood:accent;
+   rect(26,h-280,298,54,ink,.92f);
+   snprintf(s,sizeof(s),"%s   /   %.2f sn",names[Defense22::brains[incoming].type],left);
+   text(42,h-262,s,13,tint,2);text(307,h-262,"F4",12,muted,2,2);
+   text(42,h-242,Defense22::advice(incoming),15,ivory,2);
+   line(42,h-234,265,lim(left/Defense22::tell(incoming)),tint);
+  }
   rect(26,h-144,298,116,ink,.9);
   snprintf(s,sizeof(s),"CAN  %d    KALKAN  %d    G  Şifa x%d",int(ceilf(hp)),int(guardBuff+skill.absorb),potions);
   text(43,h-119,s,13,ivory,2);line(43,h-109,262,hp/hpMax(),blood);

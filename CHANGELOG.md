@@ -3,6 +3,9 @@
 ## Linux başlatıcısı
 `baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
 
+## V118–V120 — Saldırı uyarıları
+Standart savaşlarda saldırı türü, geri sayım, gard önerileri ve ritüel alanı uyarısı görünür. F4 ile kapatılabilir. [Ayrıntılar](V118-V120.md)
+
 ## V115–V117 — Kısa alıştırmalar
 N ile karşı saldırı ve üçlü seri ayrı çalışılabilir. Seri sayacı ve süre çubuğu eklendi. Tekrar seçimi dersi korur. [Ayrıntılar](V115-V117.md)
 

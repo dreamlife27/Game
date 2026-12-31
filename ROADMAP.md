@@ -86,5 +86,11 @@
 - [x] V116 ile üçlü seri, isabet sayacı ve süre çubuğu.
 - [x] V117 ile ders bazında rekor ve tekrar.
 
+## [V118–V120 saldırı uyarıları](V118-V120.md)
+- [x] V118 ile saldırı önceliği ve geri sayım.
+- [x] V119 ile yön ve dayanıklılığa göre gard önerisi.
+- [x] V120 ile ritüel alanı uyarısı ve F4 seçeneği.
+- [ ] Farklı çözünürlüklerde ve oyuncularla uyarıların okunabilirliğini değerlendir.
+
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.

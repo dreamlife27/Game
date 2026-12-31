@@ -35,13 +35,39 @@ void addPoise(Foe&e,float value){
 void weaponPoise(Foe&e,int kind,bool heavy,bool finisher){
  addPoise(e,kind==Feel21::Melee?(heavy?44.f:finisher?33.f:22.f):kind==Feel21::Ranged?(heavy?29.f:13.f):heavy?35.f:19.f);
 }
+float blockCost(int type){return (type==Heavy?31.f:type==Shot?15.f:17.f)*(1-.035f*lim(stat(BODY)-6.f,-3,4));}
+constexpr float ritualRadius=2.53f,guardCone=.57f;
+bool warnings=true;
+bool warningAvailable(){return inFight()&&!boss()&&!Drill111::active();}
+int threat(){
+ if(!warnings||!warningAvailable()||plus.invisible>0)return -1;
+ int next=-1;
+ for(int i=0;i<2;i++){
+  if(!valid(i)||foes[i].wind<=0||foes[i].stun>0)continue;
+  if(next<0||foes[i].wind<foes[next].wind)next=i;
+ }
+ return next;
+}
+const char* advice(int i){
+ const auto &e=foes[i];int type=brains[i].type;
+ if(type==Ritual)return dxz(hero,e.aim)<ritualRadius?"Halkadan çık":"Alan dışındasın";
+ if(breakTime>0||stamina<=4)return "Kaçın";
+ if(dot(norm(planar(e.pos-hero)),flat(yaw-PI*.5f))<guardCone)return "Rakibe dön";
+ if(guard&&window>=e.wind&&type!=Shot&&!Kit::ranged(Kit::weapon())&&stamina-7.2f*e.wind>=6)return "Gardı koru";
+ if(stamina-7.2f*e.wind<blockCost(type))return "Nefes az / Kaçın";
+ if(guard)return "Gardı koru";
+ if(requiresRelease||held)return "Ctrl bırak";
+ if(!guardReady())return "Gard hazır değil";
+ if(type!=Shot&&e.wind<=.19f&&!Kit::ranged(Kit::weapon()))return "Şimdi Ctrl";
+ return "Ctrl / Blok";
+}
 // Only real incoming direction can satisfy the guard cone; ritual AoE ignores it.
 int incoming(Foe&e,float damage,int type){
  if(iFrames>0){hurt(damage,true);return Unblocked;}
  V dir=norm(planar(e.pos-hero));float dirDot=dot(dir,guardDir);
- if(!guard||type==Ritual||dirDot<.57f){hurt(damage,type!=Ritual);return Unblocked;}
+ if(!guard||type==Ritual||dirDot<guardCone){hurt(damage,type!=Ritual);return Unblocked;}
  bool melee=type==Light||type==Heavy,perfect=window>0&&melee&&!Kit::ranged(Kit::weapon());
- float cost=(type==Heavy?31.f:type==Shot?15.f:17.f)*(1-.035f*lim(stat(BODY)-6.f,-3,4));
+ float cost=blockCost(type);
  if(perfect&&stamina>=6){
   stamina-=6;window=0;result=Parried;feedback=.85f;parries++;riposte=1.05f;riposteTarget=int(&e-foes);
   e.wind=0;e.stun=mx(e.stun,1.02f);e.delay=mx(e.delay,1.18f);addPoise(e,42);iFrames=.17f;
@@ -91,7 +117,7 @@ void enemyTick(int j,float dt){
   e.wind=0;e.slash=.295f;b.intent=Attack;
   V v=planar(e.aim-e.pos);float t=lim(dot(v,d)/mx(.0001f,dot(v,v)));
   float width=b.type==Heavy?1.24f:j?.67f:.86f;
-  bool reaches=b.type==Ritual?dxz(hero,e.aim)<2.53f:len(d-v*t)<width;
+  bool reaches=b.type==Ritual?dxz(hero,e.aim)<ritualRadius:len(d-v*t)<width;
   float damage=shade?(j?24.f:22.f):zone==3?(j?15.f:13.f):j?12.f:19.f;
   if(b.type==Heavy)damage*=1.32f;damage*=Age84::enemyScale(j);
   V p=e.pos+Y*1.25f,q=e.aim+Y*1.25f,stop;shotClear(p,q,stop);

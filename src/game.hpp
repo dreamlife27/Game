@@ -1367,6 +1367,11 @@ void keyDown(int code){
   Drill111::start(Drill111::run.slow,(Drill111::run.mode+1)%3);
   return;
  }
+ if(code==61&&!overlay()&&!lookout&&Defense22::warningAvailable()){
+  Defense22::warnings=!Defense22::warnings;
+  message(Defense22::warnings?"Saldırı uyarıları açık":"Saldırı uyarıları kapalı",1);
+  return;
+ }
  if(code==61&&Drill111::active()&&!overlay()){Drill111::toggle();return;}
  if(code==42&&Drill111::active()&&!overlay()){practice();return;}
  if(Realm86::active()&&!menu){if(code==62||code==66){message("Kayıt eşiğe güvenli dönüş konumuyla işlenir.");return;}if(journal&&code!=13&&code!=41)return;if(!overlay()&&!inFight()&&(code==39||code==69||code==67||code==17||code==38||code==63||code==64)){message("Bu işlem fiziksel dünyada yapılabilir.");return;}}
