@@ -1,5 +1,5 @@
 # VERAXIS / Kara Duvar — Kalıcı proje bağlamı
-Son doğrulanmış oynanabilir taban: V90, 31 Aralık 2026. V86 kaynak tabanı v86-native etiketiyle izlenir. GitHub ilk yüklemesinde ham RGB dokulardaki anahtar benzeri bayt dizileri temizlendi. Bu belge yeni sohbetlerde projeyi devralmak için kullanılır.
+Son doğrulanmış oynanabilir taban V93. V86 kaynak tabanı v86-native etiketiyle izlenir. GitHub ilk yüklemesinde ham RGB dokulardaki anahtar benzeri bayt dizileri temizlendi. Bu belge yeni sohbetlerde projeyi devralmak için kullanılır.
 
 ## Kimlik
 Doğukan'ın özgün Türk şamanizmi + cyberpunk mitolojik aksiyon RPG'si. 2.5D/3B; omuz, yüksek açı ve birinci kişi kamera seçenekleri. Tek kıta/üç bölge hedefi, Kara Duvar, Omnis, Norm (Künbit), Veri Rahipleri, Çarklar, Dişliler, Buglar. Referanslar yalnızca tasarım kalitesi ve tür özelliği için: Dishonored, Cyberpunk 2077, Transistor, Hyper Light Drifter, SOMA, Hades, Signalis, Observer. Mevcut depo Godot değil; C++17 native özel motor.
@@ -16,7 +16,8 @@ Doğukan'ın özgün Türk şamanizmi + cyberpunk mitolojik aksiyon RPG'si. 2.5D
 - V87: İki karardan sonra orta platformda isteğe bağlı Ayboynuz. src/boss87.hpp ve src/realm86* savaş ve çizim kodunu içerir. V87.md ile src/checks87.hpp kapsamı açıklar. V86 ilerleme değeri 4 korunur, zafer 5 olarak ayrı V87 yuvasına yazılır.
 - V87 doğrulaması: Linux x86-64 Mesa llvmpipe ile V87 ve 10 regresyon geçti. Arşivleme, yenilgi, içeride kayıt, eski yuva, üç yol, davul ve ödül tekrarına karşı kontroller V87.md içinde.
 - V88–V90 birleşik sürüm. src/convergence90.hpp kalibrasyon ve kervan ilişkilerini, src/hybrid90.hpp hedef bazlı bitirişleri yönetir. V90 ayrı kayıt yuvası ve mevcut CRC yerleşimini kullanır. Ayrıntılar V88-V90.md ve src/checks90.hpp içinde.
+- V91–V93 birleşik sürüm. F7 bölgesel yardım, yerinde bağış ve kaynakta yeniden yönlendirme src/relief93.hpp ile src/world76.hpp içinde. V93 ayrı kayıt yuvası kullanır. V91-V93.md ve src/checks93.hpp ayrıntıları içerir.
 - Yeni seslendirme/AAA modelleri veya tam açık dünya streaming yok. Şehir geçidi bir yürünebilir koridor/ayrı sahne. Sanat ve ruh düşmanları prosedürel prototip; NPC'ler serbest üretken AI değil. Yaratıcı hedefler ile uygulanmış özellikler birbirine karıştırılmamalı.
 
 ## Sonraki oturum
-Önce mevcut HEAD ve dosyaları doğrula; README.md ile BASLA.md'yi aç; V88-V90.md, V87.md, V86.md, V85.md, V78-V84.md ile ilgili kaynakları incele. V90 sonrası için ROADMAP.md sürekli hedeflerini ve güncel kullanıcı önceliğini kontrol et. GDD.md tasarım özeti ve hedefler; orijinal GDD geldiğinde karşılaştır. Gerçek test ve commit ile bitir.
+Önce mevcut HEAD ve dosyaları doğrula; README.md ile BASLA.md'yi aç; V91-V93.md, V88-V90.md, V87.md, V86.md, V85.md, V78-V84.md ile ilgili kaynakları incele. V93 sonrası için ROADMAP.md sürekli hedeflerini ve güncel kullanıcı önceliğini kontrol et. GDD.md tasarım özeti ve hedefler; orijinal GDD geldiğinde karşılaştır. Gerçek test ve commit ile bitir.

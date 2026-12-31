@@ -274,6 +274,17 @@ namespace UI {
    else {int t=Age84::region;char k[80];snprintf(k,sizeof(k),"Gerginlik %d/100",Age84::s.tension[t]);text(left+122,top+104,k,15,ivory,2,1);line(left+35,top+124,174,Age84::s.tension[t]/100.f,accent);text(left+122,top+180,"9 / Dünya defteri",14,muted,2,1);}
   }else if(page==Stealth77::lawPage){
    text(left+122,top+52,"GÜVENLİK",15,accent,2,1);int f=Stealth77::local();if(f>=0){char k[60];snprintf(k,sizeof(k),"Aranma  %d / 100",Stealth77::s.wanted[f]);text(left+122,top+105,k,15,ivory,2,1);line(left+35,top+120,174,Stealth77::s.wanted[f]/100.f,accent);}text(left+122,top+181,"F2 / Yerel kayıt",14,muted,2,1);
+  }else if(page==World76::relief){
+   int t=World76::viewed;
+   text(left+122,top+46,"YEREL DEPO",15,accent,2,1);
+   for(int i=0;i<4;i++){
+    int n=Society::s.town[t].stock[i];
+    float y=top+86+43*i;
+    char label[96];snprintf(label,sizeof(label),"%s   %d / 30%s",Artisan::materialNames[i],n,n<7?"   !":"");
+    text(left+35,y,label,14,ivory,2);
+    line(left+35,y+9,174,n/30.f,n<7?accent:green);
+   }
+   text(left+122,top+270,"!  Yedi birimin altında",13,muted,2,1);
   }else if(World76::owned(page)){
    text(left+122,top+52,"KERVAN / ŞİFA",15,accent,2,1);char k[80];snprintf(k,sizeof(k),"Yara yükü  %.0f / 100",World76::s.strain);text(left+122,top+104,k,15,ivory,2,1);line(left+35,top+118,174,World76::s.strain/100.f,accent);text(left+122,top+174,World76::s.cargo.from>=0?"Mühürlü yük var":"Yük yok",15,green,2,1);text(left+122,top+218,"F7 / Kervan defteri",13,muted,2,1);
   }else if(Life75::owned(page)){

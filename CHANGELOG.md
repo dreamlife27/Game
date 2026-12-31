@@ -1,5 +1,8 @@
 # Değişiklik günlüğü
 
+## V91–V93 — Bölgesel yardım
+F7 defterinde dokuz yerleşimin stokları görünür. Yerinde bağışlar depoya ulaşır ve tanıkların hafızasına işlenir. Kapalı hatlardaki yükler kaynakta yeniden yönlendirilebilir. [Kurallar ve kayıt geçişi](V91-V93.md).
+
 ## V88–V90 — Birleşik sürüm
 - V88 ile kalibrasyona bağlı sibernetik kol, güven tepkileri, ek tarama ve aşınma geldi.
 - V89 ile ittifaklar sevkiyatları korur. Baskınlar yükü azaltır, teslimatlar gerilimi düşürür.

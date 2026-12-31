@@ -12,5 +12,10 @@
 - [x] **V89 — Dinamik siyaset:** ittifak, ambargo, sevkiyat, baskın ve krizlerin birbirini etkilemesi; kalıcı ancak geri alınabilir dünya durumu, gerçek stok ve sınır kuralları.
 - [x] **V90 — Hibrit kombinasyon:** ritüel, büyü, uzak/yakın silah etkileşimleri; okunaklı efekt, kaynak ve risk, üç yol, karşı oyun ve denge.
 
+## [V91–V93 birleşik sürümü](V91-V93.md)
+- [x] V91 ile bölgesel stok ve ihtiyaç göstergeleri.
+- [x] V92 ile yerinde bağış, yerel baskı ve tanık hafızası.
+- [x] V93 ile kapalı hatlarda süreyi koruyan yeni teslim noktası.
+
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.

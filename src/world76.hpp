@@ -1,3 +1,4 @@
+bool shotClear(V,V,V&);
 namespace World76 {
 int factionRisk(int f){for(int i=0;i<9;i++)if(Polity23::townFaction(i)==f&&s.stress[i]>=75)return 1;return 0;}
 int pressure(int t){
@@ -72,17 +73,20 @@ bool treatment(bool favor){
  s.strain=std::max(0.f,s.strain-45.f);hp=std::min(float(hpMax()),hp+40.f);stamina=std::min(100.f,stamina+25.f);
  checkpoint();message("Şifa / 1 Lif tüketildi, yaralanma yükü azaldı.",3);return true;
 }
+#include "relief93.hpp"
 bool marker(V& p){
  auto c=s.cargo;if(c.from<0||Border74::active()||inFight())return false;
+ if(blocked(c))c.to=c.from;
  if(zone==1&&c.to==3){p=City59::residents[0].work;return true;}
  if(zone!=3||Grove::field()!=(c.to>=3))return false;
  p=Living::bench(c.to>=3?c.to-3:c.to);return true;
 }
-const char* targetLabel(){return "Kervan teslimi";}
+const char* targetLabel(){return blocked(s.cargo)?"Kapalı hat / Kaynağa dön":"Kervan teslimi";}
 void open(){selectedTown=desk();selectedDest=nextDest(selectedTown,-1);openPage(board);}
 Speech line(){
  static char title[120],body[480],a[120],b[120],d[120];
  int here=desk();auto c=s.cargo;
+ if(page==relief)return reliefLine();
  if(page==care){
   int p=patron(here);snprintf(body,sizeof(body),"Yara yükü %.0f/100. Tedavi 1 yerel Lif tüketir, 45 yara yükünü azaltır ve 40 can verir. %s",s.strain,p>=0?"Yakındaki tanıdığın bir iyilik borçlu.":here<0?"Yerleşim tezgâhına yaklaş.":"Tedavi ücreti 4 VK.");
   return {-1,"Şifa ve toparlanma",body,"Tedavi / 4 VK",p>=0?"Kişisel iyilik kullan":"İyilik yok","Geri dön"};
@@ -94,17 +98,25 @@ Speech line(){
   return {-1,title,body,"Sözleşmeyi kabul et","Sonraki teklif","Geri dön"};
  }
  if(c.from>=0){
-  snprintf(body,sizeof(body),"%s → %s. %d %s / %d VK. %s. %s. Yara %.0f/100.",Living::townName(c.from),Living::townName(c.to),c.qty,Artisan::materialNames[c.item],payout(),!Polity23::routeAllowed(c.from,c.to)?"AMBARGO / teslim durdu":Convoy89::allied(Polity23::townFaction(c.from),Polity23::townFaction(c.to))?"İttifak / ek kriz yardımı":"Hat açık",Society::s.tick>c.due?"Gecikmiş yük":"Süre devam ediyor",s.strain);
-  return {-1,"Mühürlü kervan yükü",body,here==c.to?"Teslim et":"Teslim yerine git",here==c.from?"Kaynak depoya iade":"İade için kaynağa dön","Şifa hizmeti","Kapat"};
+  snprintf(body,sizeof(body),"%s → %s. %d %s / %d VK. %s. %s. Yara %.0f/100.",Living::townName(c.from),Living::townName(c.to),c.qty,Artisan::materialNames[c.item],payout(),blocked(c)?"Hat kapalı / Kaynağa dön":Convoy89::allied(Polity23::townFaction(c.from),Polity23::townFaction(c.to))?"İttifak / ek kriz yardımı":"Hat açık",Society::s.tick>c.due?"Gecikmiş yük":"Süre devam ediyor",s.strain);
+  return {-1,"Mühürlü kervan yükü",body,here==c.to?"Teslim et":"Teslim yerine git",here==c.from?"Kaynak depoya iade":"İade için kaynağa dön","Şifa hizmeti","Bölgesel yardım"};
  }
  if(Grove::ex.cargo>=0)return {-1,"Önceki mühürlü yük","Eski kayıtla gelen kervan yükünü önce ilgili Vapora kervancısına teslim et. Aynı anda ikinci bir yük alınamaz.","Kapat"};
- if(here<0)return {-1,"Kervan ve şifa defteri","Sözleşme almak için yerleşim atölyesinin yanına git. Kıtlık ve siyasi hatlar teklifleri belirler. Yakındaki tanıdığın bir iyilik borçluysa şifa isteyebilirsin.",patron(-1)>=0?"Şifa iyiliği iste":"Kapat",patron(-1)>=0?"Kapat":nullptr};
+ if(here<0)return {-1,"Kervan ve şifa defteri","Sözleşme almak için yerleşim atölyesinin yanına git. Kıtlık ve siyasi hatlar teklifleri belirler. Yakındaki tanıdığın bir iyilik borçluysa şifa isteyebilirsin.",patron(-1)>=0?"Şifa iyiliği iste":"Kapat","Bölgesel yardım"};
  snprintf(title,sizeof(title),"%s / Kervan defteri",Living::townName(here));auto &t=Society::s.town[here];
  snprintf(body,sizeof(body),"%s / Baskı %d/100. Depo: Lif %d, Hurda %d, Hücre %d, Yankı %d. Kasa %d VK. Yara %.0f/100. Başarılı teslim %d.",level(here),s.stress[here],t.stock[0],t.stock[1],t.stock[2],t.stock[3],Relic::s.town[here].treasury,s.strain,s.delivered);
- return {-1,title,body,selectedDest>=0?"Açık yük teklifleri":"Uygun yük yok","Şifa hizmeti","Kapat"};
+ return {-1,title,body,selectedDest>=0?"Açık yük teklifleri":"Uygun yük yok","Şifa hizmeti","Bölgesel yardım"};
 }
 bool choose(int n){
  if(!owned(page))return false;int pg=page;openPage(0);
+ if(pg==relief){
+  if(n==0){viewed=(viewed+1)%9;openPage(relief);}
+  else if(n==1){if(!donate(viewed))message("Yerel tanık veya tezgâh, izin ve iki ihtiyaç malzemesi gerekir.",3);}
+  else if(n==2){if(!redirect(viewed))message("Kaynakta olmalısın. Açık hat, ihtiyaç ve yeterli kasa gerekir.",3);}
+  else open();
+  return true;
+ }
+ if(pg==board&&n==(s.cargo.from>=0?3:desk()<0?1:2)&&Grove::ex.cargo<0){report();return true;}
  if(pg==care){if(n==2)open();else{if(!treatment(n==1))message("Şifa koşulları karşılanmadı.",3);openPage(care);}return true;}
  if(pg==detail){if(n==0&&offer(desk(),selectedDest).item>=0){if(!accept(selectedDest))message("Teklif değişti.",2);}else if(n==1){selectedDest=nextDest(desk(),selectedDest);openPage(detail);return true;}open();return true;}
  if(s.cargo.from>=0){if(n==0){if(!deliver())message("Teslim için açık hat, uygun depo ve kasa gerekir.",4);}else if(n==1){if(!returnCargo())message("İade için kaynak depo ve boş yer gerekir.",4);}else if(n==2){openPage(care);return true;}else return true;openPage(board);return true;}
