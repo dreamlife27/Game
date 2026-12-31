@@ -22,5 +22,12 @@
 - [x] V95 ile adım salınımını ve çatışma kamerasının hareketini azaltma.
 - [x] V96 ile bağımsız düşük parlama ayarı ve kalıcı tercihler.
 
+## [V97 görsel, ses ve savaş cila sürümü](V97.md)
+- [x] Ruh düzlemi giriş ofseti, portal kamera koruması, muhafız/Ayboynuz kontrastı ve aktif `Yankı Bağı` halkası.
+- [x] 5-tap Karis average soft-knee bloom (`shaders/bloom.frag`).
+- [x] `Yankı Bağı` ve `Ayboynuz` faz geçişlerinde ses/kıvılcım/hitstop geri bildirimi.
+- [x] `sound.hpp` bağımsız SFX/Müzik/Ortam kazançları ve `-1 dBTP` soft limiter + doğrulanmış derleyici uyarı temizliği.
+- [ ] Bağımsız ses kanalları için Ayarlar menüsü kaydırıcıları ve profil kaydı.
+
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.

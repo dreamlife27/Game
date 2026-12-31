@@ -82,7 +82,8 @@ std::vector<int> listed(){std::vector<int>v;if(sub==0)for(int i=0;i<relics;i++)v
 const char* jobName(){return work.mode==1?A::recipes[work.id].name:work.mode==2?legacy[work.id].name:work.id==seals?"Rün temizleme":sigil[work.id].name;}
 const char* workBlock(int mode,int id,int q){return mode==1?A::block(id,q):mode==2?legendBlock(id):sigilBlock(id,q);}
 bool begin(int mode,int id,int q){
- if(work.mode)return false;if(auto why=workBlock(mode,id,q)){A::tell(why,false);return false;}
+ if(work.mode)return false;
+ if(auto why=workBlock(mode,id,q)){A::tell(why,false);return false;}
  int t=A::station(),local=t-(Grove::field()?3:0),prof=mode==1?A::recipes[id].prof:5;
  work={mode,id,q,prof,t,0,mode==2?3.8f:mode==3?2.65f:2.5f,0,Living::bench(local),yaw,pitch,cameraMode};
  // Find a safe working position close to the current player, away from other residents.
@@ -90,7 +91,8 @@ bool begin(int mode,int id,int q){
  for(int n=0;n<16;n++){V p=Grove::floor(work.pos+flat(n*TAU/16)*1.18f);
   if(dxz(hero,p)>1.9f||!Grove::pass(p)||Grove::collide(p,.39f))continue;
   bool reachable=true;for(int j=1;j<5;j++)if(!Grove::pass(mix(hero,p,j/5.f))||Grove::collide(mix(hero,p,j/5.f),.35f))reachable=false;
-  if(!reachable)continue;float sc=dxz(hero,p)*.55f;
+  if(!reachable)continue;
+  float sc=dxz(hero,p)*.55f;
   for(int i=0;i<int(Living::people.size());i++)sc+=mx(0,1.55f-dxz(p,Living::sample(i,Grove::w.seconds).p))*4;
   if(sc<score){score=sc;best=p;}
  }
@@ -100,7 +102,8 @@ bool begin(int mode,int id,int q){
 void restoreView(const Work&job){yaw=job.savedYaw;pitch=job.savedPitch;cameraMode=job.savedCam;camera();shadowDirty=true;}
 void cancel(bool reopen){if(!work.mode)return;auto job=work;work=Work{};restoreView(job);A::open=reopen;if(reopen)A::tell("İşlem iptal edildi; malzemeler korundu.");cursorMode();}
 void advance(float dt){
- if(!work.mode)return;elapsed+=dt;work.time+=dt;work.pulse+=dt;CombatFX::tick(dt);
+ if(!work.mode)return;
+ elapsed+=dt;work.time+=dt;work.pulse+=dt;CombatFX::tick(dt);
  V c=work.mode==2?legacy[work.id].color:work.mode==3&&work.id<seals?sigil[work.id].color:work.kind==4?V{.20f,2.4f,.9f}:V{3.6f,.97f,.22f};
  V p=mix(hero,work.pos,.66f)+Y*1.17f;
  if(work.pulse>=.42f){work.pulse=0;CombatFX::emit(p,c,work.kind<=2?28:20,1.9f,.78f,work.kind>=3?1:0);if(work.kind>=3)CombatFX::wave(p-Y*.95f,c,.8f,.5f,1);Audio::event(work.kind<=2?6:2);}

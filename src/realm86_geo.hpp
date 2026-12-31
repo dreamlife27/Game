@@ -1,7 +1,7 @@
 // Independent spirit-plane scene, shared coordinates for geometry and collision.
 namespace Realm86Geo {
 constexpr int area=21;
-const V arrival={0,.323f,12.6f},exitAt={0,.323f,12.6f},first={-3.2f,.323f,6.4f},battleAt={0,.323f,.7f},second={3.5f,.323f,-8.2f},altar={0,.323f,-13.05f};
+const V arrival={0,.323f,11.15f},exitAt={0,.323f,12.6f},first={-3.2f,.323f,6.4f},battleAt={0,.323f,.7f},second={3.5f,.323f,-8.2f},altar={0,.323f,-13.05f};
 const V posts[]={{-2.8f,.323f,-2.7f},{2.8f,.323f,-2.7f},{-5.9f,.323f,4.1f},{5.9f,.323f,4.1f},{-5.9f,.323f,-10.f},{5.9f,.323f,-10.f}};
 const V mint={.12f,1.9f,1.64f},violet={1.24f,.24f,2.65f},golden={2.9f,1.42f,.36f},basalt={.105f,.16f,.21f};
 void build(){

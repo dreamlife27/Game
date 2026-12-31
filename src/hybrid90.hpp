@@ -8,6 +8,8 @@ void spell(Foe &e,float amount,float push=0){
  Age84::weak[j]=0;
  Age84::linkTime[j]=route()==1?5.f:3.f;
  CombatFX::wave(e.pos,Realm86Geo::mint,1.35f,.35f,1);
+ CombatFX::emit(e.pos+Y*1.2f,Realm86Geo::mint,10,2.2f,.42f,1);
+ Audio::combat(8,6,.55f,Feel21::pan(e.pos),route());
  message("Yankı bağı / Aynı hedefe silahla vur",1.5f);
 }
 float finish(Foe &e,bool ranged){
@@ -18,7 +20,12 @@ float finish(Foe &e,bool ranged){
  Spirit85::add(route()==1?1:3);
  if(route()==0)energy(10);
  if(route()==2)dashCD=0;
- CombatFX::wave(e.pos,Realm86Geo::golden,ranged?1.6f:2.2f,.46f,1);
+ float motionScale=Feel21::reduced?.35f:1.f;
+ Feel21::freeze(ranged?Feel21::Ranged:Feel21::Melee,true,true);
+ Feel21::cameraImpulse((ranged?.07f:.11f)*motionScale,(ranged?.012f:.02f)*motionScale);
+ CombatFX::wave(e.pos,Realm86Geo::golden,ranged?1.75f:2.35f,.52f,1);
+ CombatFX::emit(e.pos+Y*1.2f,Realm86Geo::golden,ranged?14:20,3.2f,.5f,1);
+ Audio::combat(6,6,ranged?.62f:.75f,Feel21::pan(e.pos),route());
  message(ranged?"Yankı bağı / Uzak atış":"Yankı bağı / Yakın darbe",1.3f);
  return ranged?17.f:25.f;
 }

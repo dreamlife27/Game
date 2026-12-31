@@ -5,7 +5,8 @@ struct State{
  int magic=240129,started=0,seen=0,rescued=0,evidence=0,ritualPlayed=0,best=0,tempo=84,loop[16]={};
  bool valid()const{
   if(magic!=240129||started<0||started>1||seen<0||seen>started||rescued<0||rescued>1||evidence<0||evidence>1||ritualPlayed<0||ritualPlayed>1||best<0||best>100||tempo<60||tempo>120)return false;
-  for(int n:loop)if(n<0||n>15)return false;return true;
+  for(int n:loop)if(n<0||n>15)return false;
+  return true;
  }
 } s;
 bool active=false,preview=false;float t=0,lie=0,rise=0,fire=0;

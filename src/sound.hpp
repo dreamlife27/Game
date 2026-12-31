@@ -3,6 +3,23 @@ u32 audioDev=0;
 bool audioOn=true;
 float volume=1;
 namespace Audio {
+ constexpr float truePeakCeiling=.89125f; // -1 dBTP safe loudness ceiling (GANG / EBU R128)
+ float sfxGain=1.f,musicGain=1.f,ambientGain=1.f;
+ inline float softLimit(float x){
+  if(!std::isfinite(x))return 0.f;
+  float a=fabsf(x);
+  if(a<=.72f)return x;
+  float knee=truePeakCeiling-.72f;
+  float limited=.72f+knee*tanhf((a-.72f)/knee);
+  return x<0?-limited:limited;
+ }
+ inline void setBuses(float sfx,float music,float ambient){
+  if(audioDev)SDL_LockAudioDevice(audioDev);
+  sfxGain=lim(sfx,0.f,1.f);
+  musicGain=lim(music,0.f,1.f);
+  ambientGain=lim(ambient,0.f,1.f);
+  if(audioDev)SDL_UnlockAudioDevice(audioDev);
+ }
  u32 state=932449;
  float noise(){state=state*1664525+1013904223;return float(state>>9)/4194304.f-1;}
  float wind=0,water=0,thump=0,step=10,pulse=10,which=0,clockTime=0;
@@ -72,7 +89,8 @@ namespace Audio {
       else if(v.surface==4)a=expf(-t*31)*(.36f*low+.13f*n);
       else if(v.surface==7)a=expf(-t*22)*(.39f*low+.12f*n+.08f*sinf(t*790));
       else if(v.surface==6)a=e*(.22f*sinf(t*1370-1220*t*t)+.12f*n);
-      else a=expf(-t*18)*(.35f*n+.17f*low+.08f*sinf(t*2540));break;
+      else a=expf(-t*18)*(.35f*n+.17f*low+.08f*sinf(t*2540));
+      break;
     case 2:a=.44f*expf(-t*12)*sinf(t*511-440*t*t)+.18f*low*e;break;
     case 3:a=.61f*expf(-t*34)*n+.23f*e*sinf(t*1560-2200*t*t);break;
     case 4:if(t>.065f){float u=t-.065f;a=expf(-u*29)*(.14f*sinf(u*12750)+.13f*sinf(u*5830)+.1f*n);}break;
@@ -91,91 +109,94 @@ namespace Audio {
  struct Hit{int id=-1,at=0;float gain=0;};Hit hit[12];int cursor=0;
  int raidAt=-1,harmAt=0;float harmGain=0,harmTarget=0,raidGain=0,raidTarget=0;
  bool loaded=false;
- void load(){
-  if(loaded)return;loaded=true;
-  const char* names[]={"center","edge","muted","rim","raid","harmonic"};
-  for(int i=0;i<6;i++){
-   char p[120];snprintf(p,sizeof(p),"data/raid24/%s.pcm",names[i]);
-   FILE*f=fopen(p,"rb");if(!f)continue;
-   fseek(f,0,SEEK_END);long n=ftell(f);rewind(f);
-   if(n>0&&n%8==0&&n<=48000L*8*60){bank[i].p=(float*)malloc(n);if(bank[i].p&&fread(bank[i].p,1,n,f)==size_t(n))bank[i].frames=int(n/8);else {free(bank[i].p);bank[i].p=nullptr;}}
-   fclose(f);
-  }
- }
- void play(int lane,float gain=1){
-  if(audioDev)SDL_LockAudioDevice(audioDev);
-  if(lane>=0&&lane<4&&bank[lane].frames)hit[cursor++%12]={lane,0,lim(gain,.1f,1.f)};
-  if(audioDev)SDL_UnlockAudioDevice(audioDev);
- }
- void cinematic(bool start){
-  if(audioDev)SDL_LockAudioDevice(audioDev);
-  if(start){raidAt=0;raidGain=0;raidTarget=1;}else raidTarget=0;
-  if(audioDev)SDL_UnlockAudioDevice(audioDev);
- }
- void music(bool on){
-  if(audioDev)SDL_LockAudioDevice(audioDev);
-  harmTarget=on?.65f:0;
-  if(audioDev)SDL_UnlockAudioDevice(audioDev);
- }
- void mix(float&l,float&r){
-  harmGain+=(harmTarget-harmGain)*.00012f;raidGain+=(raidTarget-raidGain)*.0003f;
-  if(raidAt>=0&&raidAt<bank[4].frames){
-   l+=bank[4].p[raidAt*2]*raidGain;r+=bank[4].p[raidAt*2+1]*raidGain;
-   raidAt++;if(raidTarget==0&&raidGain<.0005f)raidAt=-1;
-  }
-  if(bank[5].frames&&harmGain>.00003f){
-   l+=bank[5].p[harmAt*2]*harmGain;r+=bank[5].p[harmAt*2+1]*harmGain;
-   if(++harmAt>=bank[5].frames)harmAt=0;
-  }
-  for(auto&v:hit)if(v.id>=0&&v.at<bank[v.id].frames){
-   l+=bank[v.id].p[2*v.at]*v.gain;r+=bank[v.id].p[2*v.at+1]*v.gain;
-   if(++v.at>=bank[v.id].frames)v.id=-1;
-  }
- }
- }
- constexpr int frames=921600;
- int16_t breaths[frames*2];
- int sampleAt=0;
- void fill(void*,u8*bytes,int n){
-  float*out=(float*)bytes;
-  for(int i=0;i<n/8;i++){
-   float f=noise(),b=noise();wind+=.0036f*(f-wind);water+=.047f*(b-water);thump+=.011f*(b-thump);
-   float a=wind*(.37f+.15f*sinf(clockTime*.52f))+.036f*water;
-   wall.gain+=(wall.goal-wall.gain)*.00019f;
-   a*=wall.inside?0:1-wall.gain*.94f;
-   float foot=0;
-   if(step<.41){
-    float e=expf(-step*(wade?12:25));
-    foot=e*(thump*1.16f+water*(wade?.47f:.16f)+.051f*sinf(step*420));
+  void load(){
+   if(loaded)return;
+   loaded=true;
+   const char* names[]={"center","edge","muted","rim","raid","harmonic"};
+   for(int i=0;i<6;i++){
+    char p[120];snprintf(p,sizeof(p),"data/raid24/%s.pcm",names[i]);
+    FILE*f=fopen(p,"rb");if(!f)continue;
+    fseek(f,0,SEEK_END);long n=ftell(f);rewind(f);
+    if(n>0&&n%8==0&&n<=48000L*8*60){bank[i].p=(float*)malloc(n);if(bank[i].p&&fread(bank[i].p,1,n,f)==size_t(n))bank[i].frames=int(n/8);else {free(bank[i].p);bank[i].p=nullptr;}}
+    fclose(f);
    }
-   if(wall.inside){
-    a+=wall.delay[wall.head];wall.delay[wall.head]=foot;
-    if(++wall.head==48000)wall.head=0;
-   }else a+=foot;
-   if(which>=8&&pulse<2.2){float t=pulse;
-    float phase=which==10?394*t+340*t*t:563*t-117*t*t;
-    a+=(.088f*sinf(phase)+.084f*sinf(.431f*phase)+.55f*thump+.074f*water)*expf(-t*(which==9?4.1f:2.6f));
-   }else if(which>=5&&pulse<.58f){float t=pulse;
-    a+=which==5?(.081f*water+.23f*wind)*sinf(PI*lim(t*3.2f)):(.56f*water+.16f*sinf(t*497-273*t*t)+.118f*sinf(227*t)+.061f*sinf(t*3247))*expf(-t*14);
-   }else if(which<5&&pulse<4.8f){
-    float t=pulse;
-    float h=TAU*(239.f+which*24.f)*t;
-    a+=mn(1.f,t*90)*(.105f*sinf(h)*expf(-t*1.8f)+.042f*sinf(h*2.74f)*expf(-t*3.1f)+.12f*sinf(386*t+1.8f*sinf(t*3))*expf(-t*1.39f));
-   }
-   float fault=wall.gain>.0001f?voice(f,b):0;
-   float amp=wall.gain*(.33f+.57f*wall.gain)/32768.f;
-   int idx=2*sampleAt;
-   if(wall.gain>.001f&&++sampleAt==frames)sampleAt=0;
-   float combatL=0,combatR=0;mixCombat(f,thump,combatL,combatR);Samples::mix(combatL,combatR);
-   if(audioOn){
-    out[i*2]=volume*lim(a+combatL+(fault+amp*breaths[idx])*(1-.36f*wall.pan),-.9,.9);
-    out[i*2+1]=volume*lim(combatR+a*.91f+.052f*water*(wall.inside?0:1-wall.gain)+(fault+amp*breaths[idx+1])*(1+.36f*wall.pan),-.9,.9);
-   }
-   else out[i*2]=out[i*2+1]=0;
-   step+=1.f/48000;pulse+=1.f/48000;clockTime+=1.f/48000;
-   if(clockTime>=120.83049f)clockTime=0;
   }
- }
+  void play(int lane,float gain=1){
+   if(audioDev)SDL_LockAudioDevice(audioDev);
+   if(lane>=0&&lane<4&&bank[lane].frames)hit[cursor++%12]={lane,0,lim(gain,.1f,1.f)};
+   if(audioDev)SDL_UnlockAudioDevice(audioDev);
+  }
+  void cinematic(bool start){
+   if(audioDev)SDL_LockAudioDevice(audioDev);
+   if(start){raidAt=0;raidGain=0;raidTarget=1;}else raidTarget=0;
+   if(audioDev)SDL_UnlockAudioDevice(audioDev);
+  }
+  void music(bool on){
+   if(audioDev)SDL_LockAudioDevice(audioDev);
+   harmTarget=on?.65f:0;
+   if(audioDev)SDL_UnlockAudioDevice(audioDev);
+  }
+  void mix(float&l,float&r){
+   harmGain+=(harmTarget-harmGain)*.00012f;raidGain+=(raidTarget-raidGain)*.0003f;
+   if(raidAt>=0&&raidAt<bank[4].frames){
+    l+=bank[4].p[raidAt*2]*raidGain*musicGain;r+=bank[4].p[raidAt*2+1]*raidGain*musicGain;
+    raidAt++;if(raidTarget==0&&raidGain<.0005f)raidAt=-1;
+   }
+   if(bank[5].frames&&harmGain>.00003f){
+    l+=bank[5].p[harmAt*2]*harmGain*musicGain;r+=bank[5].p[harmAt*2+1]*harmGain*musicGain;
+    if(++harmAt>=bank[5].frames)harmAt=0;
+   }
+   for(auto&v:hit)if(v.id>=0&&v.at<bank[v.id].frames){
+    l+=bank[v.id].p[2*v.at]*v.gain*sfxGain;r+=bank[v.id].p[2*v.at+1]*v.gain*sfxGain;
+    if(++v.at>=bank[v.id].frames)v.id=-1;
+   }
+  }
+  }
+  constexpr int frames=921600;
+  int16_t breaths[frames*2];
+  int sampleAt=0;
+  void fill(void*,u8*bytes,int n){
+   float*out=(float*)bytes;
+   for(int i=0;i<n/8;i++){
+    float f=noise(),b=noise();wind+=.0036f*(f-wind);water+=.047f*(b-water);thump+=.011f*(b-thump);
+    float amb=wind*(.37f+.15f*sinf(clockTime*.52f))+.036f*water;
+    wall.gain+=(wall.goal-wall.gain)*.00019f;
+    amb*=wall.inside?0:1-wall.gain*.94f;
+    float sfx=0,foot=0;
+    if(step<.41){
+     float e=expf(-step*(wade?12:25));
+     foot=e*(thump*1.16f+water*(wade?.47f:.16f)+.051f*sinf(step*420));
+    }
+    if(wall.inside){
+     sfx+=wall.delay[wall.head];wall.delay[wall.head]=foot;
+     if(++wall.head==48000)wall.head=0;
+    }else sfx+=foot;
+    if(which>=8&&pulse<2.2){float t=pulse;
+     float phase=which==10?394*t+340*t*t:563*t-117*t*t;
+     sfx+=(.088f*sinf(phase)+.084f*sinf(.431f*phase)+.55f*thump+.074f*water)*expf(-t*(which==9?4.1f:2.6f));
+    }else if(which>=5&&pulse<.58f){float t=pulse;
+     sfx+=which==5?(.081f*water+.23f*wind)*sinf(PI*lim(t*3.2f)):(.56f*water+.16f*sinf(t*497-273*t*t)+.118f*sinf(227*t)+.061f*sinf(t*3247))*expf(-t*14);
+    }else if(which<5&&pulse<4.8f){
+     float t=pulse;
+     float h=TAU*(239.f+which*24.f)*t;
+     sfx+=mn(1.f,t*90)*(.105f*sinf(h)*expf(-t*1.8f)+.042f*sinf(h*2.74f)*expf(-t*3.1f)+.12f*sinf(386*t+1.8f*sinf(t*3))*expf(-t*1.39f));
+    }
+    float fault=wall.gain>.0001f?voice(f,b):0;
+    float amp=wall.gain*(.33f+.57f*wall.gain)/32768.f;
+    int idx=2*sampleAt;
+    if(wall.gain>.001f&&++sampleAt==frames)sampleAt=0;
+    float combatL=0,combatR=0;mixCombat(f,thump,combatL,combatR);combatL*=sfxGain;combatR*=sfxGain;Samples::mix(combatL,combatR);
+    float a=amb*ambientGain+sfx*sfxGain;
+    float ambR=amb*.91f+.052f*water*(wall.inside?0:1-wall.gain);
+    if(audioOn){
+     out[i*2]=volume*softLimit(a+combatL+(fault+amp*breaths[idx])*ambientGain*(1-.36f*wall.pan));
+     out[i*2+1]=volume*softLimit(combatR+ambR*ambientGain+sfx*sfxGain+(fault+amp*breaths[idx+1])*ambientGain*(1+.36f*wall.pan));
+    }
+    else out[i*2]=out[i*2+1]=0;
+    step+=1.f/48000;pulse+=1.f/48000;clockTime+=1.f/48000;
+    if(clockTime>=120.83049f)clockTime=0;
+   }
+  }
  void init(){
   Samples::load();
   if(SDL_InitSubSystem(0x10)){audioOn=false;return;}

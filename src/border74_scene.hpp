@@ -11,7 +11,7 @@ void build(){
    strip({s*6.65f,.4f,z},{s*6.65f,2.7f,z},.035f,i%2?cyan:warn);
    block({s*(10.0f+i%3),2.8f,z},X,Y,Z,3.4f,5.6f,3.2f,Concrete,shell*.57f,.08f);
    for(int j=0;j<4;j++){float h=1.25f+j*1.12f;V p={s*(8.38f+i%3),h,z};block(p,X,Y,Z,.05f,.81f,2.65f,Vent,carbon,.01f);for(int k=0;k<5;k++)block(p-X*(s*.07f)+Z*((k-2)*.47f),X,Y,Z,.07f,.72f,.052f,Steel,gun);}
-   if(i%2==0)block({s*10,5.7f,z},X,Y,Z,2.8f,.45f,2.8f,Vent,carbon);
+   if(i%2==0)block({float(s*10),5.7f,z},X,Y,Z,2.8f,.45f,2.8f,Vent,carbon);
   }
  }
  for(int i=0;i<8;i++){float z=11-i*5.8f;for(int side:{-1,1}){

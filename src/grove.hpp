@@ -419,7 +419,8 @@ void make(){
  }
  finish();
  for(int j=-8;j<=8;j++){
-  if(j==0)continue; float z=float(j*12)+5.6f; V p={200.82f,level({199.f,0,z}),z};
+  if(j==0)continue;
+  float z=float(j*12)+5.6f; V p={200.82f,level({199.f,0,z}),z};
   Tech28::block(p+Y*4.15f,Z,Y,-X,.77f,8.3f,.46f,Tech28::Concrete,Tech28::gun,.06f);
   Tech28::block(p+Y*3.65f-X*.27f,Z,Y,-X,.56f,4.2f,.11f,Tech28::Vent,Tech28::shell,.02f);
   Tech28::strip(p+Y*.59f-X*.34f,p+Y*7.73f-X*.34f,.052f,Tech28::warn*.85f);

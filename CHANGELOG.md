@@ -3,6 +3,9 @@
 ## Linux başlatıcısı
 `baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
 
+## V97 — Görsel okunabilirlik, Karis bloom, hibrit kombo ve güvenli ses
+Ruh düzlemi girişi ve muhafız/Ayboynuz kontrastı iyileştirildi, portal halka-kamera çakışması giderildi, `bloom.frag` Karis average yumuşak eşiğe yükseltildi, `Yankı Bağı` için dünya-içi halka ve ses/darbe geri bildirimi eklendi, `sound.hpp` içine bağımsız SFX/Müzik/Ortam kanalları ile `-1 dBTP` soft limiter kuruldu ve doğrulanmış derleyici uyarıları temizlendi. Kayıt düzeni bozulmadı. [Ayrıntılar ve doğrulama](V97.md).
+
 ## V94–V96 — Kayıt seçimi ve görüntü konforu
 Ana menü artık V66 sonrasındaki kayıtları bulur. Kamera salınımı ve ekran parlaması ayrı ayrı azaltılabilir. İki ayar da profilde saklanır. [Kullanım ve doğrulama](V94-V96.md).
 

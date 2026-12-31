@@ -91,7 +91,8 @@ void feet(float dt){
  if(!walking){
   bool keep=false;
   for(auto&f:Motion26::feet){f.stance=false;f.blend*=expf(-dt*15);keep|=f.blend>.015f;}
-  if(!keep)release();return;
+  if(!keep)release();
+  return;
  }
  if(!valid){for(auto&f:Motion26::feet)f=Plant{};valid=true;}
  for(int i=0;i<2;i++){

@@ -14,7 +14,8 @@ float pauseFor(int kind,bool heavy,bool finisher){
  return kind==Melee?(heavy?.092f:finisher?.068f:.034f):kind==Ranged?(heavy?.054f:.034f):kind==Magic?(heavy?.083f:.033f):.042f;
 }
 void clear(){
- for(auto&l:lights)l={};for(auto&r:reactions)r={};
+ for(auto&l:lights)l={};
+ for(auto&r:reactions)r={};
  shake=kick=kickSide=zoom=marker=guardRecoil=chargeStep=wind=windTotal=0;pending=target=-1;casting=quietImpact=false;hitPause=0;
 }
 void cancel(){pending=target=-1;wind=windTotal=chargeStep=0;}

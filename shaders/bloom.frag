@@ -4,13 +4,27 @@ out vec4 outCol;
 uniform sampler2D source;
 uniform vec2 stepUV;
 uniform int pass;
+float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
+vec3 softThreshold(vec3 c,float threshold,float knee){
+ float b=max(c.r,max(c.g,c.b));
+ float soft=clamp(b-threshold+knee,0.,2.*knee);
+ soft=(soft*soft)/(4.*knee+1e-4);
+ float contrib=max(soft,b-threshold)/max(b,1e-4);
+ return c*contrib;
+}
 void main(){
  vec3 c=vec3(0.);
  if(pass==0){
-  for(int x=-1;x<=1;x+=2)for(int y=-1;y<=1;y+=2){
-   vec3 l=texture(source,tc+vec2(x,y)*stepUV).rgb;
-   c+=.25*max(l-.77,vec3(0.));
+  vec2 offsets[5]=vec2[5](vec2(0.,0.),vec2(-1.,-1.),vec2(1.,-1.),vec2(-1.,1.),vec2(1.,1.));
+  float baseW[5]=float[5](.5,.125,.125,.125,.125);
+  float wSum=0.;
+  for(int i=0;i<5;i++){
+   vec3 s=min(texture(source,tc+offsets[i]*stepUV).rgb,vec3(12.));
+   float w=baseW[i]/(1.+luma(s));
+   c+=softThreshold(s,.78,.22)*w;
+   wSum+=w;
   }
+  c/=max(wSum,1e-4);
  }else{
   for(int i=-5;i<=5;i++)c+=texture(source,tc+float(i)*stepUV).rgb*exp(-.098*float(i*i))*.18;
  }

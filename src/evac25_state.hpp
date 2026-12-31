@@ -18,7 +18,7 @@ struct State{
    if(route[i]&&method[i]==0)return false;
    if(route[i]==3&&progress[i]<3.99f)return false;
   }
-  if(running!=(active>=0?1:0)||trail&&!convoy||convoy&&!choice||departed&&(!trail||active>=0))return false;
+  if(running!=(active>=0?1:0)||(trail&&!convoy)||(convoy&&!choice)||(departed&&(!trail||active>=0)))return false;
   return true;
  }
 } s;

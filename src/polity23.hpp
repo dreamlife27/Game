@@ -71,7 +71,8 @@ bool sees(int i){
 float detection(){return mx(suspicion[0],suspicion[1]);}
 const char* stateName(){return alertTime>0?"ALARM":detection()>.66f?"ARAMA":detection()>.12f?"ŞÜPHE":"SAKİN";}
 void economy(){
- if(s.cycle>=100000000)return;s.cycle++;
+ if(s.cycle>=100000000)return;
+ s.cycle++;
  // Each faction consumes resources. Trade flows on diplomatic links and treasury is conserved per deal.
  for(int i=0;i<Count;i++){
   s.supply[i]=bounded(s.supply[i]+(i==Techmenders||i==Vapora?5:i==Outnodes||i==Nodr?3:2)-(s.power[i]>65?4:3),0,100);
@@ -113,9 +114,11 @@ void tick(float dt){
 }
 int localFaction(){
  if(zone==8||zone==11)return Primus;
- if(zone==0)return Outnodes;if(zone==1||zone==15)return Vapora;
+ if(zone==0)return Outnodes;
+ if(zone==1||zone==15)return Vapora;
  if(zone==9||zone==13||zone==14)return Techmenders;
- if(zone==6)return Cogs;if(zone==7)return Synaptics;
+ if(zone==6)return Cogs;
+ if(zone==7)return Synaptics;
  if(zone==3){int t=Artisan::station();return t<0?-1:townFaction(t);}
  if(zone==4||zone==5||zone==10)return Outnodes;
  return -1;

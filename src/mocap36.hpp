@@ -9,7 +9,8 @@ struct Features36{
 };
 Features36 sample(int clip,float phase){
  Features36 out;float f=(phase-floorf(phase))*Frames;int a=int(f)%Frames,b=(a+1)%Frames;float t=f-floorf(f);
- for(int j=0;j<Features;j++)out.v[j]=lerp(samples[clip][a][j],samples[clip][b][j],t);return out;
+ for(int j=0;j<Features;j++)out.v[j]=lerp(samples[clip][a][j],samples[clip][b][j],t);
+ return out;
 }
 Features36 mixPose(Features36 a,Features36 b,float t){for(int j=0;j<Features;j++)a.v[j]=lerp(a.v[j],b.v[j],t);return a;}
 struct Spring{
@@ -26,7 +27,8 @@ struct Selection{
   float desired=sourceSpeed[c]*(first==0?1.55f:1.30f);
   float d=sq((desired-speed)*.28f)+.5f*sq(cand.v[3]-bend);
   for(int i=0;i<6;i++)d+=sq(cand.v[i]-prev.v[i])*.65f;
-  for(int side=0;side<2;side++)d+=sq(len(cand.wrist(side)-prev.wrist(side)))*.55f;return d;
+  for(int side=0;side<2;side++)d+=sq(len(cand.wrist(side)-prev.wrist(side)))*.55f;
+  return d;
  }
  void advance(float speed,float phase,float turn,float accel,float dt){
   pace=lerp(pace,speed,1-expf(-dt*10));timer-=dt;

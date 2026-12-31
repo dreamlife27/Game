@@ -532,7 +532,8 @@ namespace Living {int near(V);const char* prompt(int);}
 namespace Artisan {int near(V);const char* prompt(int);}
 #include "city59_state.hpp"
 int nearObject(){
- if(Realm86::active())return Realm86::near();if(Realm86::gateNear())return Realm86::gateObject;
+ if(Realm86::active())return Realm86::near();
+ if(Realm86::gateNear())return Realm86::gateObject;
  if(Border74::active()&&!inFight()){if(dxz(hero,Border74::target())<2.0f)return Border74::object;return -1;}
  if(!inFight()){int n=Chronicle49::near();if(n>=0||Chronicle49::projection())return n;}
  if(!inFight()){int sc=Scenes48::near();if(sc>=0||Scenes48::morning())return sc;}
@@ -952,6 +953,10 @@ void impact(Foe&e,float amount,float push=0,bool weapon=false){
   if(phase87<3&&e.hp-amount<=150*(3-phase87)){
    amount=e.hp-150*(3-phase87);
    ++phase87;e.wind=0;e.delay=1.1f;
+   V pc=phase87==2?Realm86Geo::violet:Realm86Geo::mint;
+   CombatFX::wave(e.pos,pc,3.1f,.72f,1);
+   CombatFX::emit(e.pos+Y*1.4f,pc,22,3.4f,.6f,1);
+   Audio::combat(6,6,.82f,Feel21::pan(e.pos),phase87-1);
    message(phase87==2?"II / Gölge adımını izler":"III / İki halkadan da çık",2);
   }
  }
