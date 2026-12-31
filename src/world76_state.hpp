@@ -1,6 +1,6 @@
 // V76: persistent, bounded world pressure and a single physical courier manifest.
 namespace World76 {
-constexpr int board=196,detail=197,care=198,relief=207,supplyPage=209;
+constexpr int board=196,detail=197,care=198,relief=207,supplyPage=209,comparePage=210;
 struct Cargo {int from=-1,to=-1,item=-1,qty=0,pay=0,due=0;};
 struct State {
  int magic=760326,last=0,delivered=0,returned=0;
@@ -17,7 +17,7 @@ struct State {
  }
 } s;
 bool preview=false;int selectedTown=-1,selectedDest=-1;
-bool owned(int p){return p==board||p==detail||p==care||p==relief||p==supplyPage;}
+bool owned(int p){return p==board||p==detail||p==care||p==relief||p==supplyPage||p==comparePage;}
 int surcharge(int t){return s.stress[t]>=75?2:s.stress[t]>=50?1:0;}
 int factionRisk(int f);
 void advance();void open();bool choose(int);Speech line();void resolved(int,bool);void rest();void injure(float);

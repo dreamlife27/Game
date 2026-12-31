@@ -98,5 +98,10 @@
 - [x] V123 ile kasa, depo ve oyuncu bakiyesinin kayıtla korunması.
 - [ ] Uzun oyunlarda satış ve bağış tercihlerini değerlendir.
 
+## [V124–V126 tedarik karşılaştırması](V124-V126.md)
+- [x] V124 ile dokuz yerleşimde ihtiyaç ve ödeme sıralaması.
+- [x] V125 ile sayfalama ve teklife geçiş.
+- [x] V126 ile çanta, izin ve kasa filtresi.
+
 ## Sürekli hedefler
 Grafik/anatomi kalitesi, PBR ve sanat kimliği, NPC davranış çeşitliliği, ana hikâye ve dünya canlılığı, erişilebilirlik, donanım testleri. Orijinal GDD'yi depoya alıp fark analizi yap. Bu yol haritası tamamlanma garantisi değil.

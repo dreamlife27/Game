@@ -86,6 +86,7 @@ void open(){selectedTown=desk();selectedDest=nextDest(selectedTown,-1);openPage(
 Speech line(){
  static char title[120],body[480],a[120],b[120],d[120];
  int here=desk();auto c=s.cargo;
+ if(page==comparePage)return comparison();
  if(page==supplyPage)return supplyLine();
  if(page==relief)return reliefLine();
  if(page==care){
@@ -110,7 +111,10 @@ Speech line(){
 }
 bool choose(int n){
  if(!owned(page))return false;int pg=page;openPage(0);
+ if(pg==comparePage){chooseOffer(n);return true;}
  if(pg==supplyPage){
+  int first=quoted.item<0?1:2;
+  if(n>=first){compare(n==first+1);return true;}
   if(n==0&&quoted.item>=0&&!supplyLocal(quoted)){quoted=quote(viewed);openPage(supplyPage);}
   else openPage(relief);
   return true;

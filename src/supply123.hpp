@@ -27,12 +27,13 @@ bool supplyLocal(const SupplyQuote &q){
  checkpoint();message("Tedarik tamamlandı / Ödeme alındı",3);
  return true;
 }
+#include "compare126.hpp"
 Speech supplyLine(){
  static char body[400],action[128];
  const auto &q=quoted;
- if(q.item<0)return {-1,"Yerel tedarik","Acil ihtiyaç yok.","Geri dön"};
+ if(q.item<0)return {-1,"Yerel tedarik","Acil ihtiyaç yok.","Geri dön","Tüm ihtiyaçlar","Çantama uygun"};
  const char* why=refusal(q);
  snprintf(body,sizeof(body),"%s / %s. Depoda %d, sende %d. Kasa %d VK. %d adet için toplam %d VK. Satış güven kazandırmaz. %s",Living::townName(q.town),Artisan::materialNames[q.item],Society::s.town[q.town].stock[q.item],rpg.material[q.item],Relic::s.town[q.town].treasury,q.qty,q.pay,why?why:"");
  snprintf(action,sizeof(action),"%d adet sat / %d VK",q.qty,q.pay);
- return {-1,"Yerel tedarik",body,why?"Teklifi yenile":action,"Geri dön"};
+ return {-1,"Yerel tedarik",body,why?"Teklifi yenile":action,"Geri dön","Tüm ihtiyaçlar","Çantama uygun"};
 }

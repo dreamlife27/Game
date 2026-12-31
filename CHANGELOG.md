@@ -3,6 +3,9 @@
 ## Linux başlatıcısı
 `baslat.sh` ve `demo.sh` ilk çalıştırmada ve kaynaklar değiştiğinde otomatik derleme yapar. Derleme başarısız olursa önceki çalıştırılabilir dosya korunur ve oyun başlatılmaz.
 
+## V124–V126 — Tedarik karşılaştırması
+F7 yerel tedarik ekranında yerleşim ihtiyaçları toplam ödemeye göre sıralanır. Malzeme, ticaret izni ve yerel kasaya göre filtrelenebilir. [Ayrıntılar](V124-V126.md)
+
 ## V121–V123 — Yerel tedarik
 F7 üzerinden kıtlık yaşayan yerleşimlere ücretli malzeme satışı eklendi. Ödeme yerel kasadan yapılır. [Ayrıntılar](V121-V123.md)
 
