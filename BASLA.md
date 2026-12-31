@@ -1,6 +1,6 @@
-# VERAXIS — Kara Duvar • V86
+# VERAXIS — Kara Duvar • V87
 
-Arşivin tamamını çıkart. Veraxis-v86 klasöründe terminal aç.
+Arşivin tamamını çıkart. Game klasöründe terminal aç.
 
 - Yeni demo için `bash demo.sh --hafif --otomatik-kalite`
 - Ana hikâye ve bölüm seçimi için `bash baslat.sh --hafif`
@@ -9,7 +9,7 @@ Arşivin tamamını çıkart. Veraxis-v86 klasöründe terminal aç.
 
 Kül ve Kayıt ilk açılışta baskına geçme veya obadaki son akşamı oynama seçimi sunar. Baskın sonrası Eren'i bul. Tahliye günlüğü J, etkileşim E, hikâye günlüğü F10, kamera V, hareket WASD, koşma Shift, kam davulu 0, silah L. Ara sahneyi boşlukla geçebilirsin.
 
-Demo kaydı Omni/VeraxisDemo58 altında tutulur, ana oyun Omni/Veraxis altında. V86 eski V85 (ve önceki desteklenen) kayıtlarını okuyup yeni -v86life.dat dosyalarına kaydeder; eski kayıtları değiştirmez. İlerlemene dokunmadan denemek için demo.sh ile başla.
+Demo kaydı Omni/VeraxisDemo58 altında tutulur, ana oyun Omni/Veraxis altında. V87 eski V86 (ve önceki desteklenen) kayıtlarını okuyup yeni -v87life.dat dosyalarına kaydeder; eski kayıtları değiştirmez. İlerlemene dokunmadan denemek için demo.sh ile başla.
 
 Zorin OS ve x86-64 Linux için hazır ikili. OpenGL 3.3, SDL2, libGL ve zlib gerekiyor. Blender veya derleyici gerekmez. Başlatıcı eksik Linux kitaplıklarını bildirir. Önce pencere modunda dene.
 
@@ -102,3 +102,6 @@ Normal hikâyede bölgeler arasındaki fiziksel transferler artık çıkış nok
 - E ile iki hafıza izini oku; aradaki muhafızları yen. Son kararı verip aynı girişten fiziksel dünyaya dön.
 - Çatışmada girişe dönmek geri çekilir; yenilgi ruh bağıyla geri döndürür. İlerleme güvenli olarak fiziksel eşikte kaydedilir.
 - Test: `bash baslat.sh --test-86 --hafif --sessiz`. Ayrıntı V86.md.
+
+## V87 — Ayboynuz
+Karardan sonra orta platformda E ile isteğe bağlı savaşı başlat. Halkalardan çık, saldırıdan sonra karşılık ver. Ayrıntılar [V87.md](V87.md) dosyasında.

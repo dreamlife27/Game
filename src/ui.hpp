@@ -356,6 +356,14 @@ namespace UI {
   }
  }
  #include "duel_ui.hpp"
+ void ritualHUD(){
+    int i=Age84::s.selected;char k[120];snprintf(k,sizeof(k),"0  %s  /  %s",Age84::tools[i].name,Age84::rhythm?"RİTİM":Age84::cooldown[i]>0?"SOĞUYOR":"HAZIR");
+    rect(w*.5f-185,h-158,370,28,ink,.92f);text(w*.5f,h-139,k,15,accent,2,1);
+    if(Age84::rhythm){float left=w*.5f-185,top=h-220;rect(left,top,370,58,ink,.95f);for(int n=0;n<4;n++){float x=left+10+n*90;bool on=n==Age84::expected();rect(x,top+5,84,29,on?V{.16f,.31f,.23f}:ink,.98f);const char* labels[]={"1 Kalkan","2 Zayıflat","3 Darbe","4 Çağır"};text(x+42,top+23,labels[n],13,on?green:muted,2,1);}
+     float d=Age84::beat-Age84::ritualClock;line(left+12,top+41,346,lim(1-d/Age84::interval()),fabsf(d)<Age84::interval()*.23f?green:accent);
+     if(Age84::allyTime>0){snprintf(k,sizeof(k),"Yankı dostu %.0f sn",Age84::allyTime);text(w*.5f,top-9,k,14,green,2,1);}
+    }
+ }
  void combatHUD(){
   char s[100];float x,y;
   float prevX=-1000,prevY=-1000;
@@ -442,7 +450,7 @@ namespace UI {
  void status(){
   if(Realm86::active()){
    rect(26,24,340,86,ink,.91f);rect(26,24,3,86,accent);headings(46,55,"KIRIK HAFIZA");text(46,84,Realm86::goal(),17,ivory,2);
-   if(inFight())combatHUD();else{marker(Realm86::target()+Y*1.7f,Realm86::goal(),accent,true);if(Realm86::s.progress<4)marker(Realm86Geo::exitAt+Y*2.4f,"Vardün eşiği",green,false);}
+   if(inFight()){combatHUD();ritualHUD();}else{marker(Realm86::target()+Y*1.7f,Realm86::goal(),accent,true);if(Realm86::s.progress<5)marker(Realm86Geo::exitAt+Y*2.4f,"Vardün eşiği",green,false);}
    if(const char* p=Realm86::prompt()){rect(w*.5f-230,h-102,460,33,ink,.9f);text(w*.5f,h-80,p,16,ivory,2,1);}
    char a[80];snprintf(a,sizeof(a),"Can %.0f / %d   ·   Yankı %.0f%%",hp,hpMax(),Spirit85::s.resonance);text(46,132,a,14,green,2);if(noticeTime>0)text(w*.5f,h-35,notice,16,ivory,2,1);return;
   }
@@ -582,12 +590,7 @@ namespace UI {
     int a=Spirit85::s.active;snprintf(k,sizeof(k),a>=0?"F8 · Ruh sadakati %d%%":"F8 · Ruh antlaşmaları",a>=0?Spirit85::s.favor[a]:0);text(l+104,t+47,k,12,green,2,1);
    }
    if(inFight()&&story.path>=0&&Age84::enabled()){
-    int i=Age84::s.selected;char k[120];snprintf(k,sizeof(k),"0  %s  /  %s",Age84::tools[i].name,Age84::rhythm?"RİTİM":Age84::cooldown[i]>0?"SOĞUYOR":"HAZIR");
-    rect(w*.5f-185,h-158,370,28,ink,.92f);text(w*.5f,h-139,k,15,accent,2,1);
-    if(Age84::rhythm){float left=w*.5f-185,top=h-220;rect(left,top,370,58,ink,.95f);for(int n=0;n<4;n++){float x=left+10+n*90;bool on=n==Age84::expected();rect(x,top+5,84,29,on?V{.16f,.31f,.23f}:ink,.98f);const char* labels[]={"1 Kalkan","2 Zayıflat","3 Darbe","4 Çağır"};text(x+42,top+23,labels[n],13,on?green:muted,2,1);}
-     float d=Age84::beat-Age84::ritualClock;line(left+12,top+41,346,lim(1-d/Age84::interval()),fabsf(d)<Age84::interval()*.23f?green:accent);
-     if(Age84::allyTime>0){snprintf(k,sizeof(k),"Yankı dostu %.0f sn",Age84::allyTime);text(w*.5f,top-9,k,14,green,2,1);}
-    }
+    ritualHUD();
    }else if(!overlay()&&!inFight()&&story.path>=0){rect(w-240,h-159,214,25,ink,.85f);text(w-35,h-142,"8 Ritüeller   9 Dünya",13,accent,2,2);}
    if(story.path>=0&&Implant30::kind()>=0){
     char label[100];int k=Implant30::kind(),q=Artisan::s.worn[11]%3;

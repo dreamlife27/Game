@@ -1,5 +1,8 @@
 # Değişiklik günlüğü
 
+## V87 — Ayboynuz
+Kırık Hafıza kararından sonra üç aşamalı isteğe bağlı mücadele eklendi. Davul ritmi ruh düzleminde görünür. Zafer ödülü tek seferliktir. V86 kayıtları ayrı V87 yuvasına geçer. [Oynanış ve test kapsamı](V87.md).
+
 ## V86 — Kırık Hafıza (2026-12-31)
 Ruh geçidi, yeni alan, iki düşman, hafıza izleri, karar ve siyasi sonuç, rezonans, geri çekilme, güvenli kayıt. V86.md; testler TestKayitlari/V86 (Git dışında kalan günlükler önceki ZIP'te). V85 geçişi ve 9 regresyon başarılı. Eksik kapsam PROJECT_CONTEXT.md'de.
 
