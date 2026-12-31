@@ -1,7 +1,7 @@
 namespace Age84 {
 bool confused(int j){return enabled()&&confuse[j]>0;}
 float enemyScale(int j){return enabled()&&weak[j]>0?.65f:1.f;}
-void finishFight(){rhythm=false;activeProp=-1;showProp=allyTime=allyPulse=ward=focus=0;for(float &n:weak)n=0;for(float &n:confuse)n=0;combatZone=-1;}
+void finishFight(){linkTime[0]=linkTime[1]=0;rhythm=false;activeProp=-1;showProp=allyTime=allyPulse=ward=focus=0;for(float &n:weak)n=0;for(float &n:confuse)n=0;combatZone=-1;}
 bool readyFight(){return enabled()&&story.path>=0&&inFight()&&!page&&!menu&&!tact&&hp>0&&fight.spawn<=0&&!(boss()&&fight.seal)&&!Evac25::carrying();}
 bool visible(int j,float lo,float hi,V origin){
  if(foes[j].hp<=0)return false;float d=dxz(origin,foes[j].pos);V end;
@@ -72,6 +72,7 @@ void start(){
 void tick(float dt){
  if(!enabled())return;for(float &v:cooldown)v=mx(0,v-dt);
  if(!inFight()||hp<=0||combatZone!=zone&&combatZone>=0){finishFight();return;}
+ for(float &v:linkTime)v=mx(0,v-dt);
  for(float &v:weak)v=mx(0,v-dt);for(float &v:confuse)v=mx(0,v-dt);
  ward=mx(0,ward-dt);showProp=mx(0,showProp-dt);
  if(rhythm){

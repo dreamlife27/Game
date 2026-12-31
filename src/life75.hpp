@@ -96,7 +96,7 @@ Speech line(){
   if(d.kind==3){snprintf(body,sizeof(body),"%s arızalı. %d %s ile onarabilirsin; çantanda %d var. Onarım mevcut malzemeyi tüketir.",d.object,d.qty,Artisan::materialNames[d.item],rpg.material[d.item]);return {-1,head,body,"Onar","Ayrıl"};}
   snprintf(body,sizeof(body),"%s burada. Üzerindeki kişisel izler %s'nin anlattıklarını doğruluyor.",d.object,name(id));return {-1,head,body,"Emaneti al","Ayrıl"};
  }
- if(st<=1){snprintf(body,sizeof(body),"%s %s",d.past,d.need);return {-1,head,body,"Yardım edeceğim","Sonra konuşalım","Kapat"};}
+ if(st<=1){snprintf(body,sizeof(body),"%s%s %s",Implant30::reaction(trust(id)),d.past,d.need);return {-1,head,body,"Yardım edeceğim","Sonra konuşalım","Kapat"};}
  if(st==2){
   if(d.kind==2){snprintf(body,sizeof(body),"%s İhtiyaç: %d %s; sende %d. Teslim, yerel depoya gider.",d.need,d.qty,Artisan::materialNames[d.item],rpg.material[d.item]);return {-1,head,body,"Malzemeyi teslim et","Görevi takip et","Kapat"};}
   snprintf(body,sizeof(body),"%s %s%s",d.need,d.kind==1?"Tanık: ":"Hedef: ",d.kind==1?name(peer(id)):d.object);

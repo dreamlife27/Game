@@ -17,7 +17,7 @@ void checks87(){
  expect(zone==3&&R::s.falls==1&&hp>0&&!R::hunting(),"V87 defeat");
  enter();start();
  char old[4096];snprintf(old,sizeof(old),"%s",saveFile);
- snprintf(saveFile,sizeof(saveFile),"/tmp/veraxis-%d-v87life.dat",getpid());saveHealth=0;
+ snprintf(saveFile,sizeof(saveFile),"/tmp/veraxis-%d-v90life.dat",getpid());saveHealth=0;
  auto persist=[](){testing=false;expect(writeGame(),"V87 write");testing=true;};
  persist();R::returnWorld(false);
  // A pending V86 challenge uses the identical six-int block and CRC.

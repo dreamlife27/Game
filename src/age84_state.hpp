@@ -23,10 +23,11 @@ bool testMode=false,preview=false;
 bool enabled(){return !testing||testMode;}
 bool owned(int p){return p>=ritualPage&&p<=developPage;}
 int selection=0,region=0;
+float linkTime[2]={};
 float cooldown[instruments]={},weak[2]={},confuse[2]={},ward=0,focus=0,allyTime=0,allyPulse=0,showProp=0,beat=0,ritualClock=0;
 int noteIndex=0,combo=0,lastNote=-1,activeProp=-1,combatZone=-1;bool rhythm=false;
 V allyPos={};
-void runtime(){for(float &n:cooldown)n=0;for(float &n:weak)n=0;for(float &n:confuse)n=0;ward=focus=allyTime=allyPulse=showProp=beat=ritualClock=0;noteIndex=combo=0;lastNote=activeProp=combatZone=-1;rhythm=false;}
+void runtime(){linkTime[0]=linkTime[1]=0;for(float &n:cooldown)n=0;for(float &n:weak)n=0;for(float &n:confuse)n=0;ward=focus=allyTime=allyPulse=showProp=beat=ritualClock=0;noteIndex=combo=0;lastNote=activeProp=combatZone=-1;rhythm=false;}
 void advance();void remember(int,int);void witnessed(int);void onTalk(int);void open(int);bool choose(int);Speech line();void start();void strike(int);void tick(float);void finishFight();
 int risk(int f);int tariff(int t);float damageScale();float resist();float implantScale();float implantCooldown();bool confused(int j);float enemyScale(int j);
 const char* memoryLabel(int id);

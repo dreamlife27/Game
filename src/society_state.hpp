@@ -1,4 +1,5 @@
 // V16: additive, CRC-protected save extension. No older record fields are resized.
+namespace Convoy89 {int raid(int,int,int);void arrived(int,int,int,bool);}
 namespace Society {
 constexpr int towns=9,individuals=102,posts=12;
 struct Town{
@@ -58,8 +59,10 @@ void simulate(int tick){
  // Arriving cargo is transferred, never generated at destination for free.
  for(int i=0;i<towns;i++){auto &c=s.cargo[i];if(c.item>=0&&tick>=c.eta){
   if(!Polity23::routeAllowed(i,c.dest)){c.eta=tick+1;continue;}
+  c.amount-=Convoy89::raid(i,c.dest,c.amount);
   int accepted=std::min(c.amount,30-s.town[c.dest].stock[c.item]);
-  addStock(c.dest,c.item,accepted);addStock(i,c.item,c.amount-accepted);s.town[c.dest].received+=accepted;c=Cargo{};
+  addStock(c.dest,c.item,accepted);addStock(i,c.item,c.amount-accepted);s.town[c.dest].received+=accepted;
+  Convoy89::arrived(i,c.dest,accepted,false);c=Cargo{};
  }}
  for(int i=0;i<towns;i++){
   auto &t=s.town[i];int main=(i+2)%4,second=(i*3+1)%4;

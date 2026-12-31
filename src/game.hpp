@@ -123,7 +123,7 @@ void storage(){
  if(testing)return;
  char*p=SDL_GetPrefPath("Omni",Slice58::active?"VeraxisDemo58":"Veraxis");
  *saveFile=0;restoredBackup=false;saveHealth=0;
- if(p){snprintf(saveFile,sizeof(saveFile),"%s%s-v87life.dat",p,slotName[slot()]);SDL_free(p);}
+ if(p){snprintf(saveFile,sizeof(saveFile),"%s%s-v90life.dat",p,slotName[slot()]);SDL_free(p);}
 }
 // Each slot has a persistent lock inode. Never unlink it while another process may hold it.
 #include <fcntl.h>
@@ -196,11 +196,11 @@ bool readGame(const char*file,bool allowLegacy){
  int legacy=0;
  if(!f&&!allowLegacy)return false;
  // Never overwrite V11-V17 saves. The first V18 write uses a new slot.
- for(int rev:{86,85,84,77,76,75,74,66,49,48,47,36,35,34,33,32,31,30,29,28,27,26,25,24,23,18,17,16,15,14,11,10,9,8})if(!f&&*saveFile&&(rev>=11||(!Road::jump||(Road::jump!=3&&rev==10)))){
+ for(int rev:{87,86,85,84,77,76,75,74,66,49,48,47,36,35,34,33,32,31,30,29,28,27,26,25,24,23,18,17,16,15,14,11,10,9,8})if(!f&&*saveFile&&(rev>=11||(!Road::jump||(Road::jump!=3&&rev==10)))){
   char path[4096];snprintf(path,sizeof(path),"%s",saveFile);
   char *p=strrchr(path,'/');
-  if(p&&strlen(p)>13&&!strcmp(p+strlen(p)-12,"-v87life.dat")){
-   if(rev==86)snprintf(p+strlen(p)-12,13,"-v86life.dat");else if(rev==85)snprintf(p+strlen(p)-12,13,"-v85life.dat");else if(rev==84)snprintf(p+strlen(p)-12,13,"-v84life.dat");else if(rev==77)snprintf(p+strlen(p)-12,13,"-v77life.dat");else if(rev==76)snprintf(p+strlen(p)-12,13,"-v76life.dat");else if(rev==75)snprintf(p+strlen(p)-12,13,"-v75life.dat");else if(rev==74)snprintf(p+strlen(p)-12,13,"-v74road.dat");else if(rev==66)snprintf(p+strlen(p)-12,13,"-v66lore.dat");else if(rev==49)snprintf(p+strlen(p)-12,13,"-v49lore.dat");else if(rev==48)snprintf(p+strlen(p)-12,13,"-v48lore.dat");else if(rev==47)snprintf(p+strlen(p)-12,13,"-v47lore.dat");else snprintf(p+strlen(p)-12,13,"-v%d.dat",rev);f=fopen(path,"rb");if(!f&&(rev==86||rev==85||rev==84||rev==77||rev==76||rev==75||rev==74||rev==66||rev==49||rev==48||rev==47)){char backup[4120];snprintf(backup,sizeof(backup),"%s.bak",path);f=fopen(backup,"rb");}if(f)legacy=rev>=11?0:rev;
+  if(p&&strlen(p)>13&&!strcmp(p+strlen(p)-12,"-v90life.dat")){
+   if(rev==87)snprintf(p+strlen(p)-12,13,"-v87life.dat");else if(rev==86)snprintf(p+strlen(p)-12,13,"-v86life.dat");else if(rev==85)snprintf(p+strlen(p)-12,13,"-v85life.dat");else if(rev==84)snprintf(p+strlen(p)-12,13,"-v84life.dat");else if(rev==77)snprintf(p+strlen(p)-12,13,"-v77life.dat");else if(rev==76)snprintf(p+strlen(p)-12,13,"-v76life.dat");else if(rev==75)snprintf(p+strlen(p)-12,13,"-v75life.dat");else if(rev==74)snprintf(p+strlen(p)-12,13,"-v74road.dat");else if(rev==66)snprintf(p+strlen(p)-12,13,"-v66lore.dat");else if(rev==49)snprintf(p+strlen(p)-12,13,"-v49lore.dat");else if(rev==48)snprintf(p+strlen(p)-12,13,"-v48lore.dat");else if(rev==47)snprintf(p+strlen(p)-12,13,"-v47lore.dat");else snprintf(p+strlen(p)-12,13,"-v%d.dat",rev);f=fopen(path,"rb");if(!f&&(rev==87||rev==86||rev==85||rev==84||rev==77||rev==76||rev==75||rev==74||rev==66||rev==49||rev==48||rev==47)){char backup[4120];snprintf(backup,sizeof(backup),"%s.bak",path);f=fopen(backup,"rb");}if(f)legacy=rev>=11?0:rev;
   }
  }
  if(!f&&Road::shortcut)return false;
@@ -715,6 +715,7 @@ const char*goalText();
 #include "slice58.hpp"
 #include "city59.hpp"
 #include "frontier66.hpp"
+#include "convergence90.hpp"
 #include "border74.hpp"
 #include "life75.hpp"
 #include "world76.hpp"
@@ -995,6 +996,7 @@ void hurt(float dmg,bool physical=false){
 bool shotClear(V,V,V&);
 #include "relic_combat.hpp"
 #include "mastery.hpp"
+#include "hybrid90.hpp"
 #include "warden.hpp"
 void tactical(){
  if(!inFight()||page)return;
@@ -1116,7 +1118,7 @@ void rangedStrike(){
  float dmg=(attackType?35:19)+arm.hit+Society::damageBonus(weapon)+Artisan::bonus(Artisan::HASAR)+(stat(weapon==6?CURRENT:REFLEXES)-5)*3;
  if(weapon==5&&attackType&&!boss()){e.stun=mx(e.stun,1.1f);e.wind=0;}
  if(weapon==6&&attackType){for(int i=0;i<2;i++)if(i!=target&&foes[i].hp>0&&dxz(e.pos,foes[i].pos)<3.3f){V stop;if(shotClear(e.pos+Y,foes[i].pos+Y,stop))impact(foes[i],dmg*.62f,0,true);}}
- float before=e.hp;Kit::fire(e,dmg);impact(e,dmg,0,true);if(e.hp<before){Relic::onHit(e,attackType!=0);Artisan::hitWear();}if(Society::s.mod[weapon]==3&&e.hp<before)energy(attackType?6:3);
+ float before=e.hp;Kit::fire(e,dmg);impact(e,dmg+Hybrid90::finish(e,true),0,true);if(e.hp<before){Relic::onHit(e,attackType!=0);Artisan::hitWear();}if(Society::s.mod[weapon]==3&&e.hp<before)energy(attackType?6:3);
  if(!route()&&weapon!=6)energy(attackType?15:10);
 }
 #include "boss87.hpp"
@@ -1166,7 +1168,7 @@ void combat(float dt){
     if(!attackType){skill.quick=1.72;plus.light=plus.streak>0?plus.light+1:1;plus.streak=3;if(has(READ))skill.focus=2.75;}
     dmg=mx(1,dmg+stat(ROOT)-7+Kit::arms[Kit::weapon()].hit+Society::damageBonus(Kit::weapon())+Artisan::bonus(Artisan::HASAR));
     Kit::fire(e,dmg);
-    float before=e.hp;impact(e,dmg,.137,true);if(e.hp<before){Relic::onHit(e,attackType!=0);Artisan::hitWear();}if(Society::s.mod[Kit::weapon()]==3&&e.hp<before)energy(attackType?6:3);if(route()==0)energy(attackType?19:14);
+    float before=e.hp;impact(e,dmg+Hybrid90::finish(e,false),.137,true);if(e.hp<before){Relic::onHit(e,attackType!=0);Artisan::hitWear();}if(Society::s.mod[Kit::weapon()]==3&&e.hp<before)energy(attackType?6:3);if(route()==0)energy(attackType?19:14);
    }
    if(!touched){V from=hero+Y*1.16f,stop;int mat;float reach=Kit::arms[Kit::weapon()].reach+Society::reachBonus(Kit::weapon());if(!traceSurface(from,from+strikeDir*reach,stop,mat))Feel21::contact(stop,mat,Feel21::Blocked,attackType,false);}
    }

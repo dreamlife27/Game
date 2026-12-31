@@ -117,14 +117,14 @@ Speech line(){
   snprintf(a,sizeof(a),"%s",q?"Kuşan":"Önce üret");snprintf(b,sizeof(b),"%s",q>=3?"En yüksek kalite":q?"Kalite yükselt":"Üret");
   return {-1,title,body,a,b,"Sonraki eşya","Kapat"};}
  if(page==developPage){int r=story.path>=0?route():0,n=s.mastery[r]+1;const char* names[3][2]={{"Akım ustası","Koruyucu röle"},{"Ruh çağırıcı","Kök muhafızı"},{"Veri kırıcı","Bellek muhafızı"}};
-  snprintf(title,sizeof(title),"%s / Uzmanlaşma",Grove::routeName[r]);snprintf(body,sizeof(body),"Seviye %d/3, kol %s. Sonraki: %d yol puanı + %d Yankı. Saldırı kolu ritüel hasarını; koruma kolu direnci ve süreyi artırır. İmplant kalibrasyonu %d/3: sonraki %d VK / %d Hücre; mevcut implantı güçlendirir.",s.mastery[r],s.branch[r]<0?"seçilmedi":names[r][s.branch[r]],n*4,n,s.implant,(s.implant+1)*8,(s.implant+1)*2);
+  snprintf(title,sizeof(title),"%s / Uzmanlaşma",Grove::routeName[r]);snprintf(body,sizeof(body),"Seviye %d/3, kol %s. Sonraki: %d yol puanı + %d Yankı. Saldırı kolu ritüel hasarını; koruma kolu direnci ve süreyi artırır. İmplant kalibrasyonu %d/3: sonraki %d VK / %d Hücre; 2–3. düzeyde metal kol, nefes artışı, ek tarama ve aşınma.",s.mastery[r],s.branch[r]<0?"seçilmedi":names[r][s.branch[r]],n*4,n,s.implant,(s.implant+1)*8,(s.implant+1)*2);
   snprintf(a,sizeof(a),"%s",names[r][0]);snprintf(b,sizeof(b),"%s",names[r][1]);return {-1,title,body,a,b,"İmplant kalibrasyonu","Geri dön"};}
  if(page==missionPage){auto j=s.job.town>=0?s.job:offer(here());if(j.town<0)return {-1,"Yerel görevler","Yakında uygun tezgâh ve yeni görev yok.","Geri dön"};
   snprintf(title,sizeof(title),"%s / %s",Living::townName(j.town),jobName(j.kind));snprintf(body,sizeof(body),"Süre: %d ekonomi adımı. %s %s. Ödül %d VK yerel kasadan. Başarı %d, süresi dolan %d.",std::max(0,j.due-Society::s.tick),j.kind==2?"Tanık:": "Gerekli malzeme:",j.kind==2?Life75::name(j.witness):Artisan::materialNames[j.item],8+j.qty*2,s.completed,s.expired);
   if(j.kind!=2){size_t p=strlen(body);snprintf(body+p,sizeof(body)-p," İhtiyaç %d; çanta %d.",j.qty,rpg.material[j.item]);}
   return {-1,title,body,s.job.town>=0?"Görevi teslim et":"Kabul et","Geri dön"};}
  int t=region;snprintf(title,sizeof(title),"%s / Dünya dengesi",Living::townName(t));
- snprintf(body,sizeof(body),"Nüfuz: %s. Rakip: %s. Gerginlik %d/100; nüfuz kayması %d/100; kriz %d. Dedikodu aktarımları %d. Yerel görev %d. Atölyede sözleşme veya uzmanlaşma; Obscura'nın kayıt dışı takası ayrı risk taşır.",Polity23::names[s.owner[t]],Polity23::names[s.rival[t]],s.tension[t],s.influence[t],s.conflict[t],s.rumors,s.completed);
+ snprintf(body,sizeof(body),"Nüfuz: %s. Rakip: %s. Gerginlik %d/100; nüfuz kayması %d/100; kriz %d. Dedikodu aktarımları %d. Yerel görev %d. 75 gerilimde düşman baskını riski var. Teslimat gerilimi azaltır. 40 diplomasi ittifak koruması sağlar.",Polity23::names[s.owner[t]],Polity23::names[s.rival[t]],s.tension[t],s.influence[t],s.conflict[t],s.rumors,s.completed);
  return {-1,title,body,"Yerel görevler","Sonraki yerleşim","Uzmanlaşma / implant","Kayıt dışı takas / 12 VK"};
 }
 bool choose(int n){

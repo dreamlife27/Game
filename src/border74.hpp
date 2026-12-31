@@ -11,7 +11,8 @@ int faction(int z){
 int originFaction(){return s.kind==2?(s.field?Polity23::Outnodes:Polity23::Vapora):faction(s.from);}
 int risk(){
  auto& p=Polity23::s;int a=originFaction(),b=faction(s.to);
- return (p.diplomacy[a][b]<=-45?2:p.diplomacy[a][b]<-15?1:0)+(p.supply[b]<35?2:0)+(p.heat>=30&&b==Polity23::Primus?2:0)+(Polity23::rivalPact(b)?2:0)+World76::factionRisk(b)+Stealth77::risk(b)+Age84::risk(b)+Spirit85::risk(b);
+ int base=(p.diplomacy[a][b]<=-45?2:p.diplomacy[a][b]<-15?1:0)+(p.supply[b]<35?2:0)+(p.heat>=30&&b==Polity23::Primus?2:0)+(Polity23::rivalPact(b)?2:0)+World76::factionRisk(b)+Stealth77::risk(b)+Age84::risk(b)+Spirit85::risk(b);
+ return std::max(0,base+Implant30::graft()-Convoy89::escort(a,b));
 }
 const char* reason(){
  auto& p=Polity23::s;int a=originFaction(),b=faction(s.to);
@@ -20,6 +21,7 @@ const char* reason(){
  if(p.supply[b]<35)return "KITLIK / El koyma devriyesi";
  if(p.heat>=30&&b==Polity23::Primus)return "ARANMA / Silahlı kontrol";
  if(p.diplomacy[a][b]<-15)return "GERİLİM / Sıkı denetim";
+ if(Implant30::graft())return "SİBERNETİK KOL / Ek tarama";
  if(Spirit85::risk(b))return "YANKI PARAZİTİ / Ek kimlik taraması";
  if(Stealth77::risk(b))return "YEREL ARANMA / Kimlik denetimi";
  if(World76::factionRisk(b))return "YEREL KITLIK / Ek denetim";

@@ -1,5 +1,10 @@
 # Değişiklik günlüğü
 
+## V88–V90 — Birleşik sürüm
+- V88 ile kalibrasyona bağlı sibernetik kol, güven tepkileri, ek tarama ve aşınma geldi.
+- V89 ile ittifaklar sevkiyatları korur. Baskınlar yükü azaltır, teslimatlar gerilimi düşürür.
+- V90 ile ritüel, büyü ve silah aynı hedefte Yankı Bağı oluşturur. [Sürüm belgesi](V88-V90.md).
+
 ## V87 — Ayboynuz
 Kırık Hafıza kararından sonra üç aşamalı isteğe bağlı mücadele eklendi. Davul ritmi ruh düzleminde görünür. Zafer ödülü tek seferliktir. V86 kayıtları ayrı V87 yuvasına geçer. [Oynanış ve test kapsamı](V87.md).
 

@@ -376,6 +376,9 @@ namespace UI {
     if(Realm86::active()&&e.wind<=0&&e.stun<=0)t=Realm86::foeName(i);
     const char*state=Defense22::label(i);if(state)t=state;
     if(marked()&&!state){snprintf(s,sizeof(s),"Açık   /   %.0f can",ceilf(e.hp));t=s;}
+    if(Age84::linkTime[i]>0){
+     snprintf(s,sizeof(s),"Silahla vur / %.1f sn",Age84::linkTime[i]);t=s;
+    }else if(Age84::weak[i]>0)t="Zayıf / Büyüyle bağla";
     text(x,y-10,t,13,e.wind>0?accent:ivory,2,1);
     line(x-75,y-4,150,e.hp/e.maxHP,e.stun>0?green:blood);
     rect(x-75,y+6,150,3,{.18f,.21f,.23f});

@@ -86,11 +86,11 @@ void usePower(int k,int id){
  }
  auto lock=[&](Foe&f,float seconds){f.stun=mx(f.stun,boss()?seconds*.43f:seconds);f.wind=0;};
  auto area=[&](float n,float seconds,float push,float r){
-  for(auto &f:foes)if(f.hp>0&&dxz(f.pos,hero)<=r){if(seconds>0)lock(f,seconds);impact(f,n,push);}
+  for(auto &f:foes)if(f.hp>0&&dxz(f.pos,hero)<=r){if(seconds>0)lock(f,seconds);Hybrid90::spell(f,n,push);}
  };
  if(k==0&&path!=1){
   skill.focus=7;
-  if(has(DN3)&&fight.loss>=25){if(fight.seal)plus.prime=fight.loss*1.5f;else impact(e,fight.loss*1.5f);}
+  if(has(DN3)&&fight.loss>=25){if(fight.seal)plus.prime=fight.loss*1.5f;else Hybrid90::spell(e,fight.loss*1.5f);}
   if(has(SCAN))area(16,0,0,40);
   if(path==2&&foes[0].hp>0&&foes[1].hp>0){skill.doubleScan=true;message("Tarama Zinciri    /    İlk vuruş +%50",1.55);}
   else message(has(DN1)?"Açık bulundu    /    7 sn boyunca +%65 hasar":"Açık bulundu    /    7 sn boyunca +%35 hasar",1.46);
@@ -117,7 +117,7 @@ void usePower(int k,int id){
    if(plus.morph<=0)story.erased++;
    float dmg=boss()?72.f+pool*.89f:e.hp;
    if(has(SCAN)&&plus.chain%1000==143)area(dmg+32,0,0,40);
-   else impact(e,dmg);
+   else Hybrid90::spell(e,dmg);
    message(boss()?"Bekçi'nin belleği parçalandı.":"Hedefin kimliği silindi.",1.18);
   }
   return;
@@ -126,7 +126,7 @@ void usePower(int k,int id){
   if(k==1){skill.absorb=48;skill.armor=has(ARMOR2)?12:6;story.anchor+=3;message("Norm Zırhı    /    48 emilim",.95);return;}
   bool chain=skill.quick>0;
   for(auto &f:foes)if(f.hp>0&&dxz(f.pos,hero)<=8*extent){
-    lock(f,chain?1.64f:.92f);impact(f,(43+(story.origin==0?6:0))*(chain?1.4f:1.f)*(has(AK2)?1.15f:1.f));
+    lock(f,chain?1.64f:.92f);Hybrid90::spell(f,(43+(story.origin==0?6:0))*(chain?1.4f:1.f)*(has(AK2)?1.15f:1.f));
     if(!boss())shift(f.pos,norm(planar(f.pos-hero))*1.12f);
    }
   if(chain)message("Akış Kırıcı    /    +%40",1.04);
@@ -134,15 +134,15 @@ void usePower(int k,int id){
  }else if(path==1){
   if(k==0){
    bool pair=skill.sigil>0;skill.sequence++;
-   if(has(SM4)){guardBuff=mn(65,guardBuff+16);impact(e,41);}
-   else if(skill.sequence%2){guardBuff=mn(65,guardBuff+16);impact(e,13);}
-   else impact(e,28);
-   if(pair&&e.hp>0){impact(e,25);message("Çift Sembol    /    +25",1.21);}
+   if(has(SM4)){guardBuff=mn(65,guardBuff+16);Hybrid90::spell(e,41);}
+   else if(skill.sequence%2){guardBuff=mn(65,guardBuff+16);Hybrid90::spell(e,13);}
+   else Hybrid90::spell(e,28);
+   if(pair&&e.hp>0){Hybrid90::spell(e,25);message("Çift Sembol    /    +25",1.21);}
    else message(skill.sequence%2?"Taş    /    +16 kalkan":"Ok    /    28 hasar",1);
    skill.sigil=4.25;
   }else if(k==1){
-   if(skill.sigil>0||(has(KB1)&&((++plus.number*37)%100<10))){impact(e,(60+(has(KB3)?26:0))*(has(KB4)&&plus.mem>0?1.2f:1.f));plus.mem=6;guardBuff=mn(65,guardBuff+22);message("Taş ve Ok    /    +22 kalkan",1.1);}
-   else{impact(e,31);hp=mx(1,hp-6*(has(KB2)?.7f:1)*(has(FK2)?.8f:1));plus.boost=4;redHit=.4;message("Geri tepme    /    Önce Tek Sembol kullan.",1.48);}
+   if(skill.sigil>0||(has(KB1)&&((++plus.number*37)%100<10))){Hybrid90::spell(e,(60+(has(KB3)?26:0))*(has(KB4)&&plus.mem>0?1.2f:1.f));plus.mem=6;guardBuff=mn(65,guardBuff+22);message("Taş ve Ok    /    +22 kalkan",1.1);}
+   else{Hybrid90::spell(e,31);hp=mx(1,hp-6*(has(KB2)?.7f:1)*(has(FK2)?.8f:1));plus.boost=4;redHit=.4;message("Geri tepme    /    Önce Tek Sembol kullan.",1.48);}
    skill.sigil=0;
   }else{
    bool chained=skill.dodged>0;area(31,chained?4.65f:2.45f,0,30);guardBuff=mn(65,guardBuff+12);
@@ -152,7 +152,7 @@ void usePower(int k,int id){
   if(k==1){
    if(skill.focus>0){skill.shield=7;message("Veri Zırhı    /    İlk darbe engellenecek",1.5);}
    if(linked){message("Sistem Ele Geçirme    /    Ücretsiz kilit",1.1);skill.prime=0;}
-   lock(e,has(ST2)?5.5:3.5);impact(e,22);
+   lock(e,has(ST2)?5.5:3.5);Hybrid90::spell(e,22);
   }else{
    if(plus.morph<=0)story.hacks++;
    if(plus.morph<=0&&g.threat>=(has(ST4)?80:60)&&(story.hacks*31)%100>=(has(ST1)?90:75)){
@@ -160,9 +160,9 @@ void usePower(int k,int id){
    }
    plus.drones=cost==45?2:1;
    if(has(ST5))g.terminals=std::min(2,g.terminals+1);
-   if(has(ARCHIVE)&&plus.chain%1000==124){lock(e,4);impact(e,35);g.obscura+=15;}
+   if(has(ARCHIVE)&&plus.chain%1000==124){lock(e,4);Hybrid90::spell(e,35);g.obscura+=15;}
    skill.device=hero.x>0;skill.relay=6;skill.nextShot=.18;skill.prime=3.2;
-   lock(e,1);impact(e,15);message("Omnis rölesi ele geçirildi. 6 sn.",1.38);
+   lock(e,1);Hybrid90::spell(e,15);message("Omnis rölesi ele geçirildi. 6 sn.",1.38);
   }
  }
 }

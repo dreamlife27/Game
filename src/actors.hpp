@@ -202,6 +202,15 @@ void person(V pos,float angle,int role,float stride=0,float motion=0,int index=0
   }
  }
  if(main&&Implant30::kind()>=0){V at=bones.pt(Rig::LWrist);oval(at,{.020f,.021f,.020f},33,pathGlow()*(Implant30::duration>0?1.15f:.38f),side,8,5);}
+ if(main&&Implant30::graft()){
+  V wrist=bones.pt(Rig::LWrist),elbow=bones.pt(Rig::LElbow);
+  V light=pathGlow()*(Implant30::duration>0?1.6f:.75f);
+  for(int i=0;i<Implant30::graft()+1;i++){
+   V a=mix(wrist,elbow,.09f+i*.29f),b=mix(wrist,elbow,.32f+i*.29f);
+   tube(a,b,.083f,.092f,39,{.15f,.21f,.28f},10);
+   tube(b,mix(b,elbow,.045f),.094f,.094f,33,light,10);
+  }
+ }
  if(main&&(Drum24::open||Age84::rhythm))heldDrum(bones);
  if(main&&Age84::showProp>0&&Age84::activeProp>0){
   int i=Age84::activeProp;V at=bones.pt(Rig::RHand),v=bones.j[Rig::RHand].world.y,f=front,x=side,c=Age84::tools[i].color;

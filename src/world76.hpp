@@ -46,7 +46,7 @@ bool deliver(){
  auto &stock=Society::s.town[c.to].stock[c.item];auto &cash=Relic::s.town[c.to].treasury;int fee=payout();
  if(stock+c.qty>30||cash<fee)return false;
  stock+=c.qty;cash-=fee;g.vk+=fee;g.gxp+=3;Society::s.town[c.to].received+=c.qty;Society::reputation(c.to,2);
- Polity23::change(Polity23::townFaction(c.to),1);s.delivered++;s.cargo=Cargo{};checkpoint();message("Yük teslim edildi / yerel depo ve itibar güncellendi.",4);return true;
+ Polity23::change(Polity23::townFaction(c.to),1);Convoy89::arrived(c.from,c.to,c.qty,true);s.delivered++;s.cargo=Cargo{};checkpoint();message("Yük teslim edildi / yerel depo ve itibar güncellendi.",4);return true;
 }
 bool returnCargo(){
  auto c=s.cargo;if(c.from<0||desk()!=c.from||Society::s.town[c.from].stock[c.item]+c.qty>30)return false;
@@ -94,7 +94,7 @@ Speech line(){
   return {-1,title,body,"Sözleşmeyi kabul et","Sonraki teklif","Geri dön"};
  }
  if(c.from>=0){
-  snprintf(body,sizeof(body),"%s → %s. %d %s / %d VK. %s. %s. Yara %.0f/100.",Living::townName(c.from),Living::townName(c.to),c.qty,Artisan::materialNames[c.item],payout(),Polity23::routeAllowed(c.from,c.to)?"Hat açık":"AMBARGO / teslim durdu",Society::s.tick>c.due?"Gecikmiş yük":"Süre devam ediyor",s.strain);
+  snprintf(body,sizeof(body),"%s → %s. %d %s / %d VK. %s. %s. Yara %.0f/100.",Living::townName(c.from),Living::townName(c.to),c.qty,Artisan::materialNames[c.item],payout(),!Polity23::routeAllowed(c.from,c.to)?"AMBARGO / teslim durdu":Convoy89::allied(Polity23::townFaction(c.from),Polity23::townFaction(c.to))?"İttifak / ek kriz yardımı":"Hat açık",Society::s.tick>c.due?"Gecikmiş yük":"Süre devam ediyor",s.strain);
   return {-1,"Mühürlü kervan yükü",body,here==c.to?"Teslim et":"Teslim yerine git",here==c.from?"Kaynak depoya iade":"İade için kaynağa dön","Şifa hizmeti","Kapat"};
  }
  if(Grove::ex.cargo>=0)return {-1,"Önceki mühürlü yük","Eski kayıtla gelen kervan yükünü önce ilgili Vapora kervancısına teslim et. Aynı anda ikinci bir yük alınamaz.","Kapat"};

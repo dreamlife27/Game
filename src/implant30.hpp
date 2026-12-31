@@ -9,7 +9,7 @@ void clear(){duration=0;active=marked=area=-1;}
 void reset(){cooldown=0;clear();}
 bool on(int i){return active==i&&duration>0&&kind()==i&&area==zone;}
 float tempo(){return on(1)?.85f:1.f;}
-float regen(){return on(1)?1.20f:1.f;}
+float regen(){return (on(1)?1.20f:1.f)*(1+.10f*graft());}
 float speed(){return on(4)?1.15f:1.f;}
 float multiplier(Foe&e){return on(2)&&inFight()&&marked>=0&& &e==&foes[marked]?1.15f:1.f;}
 void tick(float dt){
@@ -39,7 +39,7 @@ bool activate(){
  if(i==2){duration=6;cooldown=16;marked=target;}
  if(i==3){guardBuff=mn(70,guardBuff+28*mult);cooldown=18;}
  if(i==4){duration=5;dashCD=mn(dashCD,.16f);cooldown=13;}
- cooldown*=Age84::implantCooldown();if(duration>0)duration*=Age84::implantScale();Artisan::degrade(11,2);
+ cooldown*=Age84::implantCooldown();if(duration>0)duration*=Age84::implantScale();Spirit85::add(graft());Artisan::degrade(11,2+graft());
  CombatFX::emit(hero+Y*1.26f,pathGlow()*1.2f,22,1.5f,.46f,1);
  Feel21::light(hero+Y*1.35f,pathGlow()*1.6f,.24f);Audio::event(2);
  message(names[i],2.3f);return true;

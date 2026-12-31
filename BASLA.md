@@ -1,4 +1,4 @@
-# VERAXIS — Kara Duvar • V87
+# VERAXIS — Kara Duvar • V90
 
 Arşivin tamamını çıkart. Game klasöründe terminal aç.
 
@@ -9,7 +9,7 @@ Arşivin tamamını çıkart. Game klasöründe terminal aç.
 
 Kül ve Kayıt ilk açılışta baskına geçme veya obadaki son akşamı oynama seçimi sunar. Baskın sonrası Eren'i bul. Tahliye günlüğü J, etkileşim E, hikâye günlüğü F10, kamera V, hareket WASD, koşma Shift, kam davulu 0, silah L. Ara sahneyi boşlukla geçebilirsin.
 
-Demo kaydı Omni/VeraxisDemo58 altında tutulur, ana oyun Omni/Veraxis altında. V87 eski V86 (ve önceki desteklenen) kayıtlarını okuyup yeni -v87life.dat dosyalarına kaydeder; eski kayıtları değiştirmez. İlerlemene dokunmadan denemek için demo.sh ile başla.
+Demo kaydı Omni/VeraxisDemo58 altında tutulur, ana oyun Omni/Veraxis altında. V90 eski V87 (ve önceki desteklenen) kayıtlarını okuyup yeni -v90life.dat dosyalarına kaydeder; eski kayıtları değiştirmez. İlerlemene dokunmadan denemek için demo.sh ile başla.
 
 Zorin OS ve x86-64 Linux için hazır ikili. OpenGL 3.3, SDL2, libGL ve zlib gerekiyor. Blender veya derleyici gerekmez. Başlatıcı eksik Linux kitaplıklarını bildirir. Önce pencere modunda dene.
 
@@ -105,3 +105,6 @@ Normal hikâyede bölgeler arasındaki fiziksel transferler artık çıkış nok
 
 ## V87 — Ayboynuz
 Karardan sonra orta platformda E ile isteğe bağlı savaşı başlat. Halkalardan çık, saldırıdan sonra karşılık ver. Ayrıntılar [V87.md](V87.md) dosyasında.
+
+## V88–V90
+Atölyede 9 ile implantını iki kez kalibre et ve çalışır bir implant tak. F7 ile kervan hatlarını izle. Savaşta davulla zayıflat, aynı hedefe büyüyle hasar ver ve süre dolmadan silahını kullan. [Kurallar ve bedeller](V88-V90.md).
